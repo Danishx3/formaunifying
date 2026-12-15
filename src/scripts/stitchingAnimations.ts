@@ -72,26 +72,26 @@ export async function initStitchingAnimations() {
     }
   });
 
-  // 3. Pinned horizontal category rail on BOTH mobile & desktop when scrolling vertically
-  const railWrapper = document.querySelector<HTMLElement>('[data-category-rail-wrapper]');
-  const railTrack = document.querySelector<HTMLElement>('[data-category-rail-track]');
-  if (railWrapper && railTrack) {
-    // Switch from CSS overflow-x swipe fallback to clean transform-based track
+  // 3. Pinned horizontal category rail on desktop only (mobile uses native touch swipe)
+  mm.add('(min-width: 1024px)', () => {
+    const railWrapper = document.querySelector<HTMLElement>('[data-category-rail-wrapper]');
+    const railTrack = document.querySelector<HTMLElement>('[data-category-rail-track]');
+    if (!railWrapper || !railTrack) return;
+
     railTrack.classList.remove('overflow-x-auto', 'snap-x', 'snap-mandatory');
     railTrack.classList.add('overflow-visible');
 
     const getScrollAmount = () => Math.max(0, railTrack.scrollWidth - railWrapper.clientWidth + 16);
 
     if (getScrollAmount() > 20) {
-      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
       gsap.to(railTrack, {
         x: () => -getScrollAmount(),
         force3D: true,
         ease: 'none',
         scrollTrigger: {
           trigger: railWrapper,
-          start: isDesktop ? 'top 18%' : 'top 100px',
-          end: () => `+=${Math.round(getScrollAmount() * (isDesktop ? 1 : 0.75))}`,
+          start: 'top 18%',
+          end: () => `+=${Math.round(getScrollAmount())}`,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
@@ -100,7 +100,13 @@ export async function initStitchingAnimations() {
         },
       });
     }
-  }
+
+    return () => {
+      railTrack.classList.add('overflow-x-auto', 'snap-x', 'snap-mandatory');
+      railTrack.classList.remove('overflow-visible');
+      gsap.set(railTrack, { clearProps: 'transform' });
+    };
+  });
 
   // 4. "WHAT WE DO" letters slide in cleanly on scroll
   const whatWeDoHeading = document.querySelector<HTMLElement>('[data-what-we-do-heading]');
