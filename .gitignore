@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output & Astro cache
+dist/
+.astro/
+
+# Deployment & local env files
+.vercel/
+.netlify/
+.env
+.env.*
+!.env.example
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
