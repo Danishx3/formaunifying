@@ -20,12 +20,6 @@ const showStats = PROOF_DATA.statistics.enabled && PROOF_DATA.statistics.items.l
   </section>
 )}
 
-{!showStats && (
-  <template data-proof-slot="statistics-hidden">
-    <!-- Supply real verified statistics in src/data/proof.ts and set enabled: true to display. -->
-  </template>
-)}
-
 {showLogos && (
   <section class="py-12 bg-forma-surface" data-proof="client-logos">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,12 +35,6 @@ const showStats = PROOF_DATA.statistics.enabled && PROOF_DATA.statistics.items.l
       </div>
     </div>
   </section>
-)}
-
-{!showLogos && (
-  <template data-proof-slot="client-logos-hidden">
-    <!-- Supply real client logos in src/data/proof.ts and set enabled: true to display. -->
-  </template>
 )}
 
 {showTestimonials && (
@@ -65,10 +53,4 @@ const showStats = PROOF_DATA.statistics.enabled && PROOF_DATA.statistics.items.l
       </div>
     </div>
   </section>
-)}
-
-{!showTestimonials && (
-  <template data-proof-slot="testimonials-hidden">
-    <!-- Supply real client testimonials in src/data/proof.ts and set enabled: true to display. -->
-  </template>
 )}

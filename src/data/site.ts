@@ -1,10 +1,3 @@
-export interface PendingField {
-  key: string;
-  label: string;
-  currentValue: string;
-  note: string;
-}
-
 export const SITE = {
   brand: 'Forma Unifying',
   tagline: 'Stitching Excellence, Crafted with Precision.',
@@ -26,34 +19,21 @@ export const SITE = {
   whatsapp: {
     number: '917559055077',
     display: '+91 75590 55077',
-    confirmed: true,
-    pendingLabel: '+91 75590 55077',
   },
   email: 'formaunifyingindia@gmail.com',
   emailHref: 'mailto:formaunifyingindia@gmail.com',
   domain: {
     url: 'https://formaunifying.in',
-    confirmed: true,
-    pendingLabel: 'formaunifying.in',
   },
   hours: {
     display: '9:00 AM – 9:00 PM',
     schemaHours: '09:00-21:00',
-    confirmed: true,
-    pendingLabel: '9:00 AM – 9:00 PM',
   },
   social: {
     instagram: {
       url: 'https://www.instagram.com/formaunifyingindia/',
-      confirmed: true,
       label: 'Instagram',
     },
-    facebook: { url: '', confirmed: false, label: 'Facebook (pending)' },
-    linkedin: { url: '', confirmed: false, label: 'LinkedIn (pending)' },
-  },
-  logo: {
-    confirmed: true,
-    pendingLabel: 'Official FORMA UNIFYING logo integrated',
   },
   aboutText: [
     'We are a dedicated manufacturing company committed to delivering quality craftsmanship, precision, and excellence in every stitch. With a skilled team and a passion for perfection, we specialise in transforming fabrics into beautifully finished garments that meet the highest standards of quality and comfort.',
@@ -65,33 +45,6 @@ export const SITE = {
     gscVerification: import.meta.env.PUBLIC_GSC_VERIFICATION || '',
   },
 } as const;
-
-export const PENDING_ITEMS: PendingField[] = [
-  {
-    key: 'social-other',
-    label: 'Facebook & LinkedIn Links',
-    currentValue: 'Instagram live; Facebook & LinkedIn pending',
-    note: 'Provide Facebook and LinkedIn profile URLs if available.',
-  },
-  {
-    key: 'photos',
-    label: 'Authentic Factory & Garment Photos',
-    currentValue: 'Design concept studio visuals',
-    note: 'Replace concept photography with Forma Unifying workshop and garment photos once photographed; confirm proposed garment list per category.',
-  },
-  {
-    key: 'proof',
-    label: 'Testimonials, Client Logos & Statistics',
-    currentValue: 'Hidden ready-made components',
-    note: 'Populate src/data/proof.ts and set enabled: true once verified client quotes, logos, or numbers are supplied.',
-  },
-  {
-    key: 'env',
-    label: 'Analytics Keys (Optional)',
-    currentValue: 'PUBLIC_GA4_ID, PUBLIC_GSC_VERIFICATION',
-    note: 'Configure during Netlify / Vercel / Cloudflare Pages deployment if you want Google Analytics 4 and Search Console meta verification enabled.',
-  },
-];
 
 export function buildWhatsAppUrl(message: string): string {
   const encoded = encodeURIComponent(message);

@@ -70,12 +70,12 @@ const waUrl = buildWhatsAppUrl('Hello Forma Unifying, I would like to arrange a 
       </div>
 
       <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="rounded-2xl overflow-hidden border border-forma-border aspect-[4/3] sm:col-span-2">
+        <div class="rounded-2xl overflow-hidden border border-forma-border aspect-[4/3]">
           <Picture
             src={sewingImg}
             formats={['avif', 'webp']}
             widths={[480, 960]}
-            sizes="(max-width: 1023px) 92vw, 46vw"
+            sizes="(max-width: 1023px) 92vw, 24vw"
             alt="Close-up of industrial tailoring sewing machine stitching navy blue uniform fabric"
             loading="eager"
             class="w-full h-full object-cover"
@@ -91,13 +91,6 @@ const waUrl = buildWhatsAppUrl('Hello Forma Unifying, I would like to arrange a 
             loading="lazy"
             class="w-full h-full object-cover"
           />
-        </div>
-        <!-- Workshop photo placeholder for authentic factory photography -->
-        <div class="rounded-2xl border-2 border-dashed border-forma-border bg-forma-surface p-6 flex flex-col justify-center text-center aspect-[4/3]">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-forma-blue">Workshop Photo Slot</span>
-          <p class="text-xs text-forma-muted mt-2 leading-relaxed">
-            Reserved for authentic photographs of the Forma Unifying cutting table, embroidery unit, and tailoring line in Manjeri.
-          </p>
         </div>
       </div>
     </div>
