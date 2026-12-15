@@ -14,7 +14,6 @@ const categories = (await getCollection('categories')).sort((a, b) => a.data.ord
 
 const heroImg = getImageAsset('hero-suit-collar-tie');
 const sewingImg = getImageAsset('sewing-machine-closeup');
-const swatchesImg = getImageAsset('fabric-swatches');
 
 const heroWaUrl = buildWhatsAppUrl(
   'Hello Forma Unifying, I would like to enquire about uniform manufacturing in Kerala.'
@@ -89,10 +88,10 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
               Call {SITE.phone}
             </a>
             <a
-              href="/lookbook/#try-on"
+              href="/lookbook/"
               class="inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white underline underline-offset-4 px-2 py-2"
             >
-              Try Colour Studio
+              Browse Lookbook
             </a>
           </div>
         </div>
@@ -406,69 +405,10 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
       </div>
     </section>
 
-    <!-- 6. LOOKBOOK PREVIEW & COLOUR TRY-ON DEMO CALLOUT -->
-    <section data-slant-reveal class="py-16 md:py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-center bg-forma-surface border border-forma-border rounded-3xl p-6 sm:p-10">
-          <div class="lg:col-span-6 space-y-5">
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red">
-              Interactive Lookbook & Studio Demo
-            </p>
-            <h2 class="heading-brochure text-3xl sm:text-4xl text-forma-ink">
-              Test Garment Colours Before You Enquire
-            </h2>
-            <p class="text-forma-muted leading-relaxed">
-              Browse uniform design concepts across all seven categories or open our live SVG Colour Try-On Demo. Mix body, collar, and trim colours, preview a logo badge, and send your colour specification directly over WhatsApp.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <a
-                href="/lookbook/#try-on"
-                class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold transition-colors"
-              >
-                Open Colour Try-On Demo
-              </a>
-              <a
-                href="/lookbook/"
-                class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white border border-forma-border hover:border-forma-blue text-forma-blue text-sm font-bold transition-colors"
-              >
-                Browse Lookbook
-              </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div class="relative rounded-xl overflow-hidden border border-forma-border bg-white aspect-[4/3]">
-              <Picture
-                src={swatchesImg}
-                formats={['avif', 'webp']}
-                widths={[360, 640]}
-                sizes="(max-width: 1023px) 44vw, 24vw"
-                alt="Uniform fabric swatches with tailor shears and chalk on cutting table"
-                loading="lazy"
-                class="w-full h-full object-cover"
-              />
-              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-white/90 text-[11px] font-semibold text-forma-ink">
-                Design concept
-              </span>
-            </div>
-            <div class="relative rounded-xl overflow-hidden border border-forma-border bg-white aspect-[4/3] flex flex-col items-center justify-center p-4 text-center">
-              <svg viewBox="0 0 120 110" class="w-24 h-24" aria-hidden="true">
-                <path d="M32 22 L46 14 L60 22 L74 14 L88 22 L106 36 L98 54 L86 49 L86 98 L34 98 L34 49 L22 54 L14 36 Z" fill="#004E9F" />
-                <path d="M46 14 L60 28 L74 14 L68 11 L60 19 L52 11 Z" fill="#E30613" />
-                <rect x="66" y="42" width="12" height="10" rx="1.5" fill="#FFFFFF" opacity="0.9" />
-              </svg>
-              <span class="text-xs font-bold text-forma-blue mt-2">Full Dress Customiser</span>
-              <span class="text-[11px] text-forma-muted">Top · Bottom · Collar · Pockets · Logo</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Hidden ready-made proof components (visible only when verified data is added) -->
     <OptionalProofBlocks />
 
-    <!-- 7. FAQ WITH SIX QUESTIONS -->
+    <!-- 6. FAQ WITH SIX QUESTIONS -->
     <section class="py-16 md:py-20 bg-forma-surface border-t border-forma-border">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
