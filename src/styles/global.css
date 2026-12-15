@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "@fontsource/montserrat/700.css";
+@import "@fontsource/montserrat/800-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
+
+@theme {
+  --color-forma-blue: #0058AC;
+  --color-forma-deep: #00448F;
+  --color-forma-red: #E30613;
+  --color-forma-red-hover: #C20510;
+  --color-forma-surface: #F6F7F9;
+  --color-forma-ink: #101820;
+  --color-forma-muted: #4A5562;
+  --color-forma-border: #D9E1EA;
+
+  --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif-italic: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-forma-ink);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-forma-red);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial heavy italic uppercase heading style matching brochure "WHAT WE DO" */
+.heading-brochure {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.tagline-serif {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Signature slanted diagonal brochure splits */
+.slant-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 0 100%);
+}
+
+.slant-top {
+  clip-path: polygon(0 3rem, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 768px) {
+  .slant-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5rem), 0 100%);
+  }
+
+  .slant-top {
+    clip-path: polygon(0 5rem, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Subtle thread underline link effect */
+.thread-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.thread-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  border-bottom: 1.5px dashed currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thread-link:hover::after,
+.thread-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Card hover tilt & polish — desktop pointer only so mobile touch taps don't stick */
+.tailor-card {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tailor-card:hover {
+    transform: translateY(-4px) rotate(-0.35deg);
+  }
+}
+
+/* Smooth horizontal swipe rail on mobile */
+.mobile-swipe-rail {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobile-swipe-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Faint watermark "F" on blue sections */
+.forma-f-watermark {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tailor-card,
+  .thread-link::after,
+  [data-anim] {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,186 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileStickyBar from '../components/MobileStickyBar.astro';
+import { SITE } from '../data/site';
+import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
+  mobileWhatsappMessage?: string;
+  preloadHeroImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  ogImage = '/images/forma-logo-square.jpg',
+  breadcrumbs,
+  extraSchemas = [],
+  mobileWhatsappMessage,
+  preloadHeroImage,
+  noindex = false,
+} = Astro.props;
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || SITE.domain.url;
+const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const resolvedOgImage = ogImage ? `${siteBase}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}` : undefined;
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${siteBase}/#localbusiness`,
+  name: SITE.brand,
+  description:
+    'Uniform manufacturer in Manjeri, Malappuram, Kerala producing school, corporate, hypermarket, hospital, industrial, hospitality uniforms and custom dress codes.',
+  url: siteBase,
+  logo: `${siteBase}/images/forma-logo-square.jpg`,
+  image: `${siteBase}/images/forma-logo-square.jpg`,
+  telephone: SITE.phone,
+  email: SITE.email,
+  openingHours: SITE.hours.schemaHours,
+  sameAs: [SITE.social.instagram.url],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.locality,
+    addressRegion: SITE.address.state,
+    postalCode: SITE.address.postalCode,
+    addressCountry: 'IN',
+  },
+  areaServed: SITE.areaServed.map((place) => ({ '@type': 'Place', name: place })),
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteBase}/#website`,
+  name: SITE.brand,
+  url: siteBase,
+};
+
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.label,
+          item: b.href ? `${siteBase}${b.href}` : canonicalUrl,
+        })),
+      }
+    : null;
+
+const allSchemas = [
+  localBusinessSchema,
+  websiteSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...extraSchemas,
+];
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
+
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+
+    {SITE.analytics.gscVerification && (
+      <meta name="google-site-verification" content={SITE.analytics.gscVerification} />
+    )}
+
+    {preloadHeroImage && <link rel="preload" as="image" href={preloadHeroImage} />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0058AC" />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    {SITE.analytics.ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analytics.ga4Id}`}></script>
+        <script
+          is:inline
+          define:vars={{ ga4Id: SITE.analytics.ga4Id }}
+        >
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+        </script>
+      </>
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-forma-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-forma-red focus:text-white focus:rounded-md focus:font-bold"
+    >
+      Skip to main content
+    </a>
+
+    <SiteHeader currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <MobileStickyBar whatsappMessage={mobileWhatsappMessage} />
+
+    <!-- Conversion event tracking helper for quote submissions, WhatsApp clicks, and calls -->
+    <script is:inline>
+      window.formaTrack = function (eventName, params) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      };
+      document.addEventListener('click', function (e) {
+        var target = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+        if (!target) return;
+        var kind = target.getAttribute('data-track');
+        if (kind === 'whatsapp') {
+          window.formaTrack('whatsapp_click', { link_url: target.getAttribute('href') || '' });
+        } else if (kind === 'call') {
+          window.formaTrack('phone_call_click', { link_url: target.getAttribute('href') || '' });
+        }
+      });
+    </script>
+  </body>
+</html>

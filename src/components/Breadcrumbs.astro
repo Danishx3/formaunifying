@@ -1,0 +1,35 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  darkBg?: boolean;
+}
+
+const { items, darkBg = false } = Astro.props;
+const linkClass = darkBg ? 'text-white/80 hover:text-white' : 'text-forma-muted hover:text-forma-blue';
+const currentClass = darkBg ? 'text-white font-semibold' : 'text-forma-ink font-semibold';
+const sepClass = darkBg ? 'text-white/50' : 'text-forma-muted/60';
+---
+
+<nav aria-label="Breadcrumb" class="text-xs sm:text-sm">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    {items.map((item, idx) => (
+      <li class="inline-flex items-center gap-1.5">
+        {idx > 0 && <span aria-hidden="true" class={sepClass}>/</span>}
+        {item.href && idx < items.length - 1 ? (
+          <a href={item.href} class={`hover:underline ${linkClass}`}>
+            {item.label}
+          </a>
+        ) : (
+          <span aria-current="page" class={currentClass}>
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CategoryIcon from '../../components/icons/CategoryIcon.astro';
+import FormaWatermark from '../../components/FormaWatermark.astro';
+import { getImageAsset } from '../../data/images';
+import { buildWhatsAppUrl } from '../../data/site';
+
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'All Uniforms', href: '/uniforms/' },
+];
+
+const waUrl = buildWhatsAppUrl('Hello Forma Unifying, I would like guidance on selecting the right uniform category.');
+---
+
+<BaseLayout
+  title="All Uniform Categories in Kerala - Forma Unifying"
+  description="Explore all seven uniform categories manufactured by Forma Unifying in Manjeri, Kerala: School, Corporate, Hypermarket, Hospital, Industrial, Hospitality and Dress Codes."
+  canonicalPath="/uniforms/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="relative overflow-hidden bg-forma-blue text-white slant-bottom pt-10 pb-20 md:pb-24">
+    <FormaWatermark class="absolute -right-10 -top-6 w-72 h-72 text-white opacity-[0.06]" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} darkBg={true} />
+      <h1 class="heading-brochure text-3xl sm:text-5xl text-white">
+        All Uniform Categories
+      </h1>
+      <p class="text-white/90 max-w-2xl text-base sm:text-lg leading-relaxed">
+        From schools and corporate offices to supermarkets, hospitals, factories, hotels, and custom team events—browse our seven proposed uniform ranges stitched to order in Manjeri, Kerala.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {categories.map((cat) => {
+          const img = getImageAsset(cat.data.heroImageKey);
+          return (
+            <article class="tailor-card rounded-2xl border border-forma-border bg-forma-surface overflow-hidden flex flex-col">
+              <a href={`/uniforms/${cat.data.slug}/`} class="relative block aspect-[4/5] bg-white overflow-hidden">
+                <Picture
+                  src={img}
+                  formats={['avif', 'webp']}
+                  widths={[400, 720]}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+                  alt={cat.data.heroImageAlt}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/90 text-[11px] font-semibold text-forma-ink border border-forma-border">
+                  Design concept
+                </span>
+              </a>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2.5 text-forma-blue mb-2">
+                    <span class="p-2 rounded-lg bg-white border border-forma-border">
+                      <CategoryIcon name={cat.data.iconKey} size={20} />
+                    </span>
+                    <h2 class="font-display font-extrabold italic uppercase text-xl text-forma-ink">
+                      {cat.data.name}
+                    </h2>
+                  </div>
+                  <p class="text-sm text-forma-muted leading-relaxed mb-3">
+                    {cat.data.homeSummary}
+                  </p>
+                  <p class="text-xs font-semibold text-forma-blue">
+                    Focus: {cat.data.copyAngle}
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-forma-border">
+                  <a href={`/uniforms/${cat.data.slug}/`} class="thread-link text-sm font-bold text-forma-blue">
+                    View garments ({cat.data.garments.length}) &rarr;
+                  </a>
+                  <a
+                    href={buildWhatsAppUrl(`Hello Forma Unifying, I would like to enquire about ${cat.data.name}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track="whatsapp"
+                    class="text-xs font-bold text-forma-red hover:underline"
+                  >
+                    Enquire
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="mt-14 p-8 rounded-3xl bg-forma-deep text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <h2 class="heading-brochure text-2xl sm:text-3xl text-white">Not Sure Which Fabric or Style Suits Your Team?</h2>
+          <p class="text-sm text-white/85">
+            Share your team roles and work environment with us in Manjeri—we will recommend suitable weaves and prepare physical swatches.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            class="px-6 py-3 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold"
+          >
+            Enquire on WhatsApp &rarr;
+          </a>
+          <a href="/process/" class="px-6 py-3 rounded-md bg-white text-forma-deep hover:bg-forma-surface text-sm font-bold">
+            Fabric Guide
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

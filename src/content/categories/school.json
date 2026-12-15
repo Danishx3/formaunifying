@@ -1,0 +1,165 @@
+{
+  "slug": "school",
+  "order": 1,
+  "name": "School Uniforms",
+  "shortLabel": "School",
+  "iconKey": "school",
+  "seoTitle": "School Uniform Manufacturers in Malappuram - Forma",
+  "seoDescription": "Custom school uniform manufacturers in Manjeri, Kerala. Comfortable shirts, trousers, pinafores, ties, blazers and sports wear stitched for daily durability.",
+  "mainKeyword": "school uniform manufacturers in Kerala",
+  "h1": "School Uniform Manufacturers in Malappuram & Kerala",
+  "homeSummary": "Breathable shirts, pinafores, trousers, ties, blazers and house sports wear built for active school days.",
+  "copyAngle": "Comfort all day, colour consistency, easy washing, size range",
+  "heroImageKey": "uniform-school",
+  "heroImageAlt": "Design concept Kerala-style school uniforms showing checked churidar kurta with navy overcoat vest, salwar pants, and boys checked shirt with navy trousers on studio mannequins",
+  "introduction": [
+    "Schools across Manjeri, Malappuram, and Kozhikode rely on uniforms that look neat at morning assembly and stay comfortable until the final bell. As school uniform manufacturers in Kerala, Forma Unifying constructs shirts, trousers, pleated skirts, pinafores, ties, blazers, and sports kits with careful pattern grading so students move freely in classrooms and playgrounds alike.",
+    "Every batch starts with fabric inspection and shade verification before a single panel is cut. Whether your institution follows traditional checks, solid dyed shirting, or house-coloured sportswear, our tailoring unit focuses on consistent colour matching across repeat term orders, reinforced stress points at pockets and plackets, and smooth internal seams that do not irritate young skin.",
+    "From kindergarten through higher secondary divisions, we support full size runs, crest embroidery, and custom woven ties tailored to your school identity."
+  ],
+  "garments": [
+    {
+      "id": "school-shirts",
+      "name": "School Shirts",
+      "shortDescription": "Half-sleeve and full-sleeve collared shirts with reinforced pocket corners, neat collar fusing, and durable button stitching.",
+      "fabricOptions": ["Cotton-poly poplin", "Yarn-dyed checks", "100% combed cotton"],
+      "colourOptions": ["Crisp white", "Sky blue", "Custom checks", "House stripes"],
+      "imageKey": "school-shirts",
+      "altText": "Design concept school uniform shirt on studio mannequin"
+    },
+    {
+      "id": "school-trousers",
+      "name": "School Trousers & Shorts",
+      "shortDescription": "Smart-fit shorts and full trousers featuring strong waistbands, bar-tacked belt loops, and deep utility pockets.",
+      "fabricOptions": ["Poly-viscose suiting", "Cotton-rich twill", "Terry-rayon blend"],
+      "colourOptions": ["Navy blue", "Charcoal grey", "Khaki", "Bottle green"],
+      "imageKey": "school-trousers",
+      "altText": "Design concept tailored school trousers in navy blue"
+    },
+    {
+      "id": "school-skirts",
+      "name": "Pleated Skirts",
+      "shortDescription": "Crisply knife-pleated or box-pleated skirts engineered to hold pleat sharpness through repeated home washes.",
+      "fabricOptions": ["Poly-viscose suiting", "Yarn-dyed check suiting", "Matty suiting"],
+      "colourOptions": ["Navy blue", "Maroon", "Custom tartan check", "Slate grey"],
+      "imageKey": "school-skirts",
+      "altText": "Design concept pleated school skirt on studio form"
+    },
+    {
+      "id": "school-pinafores",
+      "name": "Pinafores & Churidar Overcoats",
+      "shortDescription": "Structured jumper pinafores and Kerala-style sleeveless overcoat vests paired with checked churidar tops and salwar bottoms for comfortable all-day movement.",
+      "fabricOptions": ["Poly-viscose suiting", "Checked poly-cotton", "Soft gabardine"],
+      "colourOptions": ["Navy blue", "Maroon", "School check", "Deep teal"],
+      "imageKey": "school-churidar",
+      "altText": "Design concept Kerala-style school uniform pinafore and churidar overcoat set"
+    },
+    {
+      "id": "school-ties",
+      "name": "School Ties & Belts",
+      "shortDescription": "Custom striped or crested ties paired with matching buckle belts in junior, middle, and senior student lengths.",
+      "fabricOptions": ["Micro-jacquard polyester", "Woven twill silk-feel"],
+      "colourOptions": ["Custom dual-stripe", "Crested solid navy", "Maroon & gold"],
+      "imageKey": "hero-suit-collar-tie",
+      "altText": "Design concept striped school tie and crisp collar"
+    },
+    {
+      "id": "school-blazers",
+      "name": "School Blazers",
+      "shortDescription": "Structured academic blazers with breathable half-lining, embroidered crest pocket, and clean lapel shaping for formal occasions.",
+      "fabricOptions": ["Terry-wool blend", "Poly-viscose gabardine"],
+      "colourOptions": ["Forma navy", "Deep maroon", "Bottle green", "Black"],
+      "imageKey": "uniform-corporate",
+      "altText": "Design concept tailored academic blazer"
+    },
+    {
+      "id": "school-sports-tshirts",
+      "name": "House Sports T-Shirts",
+      "shortDescription": "Collar polo and crew-neck sports T-shirts stitched in vibrant house colours for PT periods and annual sports meets.",
+      "fabricOptions": ["Breathable honeycomb pique", "Cotton-rich jersey", "Moisture-wicking micro-knit"],
+      "colourOptions": ["House red", "Royal blue", "Emerald green", "Amber yellow"],
+      "imageKey": "uniform-dress-codes",
+      "altText": "Design concept house sports polo T-shirt"
+    },
+    {
+      "id": "school-track-pants",
+      "name": "Track Pants",
+      "shortDescription": "Comfortable elasticated track bottoms with contrast side piping and double-stitched seams built for active playground wear.",
+      "fabricOptions": ["Cotton-poly interlock", "Super-poly sports knit", "NS lycra blend"],
+      "colourOptions": ["Navy with contrast pipe", "Black", "Charcoal"],
+      "imageKey": "svg:track-pants",
+      "altText": "Design concept school sports track pants"
+    }
+  ],
+  "climateGuidance": {
+    "heading": "Fabrics Suited to Kerala's Heat, Humidity & Monsoon",
+    "paragraphs": [
+      "Malappuram and Kozhikode experience warm afternoons, high coastal humidity, and heavy monsoon showers between June and September. Heavy synthetic fabrics trap sweat during long school hours, while pure untreated cotton can wrinkle quickly and take longer to dry in damp weather.",
+      "We guide school management committees toward balanced cotton-rich shirting blends that allow airflow while keeping collars crisp after domestic laundering. For skirts, pinafores, and trousers, medium-weight poly-viscose weaves dry quickly overnight during the rains and retain neat pleats without heavy ironing."
+    ],
+    "recommendedWeaves": [
+      {
+        "name": "60/40 Cotton-Poly Poplin",
+        "detail": "Smooth airflow on skin with steady crease recovery and minimal shrinkage across weekly washes."
+      },
+      {
+        "name": "Medium GSM Poly-Viscose Suiting",
+        "detail": "Holds sharp knife pleats on skirts and pinafores while resisting muddy monsoon splashes and drying fast."
+      },
+      {
+        "name": "Combed Cotton Pique & Interlock",
+        "detail": "Soft against skin for house PT uniforms, allowing moisture evaporation during outdoor physical training."
+      }
+    ]
+  },
+  "customisation": {
+    "heading": "School Crest Branding, Sizing & Colour Consistency",
+    "summary": "Every institutional identity element is planned before cutting so primary, high school, and senior batches look unified.",
+    "options": [
+      {
+        "title": "Exact Shade & Check Matching",
+        "detail": "We record dye lot references and check patterns so mid-year new admission batches match April stock."
+      },
+      {
+        "title": "Crest Embroidery & Pocket Badges",
+        "detail": "Dense computerised embroidery directly on shirt pockets and blazers, or woven detachable crest badges."
+      },
+      {
+        "title": "Screen & Heat-Transfer House Prints",
+        "detail": "Clean house names, mottos, and back lettering on PT T-shirts that stay intact through frequent washing."
+      },
+      {
+        "title": "Full Student Size Grading",
+        "detail": "Graded patterns covering pre-primary juniors through senior secondary students, plus custom measurements for outlier fits."
+      }
+    ]
+  },
+  "orderingNotes": [
+    "Share your existing uniform samples, check swatches, or design brief along with estimated student counts per class.",
+    "We provide fabric swatches and a stitched sample garment for Principal and PTA committee approval prior to bulk cutting.",
+    "Packs can be bundled class-wise or size-wise with clear inner labels for smooth school store distribution."
+  ],
+  "faqs": [
+    {
+      "question": "Can you match our school's existing check pattern or shade?",
+      "answer": "Yes. Bring a physical swatch or garment sample to our Manjeri showroom or send clear references. We verify fabric weave, stripe spacing, and shade depth before sample approval."
+    },
+    {
+      "question": "Do you supply uniforms from LKG up to Class 12?",
+      "answer": "Yes. Our pattern blocks cover early primary sizes through senior secondary fits, including custom-tailored measurements where standard sizes do not fit comfortably."
+    },
+    {
+      "question": "Which fabric works best for Kerala's rainy season?",
+      "answer": "A balanced cotton-poly shirting paired with medium-weight poly-viscose suiting offers breathable comfort during humid days while drying reliably overnight during monsoon months."
+    },
+    {
+      "question": "Can we reorder smaller batches for mid-year admissions?",
+      "answer": "Yes. Because we log your approved fabric codes, thread shades, and embroidery files, follow-up orders for new students remain consistent with your main academic batch."
+    },
+    {
+      "question": "Are the listed school items ready-made or stitched to order?",
+      "answer": "The items shown here represent our proposed school range. Every institution's order is stitched to your confirmed fabric, colour, crest, and sizing specifications."
+    }
+  ],
+  "relatedSlugs": ["dress-codes", "corporate", "hospitality"]
+}

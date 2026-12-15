@@ -1,0 +1,129 @@
+{
+  "slug": "dress-codes",
+  "order": 7,
+  "name": "Dress Codes & Team Wear",
+  "shortLabel": "Dress Codes",
+  "iconKey": "dress-codes",
+  "seoTitle": "Custom Dress Codes and Team Wear - Forma",
+  "seoDescription": "Custom team dress codes in Kerala: coordinated event wear, team T-shirts, themed staff outfits, college and club dress codes tailored in Manjeri.",
+  "mainKeyword": "custom team dress Kerala",
+  "h1": "Custom Dress Codes & Coordinated Team Wear in Kerala",
+  "homeSummary": "Coordinated event wear, team T-shirts, college batch outfits, club dress codes and themed attire.",
+  "copyAngle": "One coordinated look for events and organisations",
+  "heroImageKey": "uniform-dress-codes",
+  "heroImageAlt": "Design concept adult Indian team member wearing coordinated deep blue and white trim polo shirt and chinos",
+  "introduction": [
+    "Annual conferences, college arts festivals, alumni meets, showroom launches, and community clubs all look far stronger when every member wears one coordinated outfit. Forma Unifying creates custom team dress in Kerala tailored for organisations, colleges, clubs, and event crews across Malappuram, Kozhikode, and surrounding districts.",
+    "Unlike off-the-shelf printed tees that shrink unevenly or arrive in mismatched dye lots, our dress-code programmes combine custom colour blocking, clean collar trims, matched fabric shades across men's and women's styles, and crisp embroidery or screen printing.",
+    "From coordinated polo T-shirts and smart casual button-downs to themed ethnic-inspired event shirts and club jackets, we ensure your entire group steps onto the stage or event floor looking sharp together."
+  ],
+  "garments": [
+    {
+      "id": "dc-event-wear",
+      "name": "Coordinated Event Wear",
+      "shortDescription": "Smart tailored event shirts and matching tops designed for product launches, exhibitions, conferences, and corporate offsites.",
+      "fabricOptions": ["Combed cotton poplin", "Linen-look cotton blend", "Soft oxford"],
+      "colourOptions": ["Forma blue", "Crisp white", "Event theme shades"],
+      "imageKey": "svg:event-shirt",
+      "altText": "Design concept coordinated team event shirt"
+    },
+    {
+      "id": "dc-team-tshirts",
+      "name": "Custom Team T-Shirts & Polos",
+      "shortDescription": "Tipped collar polos and crew-neck tees with custom sleeve panels, contrast plackets, and crisp batch prints or embroidery.",
+      "fabricOptions": ["220 GSM combed cotton pique", "180 GSM bio-washed jersey", "Dry-fit knit"],
+      "colourOptions": ["Navy & red", "Royal blue & white", "Emerald", "Black"],
+      "imageKey": "uniform-dress-codes",
+      "altText": "Design concept custom team polo T-shirt"
+    },
+    {
+      "id": "dc-themed-staff",
+      "name": "Themed Staff & Festive Outfits",
+      "shortDescription": "Coordinated showroom and hospitality outfits for Onam, Eid, anniversary campaigns, and seasonal retail promotions.",
+      "fabricOptions": ["Cotton slub weave", "Soft cotton-poly shirting", "Handloom-feel blends"],
+      "colourOptions": ["Ivory & gold accent", "Deep maroon", "Royal blue", "Custom palette"],
+      "imageKey": "svg:festive-shirt",
+      "altText": "Design concept themed staff celebration outfit"
+    },
+    {
+      "id": "dc-college-club",
+      "name": "College & Club Dress Codes",
+      "shortDescription": "Unified department shirts, union blazers, sports club polos, and alumni reunion apparel sized for mixed student and member groups.",
+      "fabricOptions": ["Bio-washed cotton knit", "Cotton-poly oxford", "Light terry suiting"],
+      "colourOptions": ["Custom college palette", "Dual-tone panels", "Classic navy"],
+      "imageKey": "svg:club-varsity",
+      "altText": "Design concept college and club team dress code"
+    }
+  ],
+  "climateGuidance": {
+    "heading": "All-Day Comfort for Crowded Events & Outdoor Programmes",
+    "paragraphs": [
+      "College festivals, outdoor exhibitions, and multi-day conferences in Kerala often run under warm marquees and stage lights. Stiff synthetic promo tees trap heat within an hour and leave volunteers uncomfortable before afternoon sessions.",
+      "We prioritise bio-washed combed cotton jerseys, breathable cotton pique, and light cotton-rich shirting so teams look crisp in group photographs and stay comfortable from registration desk to closing ceremony."
+    ],
+    "recommendedWeaves": [
+      {
+        "name": "180–200 GSM Bio-Washed Cotton",
+        "detail": "Soft hand-feel for event crew T-shirts with low shrinkage and smooth printing surface."
+      },
+      {
+        "name": "220 GSM Combed Cotton Pique",
+        "detail": "Smart structured collar for college clubs, dealer conventions, and exhibition staff."
+      },
+      {
+        "name": "Cotton-Blend Oxford & Slub",
+        "detail": "Elevated dress-code texture for formal reunions, showroom launches, and festive team days."
+      }
+    ]
+  },
+  "customisation": {
+    "heading": "Turn Your Theme Colour & Logo Into One Cohesive Look",
+    "summary": "Flexible colour blocking, print techniques, and parallel cuts so every participant feels comfortable.",
+    "options": [
+      {
+        "title": "Custom Cut-and-Sew Colour Panels",
+        "detail": "Add contrast shoulder stripes, tipped collars, or sleeve bands matched directly to your event identity."
+      },
+      {
+        "title": "Embroidery, Screen & DTF Prints",
+        "detail": "Choose refined chest embroidery for formal dress codes or vibrant multi-colour graphics for college fests."
+      },
+      {
+        "title": "Matched Men's, Women's & Kurti Cuts",
+        "detail": "Cut shirts, polos, and longer tunic silhouettes from the exact same dye batch for inclusive team styling."
+      },
+      {
+        "title": "Batch Sizing & Individual Packing",
+        "detail": "Sorted by team, department, or member list so event coordinators can distribute kits in minutes."
+      }
+    ]
+  },
+  "orderingNotes": [
+    "Send us your event date, approximate size breakdown, and artwork or colour moodboard.",
+    "We confirm fabric swatch and print/embroidery proof before cutting so your final group outfit matches expectations.",
+    "Ideal for colleges, cultural clubs, showroom launches, dealer meets, and corporate team days across Kerala."
+  ],
+  "faqs": [
+    {
+      "question": "Can we order matched shirts for men and longer tunics or kurtis for women in the same fabric?",
+      "answer": "Yes. Cutting both silhouettes from the same fabric batch ensures the colour and texture look completely unified in team photos."
+    },
+    {
+      "question": "What is the difference between plain printed tees and cut-and-sew dress codes?",
+      "answer": "Cut-and-sew lets you combine custom collar trims, sleeve piping, contrast plackets, and coordinated buttons rather than printing onto blank stock."
+    },
+    {
+      "question": "Do you handle college union blazers, department shirts, and fest T-shirts?",
+      "answer": "Yes. We stitch custom college dress codes ranging from casual festival tees to formal union shirts and blazers."
+    },
+    {
+      "question": "Should we choose embroidery or printing for our event logo?",
+      "answer": "Embroidery gives polos and button-downs a refined, permanent finish, while screen or heat-transfer prints work well for detailed multi-colour event artwork."
+    },
+    {
+      "question": "How do we collect sizes accurately from a large club or college batch?",
+      "answer": "We provide a clear chest-and-length measurement chart you can share with members, or arrange sample sizing pieces for your coordinators."
+    }
+  ],
+  "relatedSlugs": ["corporate", "school", "hospitality"]
+}

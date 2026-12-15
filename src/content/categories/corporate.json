@@ -1,0 +1,156 @@
+{
+  "slug": "corporate",
+  "order": 2,
+  "name": "Corporate Uniforms",
+  "shortLabel": "Corporate",
+  "iconKey": "corporate",
+  "seoTitle": "Corporate Uniforms in Kerala - Forma Unifying",
+  "seoDescription": "Tailored corporate uniforms for Calicut, Malappuram and Kerala offices. Formal shirts, blazers, waistcoats, trousers, skirts, ties and branded polo shirts.",
+  "mainKeyword": "corporate uniforms Calicut",
+  "h1": "Corporate Uniforms & Executive Tailoring in Kerala",
+  "homeSummary": "Tailored formal shirts, blazers, waistcoats, trousers, ties, scarves and executive polo shirts.",
+  "copyAngle": "Brand identity and a smart, consistent team",
+  "heroImageKey": "uniform-corporate",
+  "heroImageAlt": "Design concept adult Indian corporate executive wearing tailored navy blazer, crisp white shirt, trousers and tie",
+  "introduction": [
+    "First impressions in showrooms, corporate offices, financial branches, and client-facing dealerships are shaped by how cohesively your team presents itself. Forma Unifying manufactures corporate uniforms in Kerala for organisations in Calicut, Malappuram, and beyond—combining crisp executive tailoring with comfortable everyday wearability.",
+    "Rather than forcing staff into stiff, generic off-the-rack separates, we coordinate men's and women's ensembles across matching fabric lots. Formal shirts, structured blazers, tailored waistcoats, trousers, skirts, neckties, scarves, and smart polo shirts are finished with sharp collar stays, clean topstitching, and subtle embroidered brand marks.",
+    "Whether outfitting front-desk executives, branch sales advisors, or field management teams, our tailoring process keeps your corporate palette unified across every department and branch."
+  ],
+  "garments": [
+    {
+      "id": "corp-shirts",
+      "name": "Formal Executive Shirts",
+      "shortDescription": "Tailored full-sleeve and half-sleeve shirts in men's and women's silhouettes with structured collars and clean French seams.",
+      "fabricOptions": ["Giza cotton blend", "Poly-cotton pinpoint oxford", "Fil-a-fil shirting"],
+      "colourOptions": ["Optical white", "Ice blue", "Corporate navy", "Charcoal"],
+      "imageKey": "svg:formal-shirt",
+      "altText": "Design concept tailored formal corporate shirt"
+    },
+    {
+      "id": "corp-trousers",
+      "name": "Formal Trousers",
+      "shortDescription": "Flat-front and pleated office trousers featuring balanced drape, durable pocket pocketing, and crisp crease retention.",
+      "fabricOptions": ["Poly-viscose suiting", "Poly-wool blend", "Stretch gabardine"],
+      "colourOptions": ["Deep navy", "Graphite grey", "Jet black", "Taupe"],
+      "imageKey": "svg:formal-trousers",
+      "altText": "Design concept tailored formal corporate trousers"
+    },
+    {
+      "id": "corp-blazers",
+      "name": "Corporate Blazers",
+      "shortDescription": "Two-button structured jackets with breathable half or full lining, inner utility pockets, and precise shoulder balance.",
+      "fabricOptions": ["Terry-rayon suiting", "Poly-wool worsted", "Matte twill"],
+      "colourOptions": ["Forma blue", "Midnight navy", "Charcoal", "Slate"],
+      "imageKey": "uniform-corporate",
+      "altText": "Design concept tailored navy corporate blazer and shirt"
+    },
+    {
+      "id": "corp-waistcoats",
+      "name": "Tailored Waistcoats",
+      "shortDescription": "Smart sleeveless waistcoats with adjustable back tabs and matching buttons—ideal for Kerala offices without heavy jackets.",
+      "fabricOptions": ["Poly-viscose suiting", "Textured suiting", "Satin-back twill"],
+      "colourOptions": ["Navy blue", "Charcoal", "Burgundy accent", "Black"],
+      "imageKey": "svg:waistcoat",
+      "altText": "Design concept tailored office waistcoat"
+    },
+    {
+      "id": "corp-skirts",
+      "name": "Corporate Skirts",
+      "shortDescription": "Knee-length A-line and straight-cut office skirts with concealed zip closures and comfortable back vents.",
+      "fabricOptions": ["Stretch poly-viscose", "Two-way comfort suiting"],
+      "colourOptions": ["Navy blue", "Charcoal grey", "Black"],
+      "imageKey": "svg:office-skirt",
+      "altText": "Design concept tailored women's corporate skirt"
+    },
+    {
+      "id": "corp-ties-scarves",
+      "name": "Corporate Ties & Scarves",
+      "shortDescription": "Coordinated silk-feel neckties and printed or solid ladies' scarves matching your exact brand colour accent.",
+      "fabricOptions": ["Micro-jacquard woven", "Soft crepe chiffon (scarves)", "Satin twill"],
+      "colourOptions": ["Brand blue & red", "Custom Pantone accent", "Diagonal stripe"],
+      "imageKey": "hero-suit-collar-tie",
+      "altText": "Design concept corporate silk tie and collar"
+    },
+    {
+      "id": "corp-polos",
+      "name": "Corporate Polo Shirts",
+      "shortDescription": "Smart-casual combed cotton pique polos with tipping collars and chest embroidery for Fridays, field teams, and dealer meets.",
+      "fabricOptions": ["220 GSM combed cotton pique", "Cotton-poly honeycomb knit"],
+      "colourOptions": ["Navy with red trim", "White", "Royal blue", "Graphite"],
+      "imageKey": "uniform-dress-codes",
+      "altText": "Design concept executive embroidered polo shirt"
+    }
+  ],
+  "climateGuidance": {
+    "heading": "Tailoring Structured Office Wear for Warm Kerala Workdays",
+    "paragraphs": [
+      "Corporate teams in Kozhikode and Malappuram often move between air-conditioned offices and humid outdoor client visits. Traditional heavy wool suiting feels oppressive by midday, while flimsy shirting loses its collar crispness after a single commute.",
+      "We recommend high-breathability cotton-rich shirting paired with lightweight tropical-weave suiting and half-lined blazers or waistcoats. Waistcoats in particular deliver an executive silhouette without trapping shoulder heat."
+    ],
+    "recommendedWeaves": [
+      {
+        "name": "Pinpoint Oxford & Poplin Shirting",
+        "detail": "Structured weave that keeps collars crisp under ties while letting air circulate through warm commutes."
+      },
+      {
+        "name": "Tropical-Weight Poly-Viscose",
+        "detail": "Clean formal drape without bulk, resisting seat creases during desk work and travel."
+      },
+      {
+        "name": "Breathable Pique Knit",
+        "detail": "Ideal for field sales and service executives needing smart collar structure with T-shirt comfort."
+      }
+    ]
+  },
+  "customisation": {
+    "heading": "Brand Identity Across Every Department",
+    "summary": "Keep reception, sales, and management teams visibly unified while respecting role distinctions.",
+    "options": [
+      {
+        "title": "Precision Logo Embroidery",
+        "detail": "Clean satin-stitch corporate logos placed on shirt pockets, blazer lapels, or polo chests."
+      },
+      {
+        "title": "Coordinated Contrast Piping & Collar Trim",
+        "detail": "Subtle inner collar bands, cuff contrast, or custom tie/scarf accents matched to your brand palette."
+      },
+      {
+        "title": "Name Badges & Monogramming",
+        "detail": "Optional magnetic or pin-back name badge alignment and individual cuff or pocket monogramming."
+      },
+      {
+        "title": "Men's & Women's Parallel Fits",
+        "detail": "Separate darted women's blocks and tailored men's cuts stitched from the exact same dye lot."
+      }
+    ]
+  },
+  "orderingNotes": [
+    "Share your brand guidelines, logo vector artwork, and department headcount breakdown.",
+    "Our team can arrange measurement sessions or provide size-try sets for your staff in Malappuram and Calicut.",
+    "Each employee's garments can be packed individually with name and size labels for effortless HR distribution."
+  ],
+  "faqs": [
+    {
+      "question": "Can you design matching uniforms for both men and women staff?",
+      "answer": "Yes. We cut dedicated men's and women's patterns from identical fabric rolls so colours and textures match seamlessly across the entire office."
+    },
+    {
+      "question": "Do you support corporate offices in Calicut and across Kerala?",
+      "answer": "Yes. From our Manjeri manufacturing base, we regularly serve offices, showrooms, and institutions across Calicut, Malappuram, and wider Kerala."
+    },
+    {
+      "question": "What if a waistcoat suits our team better than a full blazer?",
+      "answer": "Waistcoats are very popular in Kerala's climate. They give front-desk and showroom teams a sharp layered look while staying light and airy."
+    },
+    {
+      "question": "Can we combine formal shirts with casual Friday polo T-shirts?",
+      "answer": "Yes. Many corporate clients pair four days of formal shirting with a coordinated embroidered polo shirt in matching brand colours."
+    },
+    {
+      "question": "How do you handle sizing for new employees joining later?",
+      "answer": "We retain your approved pattern blocks, fabric references, and logo embroidery digitisation so add-on orders for new hires stay consistent."
+    }
+  ],
+  "relatedSlugs": ["hospitality", "hypermarket", "dress-codes"]
+}

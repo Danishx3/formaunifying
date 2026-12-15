@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FormaWatermark from '../../components/FormaWatermark.astro';
+import { getImageAsset } from '../../data/images';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
+);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+];
+---
+
+<BaseLayout
+  title="Uniform Guides & Blog in Kerala - Forma Unifying"
+  description="Practical guides on choosing school uniform fabrics for Kerala's climate, planning bulk uniform orders, and selecting hospital scrub colours and fabrics."
+  canonicalPath="/blog/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="relative overflow-hidden bg-forma-blue text-white slant-bottom pt-10 pb-20 md:pb-24">
+    <FormaWatermark class="absolute -right-10 top-4 w-72 h-72 text-white opacity-[0.06]" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <Breadcrumbs items={breadcrumbs} darkBg={true} />
+      <h1 class="heading-brochure text-3xl sm:text-5xl text-white">
+        Uniform Guides & Articles
+      </h1>
+      <p class="text-white/90 max-w-2xl text-base leading-relaxed">
+        Practical textile, sizing, and ordering guides written for schools, hospitals, offices, and retail teams across Malappuram, Kozhikode, and Kerala.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8">
+        {posts.map((post) => {
+          const img = getImageAsset(post.data.heroImageKey);
+          return (
+            <article class="tailor-card rounded-2xl border border-forma-border bg-forma-surface overflow-hidden flex flex-col">
+              <a href={`/blog/${post.id}/`} class="block aspect-[4/3] bg-white overflow-hidden">
+                <Picture
+                  src={img}
+                  formats={['avif', 'webp']}
+                  widths={[400, 720]}
+                  sizes="(max-width: 767px) 92vw, 30vw"
+                  alt={post.data.heroImageAlt}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </a>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between text-xs text-forma-muted mb-2">
+                    <span class="font-bold uppercase tracking-wider text-forma-red">{post.data.categoryTag}</span>
+                    <span>{post.data.readTime}</span>
+                  </div>
+                  <h2 class="font-display font-bold text-xl text-forma-ink leading-snug">
+                    <a href={`/blog/${post.id}/`} class="hover:text-forma-blue transition-colors">
+                      {post.data.title}
+                    </a>
+                  </h2>
+                  <p class="text-sm text-forma-muted mt-2.5 leading-relaxed">{post.data.excerpt}</p>
+                </div>
+                <div class="pt-3 border-t border-forma-border flex items-center justify-between text-xs">
+                  <time datetime={post.data.publishDate} class="text-forma-muted">
+                    {new Date(post.data.publishDate).toLocaleDateString('en-IN', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })}
+                  </time>
+                  <a href={`/blog/${post.id}/`} class="thread-link font-bold text-forma-blue">
+                    Read article &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

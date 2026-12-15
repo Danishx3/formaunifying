@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy Policy', href: '/privacy/' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy - Forma Unifying"
+  description="Privacy policy explaining how Forma Unifying handles enquiries, WhatsApp chats, click-to-load maps and analytics."
+  canonicalPath="/privacy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-forma-surface border-b border-forma-border py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="heading-brochure text-3xl sm:text-4xl text-forma-ink">Privacy Policy</h1>
+      <p class="text-sm text-forma-muted">Last updated: 15 December 2026</p>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-sm sm:text-base text-forma-ink/90 leading-relaxed">
+      <div>
+        <h2 class="font-display font-bold text-xl text-forma-blue mb-2">1. Who We Are</h2>
+        <p>
+          This website is operated by <strong>{SITE.brand}</strong>, located at {SITE.address.full}. If you have any privacy questions, contact us at <a href={SITE.emailHref} class="text-forma-blue underline">{SITE.email}</a> or {SITE.phone}.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-xl text-forma-blue mb-2">2. WhatsApp & Direct Enquiries</h2>
+        <p>
+          When you click any enquiry button or submit the contact enquiry form on this website, your browser prepares a message and opens WhatsApp directly with our team ({SITE.phone}). Your WhatsApp conversation is governed by WhatsApp's own privacy terms, and we use details you share solely to respond to your uniform enquiry and prepare quotations or samples.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-xl text-forma-blue mb-2">3. Third-Party Services & Maps</h2>
+        <p>
+          Interactive Google Maps embeds on this site load only when you click to view them. We do not load third-party map trackers before you choose to open the map.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-xl text-forma-blue mb-2">4. Analytics</h2>
+        <p>
+          Where enabled, basic website analytics helps us understand which uniform categories visitors explore and whether WhatsApp or phone buttons are working properly. We do not sell personal contact details to third parties.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-xl text-forma-blue mb-2">5. Access or Deletion Requests</h2>
+        <p>
+          To request correction or deletion of enquiry details you shared with us, email <a href={SITE.emailHref} class="text-forma-blue underline">{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

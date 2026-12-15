@@ -1,0 +1,138 @@
+{
+  "slug": "hospital",
+  "order": 4,
+  "name": "Hospital Uniforms",
+  "shortLabel": "Hospital",
+  "iconKey": "hospital",
+  "seoTitle": "Hospital Uniforms and Scrubs in Kerala - Forma",
+  "seoDescription": "Breathable hospital uniforms in Kerala: medical scrubs, doctor coats, nurse uniforms, patient gowns and housekeeping sets tailored for frequent washing.",
+  "mainKeyword": "hospital uniforms Kerala",
+  "h1": "Hospital Uniforms & Medical Scrubs in Kerala",
+  "homeSummary": "Breathable scrubs, doctor coats, nurse uniforms, patient gowns and housekeeping sets.",
+  "copyAngle": "Breathable, frequent washing, role-based colours",
+  "heroImageKey": "uniform-hospital",
+  "heroImageAlt": "Design concept adult Indian healthcare professional wearing slate blue medical scrubs and tailored white doctor coat",
+  "introduction": [
+    "Hospitals, clinics, dental centres, and diagnostic laboratories across Malappuram, Calicut, and wider Kerala require medical attire that remains breathable during long ward rounds while surviving rigorous daily laundering. Forma Unifying stitches hospital uniforms in Kerala designed for clear role differentiation, effortless movement, and clean professional drape.",
+    "Our proposed healthcare range includes V-neck scrub tops and drawstring trousers, structured white doctor coats, tailored nurse uniforms, easy-tie patient gowns, and practical housekeeping sets. Every garment is constructed with clean double-stitched seams, deep instrument pockets, and side vents so clinicians and care teams stay comfortable on 12-hour shifts.",
+    "By coding scrubs, nursing tunics, and support uniforms in distinct shades, hospitals make it simple for patients and visitors to identify every care team role at a glance."
+  ],
+  "garments": [
+    {
+      "id": "hosp-scrubs",
+      "name": "Medical Scrubs (Top & Trouser Sets)",
+      "shortDescription": "Relaxed V-neck scrub tops with side slits and pen slots paired with half-elastic drawstring trousers with deep cargo pockets.",
+      "fabricOptions": ["Breathable cotton-poly poplin", "Soft CVC stretch twill", "Fine poly-viscose"],
+      "colourOptions": ["Slate blue", "Surgical teal", "Ceil blue", "Wine maroon"],
+      "imageKey": "uniform-hospital",
+      "altText": "Design concept healthcare medical scrubs and white coat"
+    },
+    {
+      "id": "hosp-doctor-coats",
+      "name": "Doctor Consultation & Lab Coats",
+      "shortDescription": "Crisp full-sleeve and half-sleeve white coats with notched lapels, stethoscope pockets, back vent, and clean button plackets.",
+      "fabricOptions": ["Combed cotton-poly gabardine", "210 GSM mercerised twill"],
+      "colourOptions": ["Optical white", "Off-white"],
+      "imageKey": "svg:doctor-coat",
+      "altText": "Design concept crisp tailored white doctor coat"
+    },
+    {
+      "id": "hosp-nurse-uniforms",
+      "name": "Nurse Uniforms (Tunics & Coats)",
+      "shortDescription": "Tailored nursing tunics and kurti-trouser sets with comfortable shoulder ease, deep hip pockets, and neat contrast collar piping.",
+      "fabricOptions": ["Soft cotton-rich poplin", "Breathable poly-cotton suiting"],
+      "colourOptions": ["Teal blue", "Powder blue", "White with navy piping", "Peach"],
+      "imageKey": "uniform-nurse",
+      "altText": "Design concept adult Indian nurse wearing tailored teal nursing uniform"
+    },
+    {
+      "id": "hosp-patient-gowns",
+      "name": "Patient Gowns",
+      "shortDescription": "Soft, modest wrap-around and back-tie patient gowns engineered for effortless dressing, comfort, and commercial wash durability.",
+      "fabricOptions": ["100% breathable cotton casement", "Soft cotton-poly sheeting"],
+      "colourOptions": ["Pastel green", "Light sky blue", "Soft print checks"],
+      "imageKey": "svg:patient-gown",
+      "altText": "Design concept comfortable cotton hospital patient gown"
+    },
+    {
+      "id": "hosp-housekeeping",
+      "name": "Hospital Housekeeping Sets",
+      "shortDescription": "Practical button-front shirts, kurti tops, and dark easy-wash trousers designed for ward support and facility maintenance staff.",
+      "fabricOptions": ["Durable poly-cotton twill", "Easy-care suiting"],
+      "colourOptions": ["Steel grey", "Deep green", "Royal blue", "Brown"],
+      "imageKey": "svg:housekeeping-set",
+      "altText": "Design concept hospital support and housekeeping uniform"
+    }
+  ],
+  "climateGuidance": {
+    "heading": "Breathability & Frequent Laundering in Kerala Healthcare",
+    "paragraphs": [
+      "Healthcare uniforms are washed far more frequently than ordinary office wear, often with warm water and strong laundry detergents. Fabrics that lack colour stability fade rapidly into dull patches, while dense synthetic weaves trap heat in non-air-conditioned wards and outpatient corridors.",
+      "We guide hospitals toward balanced cotton-poly blends and breathable poplin weaves that feel cool against the skin, release stains readily, and retain their structured silhouette wash after wash. Note: Forma Unifying manufactures general hospital and clinical workwear—we do not claim medical or sterile certifications."
+    ],
+    "recommendedWeaves": [
+      {
+        "name": "Cotton-Rich Scrub Poplin",
+        "detail": "Lightweight airflow during continuous ward rounds while holding clean V-neck and pocket shapes."
+      },
+      {
+        "name": "Mercerised Coat Gabardine",
+        "detail": "Crisp white surface for doctor coats with sturdy drape capable of supporting stethoscopes and notepads."
+      },
+      {
+        "name": "Colour-Fast Twill Blends",
+        "detail": "Consistent shade retention across departmental scrubs and housekeeping batches after frequent washing."
+      }
+    ]
+  },
+  "customisation": {
+    "heading": "Departmental Colour Coding & Hospital Emblems",
+    "summary": "Clear visual separation between doctors, nursing staff, technicians, and support personnel.",
+    "options": [
+      {
+        "title": "Department Colour Palette",
+        "detail": "Assign distinct scrub and tunic shades across OPD, ICU support, dental, paediatric, and diagnostic units."
+      },
+      {
+        "title": "Hospital Crest & Wing Embroidery",
+        "detail": "Clean direct chest embroidery for hospital emblems and department labels without rough backing."
+      },
+      {
+        "title": "Contrast Collar & Pocket Piping",
+        "detail": "Subtle coloured piping on nursing tunics and white coats to align with institutional branding."
+      },
+      {
+        "title": "Name & Designation Badges",
+        "detail": "Consistent chest alignment for embroidered names or detachable hospital ID/name badge holders."
+      }
+    ]
+  },
+  "orderingNotes": [
+    "Share your department list (doctors, nurses, ward staff, housekeeping, patient linen) and estimated quantities.",
+    "We supply fabric shade cards and stitched size samples so nursing superintendents and HR teams can test fit and wash performance.",
+    "Repeat orders for new resident batches or clinic expansions match archived fabric codes and embroidery files."
+  ],
+  "faqs": [
+    {
+      "question": "Can we assign different scrub colours for different hospital departments?",
+      "answer": "Yes. Most hospitals choose separate colours for nursing teams, surgical support, reception, and housekeeping so patients and staff recognise roles immediately."
+    },
+    {
+      "question": "Do your hospital uniforms hold up to frequent institutional washing?",
+      "answer": "We recommend colour-fast cotton-poly poplin and twill blends with reinforced pocket bar-tacks and double-stitched seams built for frequent wash cycles."
+    },
+    {
+      "question": "Do you offer both tunic-trouser sets and traditional nursing coats?",
+      "answer": "Yes. We stitch modern V-neck scrubs, tailored collar tunics with trousers, and classic nursing coats depending on your hospital dress code."
+    },
+    {
+      "question": "Are your scrubs or gowns marketed with medical or sterile certifications?",
+      "answer": "No. Forma Unifying focuses on tailored garment craftsmanship, comfort, and frequent-wash durability without claiming medical or safety certifications."
+    },
+    {
+      "question": "Can smaller clinics and dental centres order custom embroidered coats?",
+      "answer": "Yes. Whether outfitting a multi-department hospital or a single-branch clinic in Malappuram or Kozhikode, share your headcount for a tailored quote."
+    }
+  ],
+  "relatedSlugs": ["hospitality", "corporate", "industrial"]
+}

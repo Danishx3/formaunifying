@@ -1,0 +1,138 @@
+{
+  "slug": "hospitality",
+  "order": 6,
+  "name": "Hospitality Uniforms",
+  "shortLabel": "Hospitality",
+  "iconKey": "hospitality",
+  "seoTitle": "Hotel and Restaurant Uniforms in Kerala - Forma",
+  "seoDescription": "Tailored chef coats, aprons, waiter shirts, front-office suits and housekeeping uniforms for hotels, cafes and resorts across Kerala.",
+  "mainKeyword": "chef coats and hotel uniforms Kerala",
+  "h1": "Hotel, Resort & Restaurant Uniforms in Kerala",
+  "homeSummary": "Crisp chef coats, waiter shirts, aprons, front-office suits and housekeeping uniforms.",
+  "copyAngle": "Elegant look, easy movement, stain care",
+  "heroImageKey": "uniform-hospitality",
+  "heroImageAlt": "Design concept adult Indian chef wearing crisp double-breasted white chef coat, waist apron and dark trousers",
+  "introduction": [
+    "From boutique resorts and business hotels in Kozhikode to busy restaurants and cafés across Malappuram, hospitality teams set the mood before a single dish reaches the table. Forma Unifying designs chef coats and hotel uniforms in Kerala that balance refined guest-facing presentation with kitchen-tested ease of movement.",
+    "Our proposed hospitality collection spans double-breasted chef coats, spill-ready bib and waist aprons, crisp waiter and steward shirts, tailored front-office suits, and durable housekeeping uniforms. Each piece is patterned around real hospitality tasks—generous armhole reach for plating and tray service, stain-friendly weave finishes, and crisp collar styling that looks sharp through dinner rush.",
+    "Whether you run a multi-outlet hotel property or an independent specialty kitchen, we unify front-of-house elegance and back-of-house practicality."
+  ],
+  "garments": [
+    {
+      "id": "hospit-chef-coats",
+      "name": "Double-Breasted Chef Coats",
+      "shortDescription": "Classic crossover chef jackets with reversible front flap, sleeve thermometer pocket, mandarin collar, and breathable back yoke.",
+      "fabricOptions": ["Combed cotton twill", "Easy-care poly-cotton gabardine"],
+      "colourOptions": ["Crisp white", "Charcoal black", "Navy with red piping"],
+      "imageKey": "uniform-hospitality",
+      "altText": "Design concept crisp double-breasted chef coat"
+    },
+    {
+      "id": "hospit-aprons",
+      "name": "Kitchen & Barista Aprons",
+      "shortDescription": "Full bib and bistro waist aprons with adjustable neck straps, centre pen/pad pockets, and durable tie tapes.",
+      "fabricOptions": ["Heavy canvas twill", "Spill-resistant poly-cotton"],
+      "colourOptions": ["Jet black", "Forma navy", "Olive", "Striped bistro"],
+      "imageKey": "svg:kitchen-apron",
+      "altText": "Design concept hospitality waist and bib apron"
+    },
+    {
+      "id": "hospit-waiter-shirts",
+      "name": "Waiter & Steward Shirts",
+      "shortDescription": "Mandarin-collar and classic spread-collar service shirts with tailored gussets for effortless tray carrying and table service.",
+      "fabricOptions": ["Breathable cotton-poly poplin", "Textured dobby shirting"],
+      "colourOptions": ["Crisp white", "Black", "Deep burgundy", "Slate"],
+      "imageKey": "svg:waiter-shirt",
+      "altText": "Design concept tailored waiter service shirt"
+    },
+    {
+      "id": "hospit-front-office",
+      "name": "Front-Office Reception Suits",
+      "shortDescription": "Refined reception blazers, waistcoats, trousers, and scarves tailored to reflect your hotel's architectural and brand tone.",
+      "fabricOptions": ["Tropical poly-viscose suiting", "Matte stretch twill"],
+      "colourOptions": ["Midnight navy", "Charcoal", "Sand beige", "Custom accent"],
+      "imageKey": "hero-suit-collar-tie",
+      "altText": "Design concept tailored hotel front-office suit and collar"
+    },
+    {
+      "id": "hospit-housekeeping",
+      "name": "Housekeeping & Room Attendant Sets",
+      "shortDescription": "Smart asymmetric tunics, polo sets, and dark trousers offering unrestricted kneeling, reaching, and crisp corridor presence.",
+      "fabricOptions": ["Easy-care poly-cotton suiting", "Soft twill"],
+      "colourOptions": ["Muted teal", "Taupe", "Navy blue", "Burgundy"],
+      "imageKey": "svg:hotel-housekeeping",
+      "altText": "Design concept tailored hotel housekeeping tunic and trousers"
+    }
+  ],
+  "climateGuidance": {
+    "heading": "Kitchen Heat, Coastal Humidity & Easy Stain Care",
+    "paragraphs": [
+      "Commercial kitchens generate intense heat on top of Kerala's ambient humidity, while dining rooms demand spotless crispness from breakfast buffet through late dinner service. Heavy aprons feel exhausting after hours on foot, and delicate fabrics show spice or oil marks permanently.",
+      "We guide chefs toward breathable cotton-rich coats with optional underarm mesh panels or half-sleeve cuts, paired with medium-weight twill aprons that handle frequent wash cycles without puckering."
+    ],
+    "recommendedWeaves": [
+      {
+        "name": "210 GSM Combed Chef Twill",
+        "detail": "Structured crisp look that withstands hot kitchen lines while remaining comfortable across long shifts."
+      },
+      {
+        "name": "Stain-Friendly Poly-Cotton Apron Canvas",
+        "detail": "Tightly woven surface resists quick soaking from kitchen splashes and cleans cleanly in regular washes."
+      },
+      {
+        "name": "Lightweight Reception Suiting",
+        "detail": "Keeps front-desk staff looking tailored in humid lobbies without the bulk of winter-weight suiting."
+      }
+    ]
+  },
+  "customisation": {
+    "heading": "Signature Branding from Kitchen to Concierge",
+    "summary": "Unify your property's visual identity across culinary, service, front-office, and housekeeping departments.",
+    "options": [
+      {
+        "title": "Chef Coat Piping & Button Details",
+        "detail": "Custom collar, cuff, and placket piping with knot buttons or concealed snap fasteners."
+      },
+      {
+        "title": "Embroidered Crests & Chef Names",
+        "detail": "Left-chest property logos and optional embroidered executive chef names and titles."
+      },
+      {
+        "title": "Coordinated Service Accessories",
+        "detail": "Matching neckties, bow ties, reception scarves, and contrast-stitched bistro aprons."
+      },
+      {
+        "title": "Role-Specific Pocket Tailoring",
+        "detail": "Thermometer sleeve slots on chef coats and order-pad pockets on server aprons."
+      }
+    ]
+  },
+  "orderingNotes": [
+    "List your departments—kitchen brigade, restaurant service, cafe baristas, front office, and housekeeping.",
+    "We provide colour swatches and stitched sample garments so management and executive chefs can approve fit and styling.",
+    "Reorders for seasonal staff or new restaurant outlets follow your saved pattern and embroidery specifications."
+  ],
+  "faqs": [
+    {
+      "question": "Can we order half-sleeve chef coats for hot kitchen lines?",
+      "answer": "Yes. Both traditional full-sleeve coats with turn-back cuffs and cooler half-sleeve chef jackets are available to suit your kitchen environment."
+    },
+    {
+      "question": "Do you make custom aprons for cafes, bakeries, and juice bars?",
+      "answer": "Yes. We stitch bib aprons and waist aprons in custom fabric shades with contrasting straps, pocket layouts, and embroidered cafe logos."
+    },
+    {
+      "question": "Can waiter shirts and reception suits share the same brand accent colour?",
+      "answer": "Yes. We coordinate tie shades, collar piping, scarves, and apron accents so front-office and dining teams feel cohesively styled."
+    },
+    {
+      "question": "How do housekeeping uniforms stay neat during active room turnover?",
+      "answer": "We use easy-care poly-cotton tunics and trousers with deep side vents and stretch comfort at the shoulders for effortless movement."
+    },
+    {
+      "question": "Can executive chefs have their names embroidered on coats?",
+      "answer": "Yes. Individual name and designation embroidery can be added neatly above the chest pocket alongside your property logo."
+    }
+  ],
+  "relatedSlugs": ["corporate", "hypermarket", "dress-codes"]
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "hypermarket",
+  "order": 3,
+  "name": "Hypermarket Uniforms",
+  "shortLabel": "Hypermarket",
+  "iconKey": "hypermarket",
+  "seoTitle": "Supermarket and Hypermarket Uniforms - Forma",
+  "seoDescription": "Durable supermarket staff uniforms in Kerala. Staff polos, cashier shirts, aprons, caps, vests and supervisor shirts colour-coded for easy store identification.",
+  "mainKeyword": "supermarket staff uniforms Kerala",
+  "h1": "Supermarket & Hypermarket Staff Uniforms in Kerala",
+  "homeSummary": "Colour-coded staff polos, cashier shirts, aprons, caps, vests and floor supervisor shirts.",
+  "copyAngle": "Easy staff identification, long shifts, colour coding by role",
+  "heroImageKey": "uniform-hypermarket",
+  "heroImageAlt": "Design concept adult Indian hypermarket staff member in blue polo with red collar trim, apron and trousers",
+  "introduction": [
+    "In busy supermarkets, retail chains, and hypermarkets across Kerala, customers need to spot floor assistants, cashiers, bakery staff, and supervisors in a fraction of a second. Forma Unifying stitches supermarket staff uniforms in Kerala built for high visibility, tidy presentation, and all-day comfort through demanding retail shifts.",
+    "From bright colour-coded polo shirts and crisp billing-counter shirts to stain-resistant bib aprons, caps, utility vests, and distinct supervisor attire, we help retail owners turn store teams into an unmistakable brand asset. Every seam is constructed to endure frequent bending, shelf stocking, trolley handling, and daily machine washing.",
+    "Whether you run a neighbourhood supermarket in Malappuram or a multi-aisle hypermarket in Kozhikode, our garments keep every department neatly differentiated and comfortable."
+  ],
+  "garments": [
+    {
+      "id": "hyper-polos",
+      "name": "Floor Staff Polo Shirts",
+      "shortDescription": "High-visibility pique polos with contrast collar tipping, pen pocket on sleeve or chest, and side-slit ease for shelf stocking.",
+      "fabricOptions": ["Cotton-poly pique (220 GSM)", "Dry-fit honeycomb knit"],
+      "colourOptions": ["Royal blue / red trim", "Brand green", "Crimson red", "Charcoal"],
+      "imageKey": "uniform-hypermarket",
+      "altText": "Design concept retail hypermarket floor staff polo shirt"
+    },
+    {
+      "id": "hyper-shirts",
+      "name": "Cashier & Counter Shirts",
+      "shortDescription": "Crisp half-sleeve button shirts designed for billing counters and customer service desks with neat logo embroidery.",
+      "fabricOptions": ["Easy-care poly-cotton poplin", "Micro-check shirting"],
+      "colourOptions": ["Sky blue", "White with contrast placket", "Navy"],
+      "imageKey": "svg:cashier-shirt",
+      "altText": "Design concept crisp cashier counter uniform shirt"
+    },
+    {
+      "id": "hyper-aprons",
+      "name": "Store & Fresh-Section Aprons",
+      "shortDescription": "Bib and waist aprons with deep billing/scanner pockets and sturdy neck straps for bakery, meat, produce, and deli counters.",
+      "fabricOptions": ["Heavy cotton-poly twill", "Spill-shedding gabardine"],
+      "colourOptions": ["Forma blue", "Forest green", "Black", "Maroon"],
+      "imageKey": "svg:bib-apron",
+      "altText": "Design concept durable retail counter apron"
+    },
+    {
+      "id": "hyper-caps",
+      "name": "Branded Staff Caps",
+      "shortDescription": "Structured 6-panel baseball caps and hygiene mesh-top caps for fresh food counters with crisp front logo embroidery.",
+      "fabricOptions": ["Brushed cotton twill", "Cotton-mesh combination"],
+      "colourOptions": ["Navy blue", "Red", "Black", "White"],
+      "imageKey": "svg:staff-cap",
+      "altText": "Design concept branded retail staff cap"
+    },
+    {
+      "id": "hyper-vests",
+      "name": "Utility & Trolley Vests",
+      "shortDescription": "Sleeveless zip or button retail vests with scanner and notepad pockets for warehouse, loading, and parking-bay staff.",
+      "fabricOptions": ["240 GSM poly-cotton twill", "Breathable mesh-back twill"],
+      "colourOptions": ["Blue with contrast binding", "High-vis amber", "Dark grey"],
+      "imageKey": "svg:utility-vest",
+      "altText": "Design concept retail utility vest with pockets"
+    },
+    {
+      "id": "hyper-supervisors",
+      "name": "Supervisor & Floor Manager Shirts",
+      "shortDescription": "Distinct executive shirts or contrast-collared polos that immediately separate floor managers from general aisle staff.",
+      "fabricOptions": ["Pinpoint cotton blend", "Fine twill shirting"],
+      "colourOptions": ["Charcoal grey", "Deep navy", "White with navy collar"],
+      "imageKey": "uniform-corporate",
+      "altText": "Design concept supervisor uniform shirt"
+    }
+  ],
+  "climateGuidance": {
+    "heading": "Comfort Through 10-Hour Shifts & Frequent Washing",
+    "paragraphs": [
+      "Retail associates walk kilometres of aisles every day, move between cold chiller sections and warm loading bays, and wash their uniforms several times a week. Cheap polyester knits pill quickly and trap body odour, whereas thin shirts lose shape around the collar.",
+      "We pair cotton-rich pique knits with durable cotton-poly twill aprons so moisture evaporates quickly while dyes remain vivid after repeated detergent washes."
+    ],
+    "recommendedWeaves": [
+      {
+        "name": "Cotton-Poly Honeycomb Pique",
+        "detail": "Breathable open texture that resists pilling, keeps collar shape, and washes clean without heavy ironing."
+      },
+      {
+        "name": "240 GSM Poly-Cotton Twill",
+        "detail": "Sturdy enough for pockets carrying barcode scanners and cutters without tearing at the corners."
+      },
+      {
+        "name": "Easy-Care Oxford Shirting",
+        "detail": "Gives floor supervisors and billing cashiers a neat, crisp collar profile throughout long weekend rushes."
+      }
+    ]
+  },
+  "customisation": {
+    "heading": "Role-Based Colour Coding & Store Branding",
+    "summary": "Visual clarity helps shoppers find help faster and keeps floor teams organised across departments.",
+    "options": [
+      {
+        "title": "Department Colour Coding",
+        "detail": "Distinct collar trims, apron shades, or shirt colours for cashiers, grocery aisles, fresh bakery, and supervisors."
+      },
+      {
+        "title": "Front & Back Logo Placement",
+        "detail": "High-contrast chest embroidery paired with crisp back prints so customers spot staff from behind in crowded aisles."
+      },
+      {
+        "title": "Functional Utility Pockets",
+        "detail": "Customised pen slots, mobile/scanner holsters, and reinforced waist apron pockets tailored to store workflows."
+      },
+      {
+        "title": "Inclusive Size Runs",
+        "detail": "Comfortable relaxed-fit patterns from S to 4XL so every team member can reach, lift, and stock comfortably."
+      }
+    ]
+  },
+  "orderingNotes": [
+    "Tell us your department breakdown (aisle staff, cashiers, fresh counter, security/loading, supervisors).",
+    "We help map out a coordinated colour scheme using your store logo palette and prepare a physical sample kit.",
+    "Repeat restock orders for seasonal peaks like Onam, Eid, and festive sales follow the exact same colour and print specs."
+  ],
+  "faqs": [
+    {
+      "question": "How can we differentiate supervisors from regular floor staff?",
+      "answer": "We commonly recommend a contrast shirt colour—such as charcoal or white with brand trim—while floor staff wear vibrant branded polos, making hierarchy clear at a glance."
+    },
+    {
+      "question": "Can pockets be customised to hold handheld barcode scanners?",
+      "answer": "Yes. We can reinforce apron pockets or add bar-tacked chest and vest pockets sized for store scanners, pens, and order pads."
+    },
+    {
+      "question": "Will the bright polo and apron colours fade after frequent washing?",
+      "answer": "We source colour-fast dyed fabrics designed for regular domestic and commercial laundering, and confirm shade stability before bulk production."
+    },
+    {
+      "question": "Do you supply matching caps and aprons together with shirts?",
+      "answer": "Yes. Polos, cashier shirts, aprons, utility vests, and branded caps can all be produced together in matching colour lots."
+    },
+    {
+      "question": "Can we start with a single store and expand to new branches later?",
+      "answer": "Yes. All colour codes, print screens, and embroidery files are archived so new branches receive identical uniforms."
+    }
+  ],
+  "relatedSlugs": ["hospitality", "corporate", "industrial"]
+}

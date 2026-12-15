@@ -1,0 +1,179 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FormaWatermark from '../components/FormaWatermark.astro';
+import OptionalProofBlocks from '../components/OptionalProofBlocks.astro';
+import { SITE, buildWhatsAppUrl } from '../data/site';
+import { getImageAsset } from '../data/images';
+import { WHY_FORMA } from '../data/process';
+
+const sewingImg = getImageAsset('sewing-machine-closeup');
+const swatchesImg = getImageAsset('fabric-swatches');
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+];
+
+const waUrl = buildWhatsAppUrl('Hello Forma Unifying, I would like to arrange a visit to discuss uniforms.');
+---
+
+<BaseLayout
+  title="About Forma Unifying - Manjeri Uniform Manufacturer"
+  description="Learn about Forma Unifying, a dedicated uniform manufacturing company in Manjeri, Malappuram, Kerala focused on quality craftsmanship, precision and comfort."
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="relative overflow-hidden bg-forma-blue text-white slant-bottom pt-10 pb-20 md:pb-24">
+    <FormaWatermark class="absolute -left-10 top-6 w-80 h-80 text-white opacity-[0.06]" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} darkBg={true} />
+      <h1 class="heading-brochure text-3xl sm:text-5xl text-white">
+        About Forma Unifying
+      </h1>
+      <p class="tagline-serif text-2xl sm:text-3xl text-white/95">
+        "{SITE.tagline}"
+      </p>
+    </div>
+  </section>
+
+  <!-- Brochure Story & Studio Visual -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red">
+          Who We Are
+        </p>
+        <h2 class="heading-brochure text-2xl sm:text-4xl text-forma-ink">
+          Craftsmanship in Every Stitch
+        </h2>
+        <div class="space-y-4 text-forma-muted leading-relaxed text-base">
+          {SITE.aboutText.map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            class="px-6 py-3 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold"
+          >
+            Enquire on WhatsApp &rarr;
+          </a>
+          <a href="/process/" class="px-6 py-3 rounded-md border border-forma-border hover:border-forma-blue text-forma-blue text-sm font-bold">
+            Explore Our Process
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl overflow-hidden border border-forma-border aspect-[4/3] sm:col-span-2">
+          <Picture
+            src={sewingImg}
+            formats={['avif', 'webp']}
+            widths={[480, 960]}
+            sizes="(max-width: 1023px) 92vw, 46vw"
+            alt="Close-up of industrial tailoring sewing machine stitching navy blue uniform fabric"
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-forma-border aspect-[4/3]">
+          <Picture
+            src={swatchesImg}
+            formats={['avif', 'webp']}
+            widths={[360, 640]}
+            sizes="(max-width: 639px) 92vw, 22vw"
+            alt="Uniform fabric swatches and tailor shears on cutting table"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <!-- Workshop photo placeholder for authentic factory photography -->
+        <div class="rounded-2xl border-2 border-dashed border-forma-border bg-forma-surface p-6 flex flex-col justify-center text-center aspect-[4/3]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-forma-blue">Workshop Photo Slot</span>
+          <p class="text-xs text-forma-muted mt-2 leading-relaxed">
+            Reserved for authentic photographs of the Forma Unifying cutting table, embroidery unit, and tailoring line in Manjeri.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craftsmanship Values -->
+  <section class="py-14 md:py-20 bg-forma-surface border-y border-forma-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">
+          Our Values
+        </p>
+        <h2 class="heading-brochure text-2xl sm:text-4xl text-forma-blue">
+          What Guides Every Batch
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {WHY_FORMA.map((item) => (
+          <div class="p-6 rounded-2xl bg-white border border-forma-border">
+            <div class="w-8 h-1 bg-forma-red rounded-full mb-3"></div>
+            <h3 class="font-display font-bold text-lg text-forma-ink">{item.title}</h3>
+            <p class="text-sm text-forma-muted mt-2 leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <OptionalProofBlocks />
+
+  <!-- Visit Invitation -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-forma-deep text-white p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/75">
+            Visit Us in Manjeri
+          </p>
+          <h2 class="heading-brochure text-2xl sm:text-3xl text-white">
+            Inspect Fabrics & Samples in Person
+          </h2>
+          <p class="text-sm text-white/85 leading-relaxed">
+            School management boards, HR teams, hospital buyers, and business owners across Malappuram and Kozhikode are welcome to visit our Manjeri location to inspect fabric swatches and discuss garment specifications directly.
+          </p>
+          <p class="text-sm font-semibold text-white pt-1">
+            {SITE.address.full}
+          </p>
+          <p class="text-xs text-white/75">Opening hours: {SITE.hours.display}</p>
+        </div>
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            class="w-full text-center px-5 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold"
+          >
+            Schedule a Visit on WhatsApp
+          </a>
+          <a
+            href={SITE.phoneHref}
+            data-track="call"
+            class="w-full text-center px-5 py-3.5 rounded-md bg-white text-forma-deep hover:bg-forma-surface text-sm font-bold"
+          >
+            Call {SITE.phone}
+          </a>
+          <a
+            href={SITE.address.mapQueryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full text-center px-5 py-2.5 rounded-md border border-white/25 text-white text-xs font-semibold hover:bg-white/10"
+          >
+            Get Directions on Google Maps &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

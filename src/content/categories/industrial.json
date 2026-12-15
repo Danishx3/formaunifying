@@ -1,0 +1,138 @@
+{
+  "slug": "industrial",
+  "order": 5,
+  "name": "Industrial Workwear",
+  "shortLabel": "Industrial",
+  "iconKey": "industrial",
+  "seoTitle": "Industrial Workwear in Kerala - Forma Unifying",
+  "seoDescription": "Tough factory uniforms in Kerala: heavy-duty work shirts, cargo trousers, coveralls, boiler suits and reflective vests with reinforced stitching.",
+  "mainKeyword": "factory uniforms Kerala",
+  "h1": "Industrial & Factory Workwear in Kerala",
+  "homeSummary": "Heavy-duty work shirts, cargo trousers, coveralls, boiler suits and reflective utility vests.",
+  "copyAngle": "Durability, reinforced stitching, utility pockets",
+  "heroImageKey": "uniform-industrial",
+  "heroImageAlt": "Design concept adult Indian industrial technician in heavy-duty navy work shirt, reflective vest and cargo trousers",
+  "introduction": [
+    "Manufacturing plants, workshops, logistics warehouses, automotive bays, and engineering units across Kerala need workwear that handles friction, tools, and grease without tearing at the seams. Forma Unifying manufactures factory uniforms in Kerala focused on structural garment strength, practical storage, and technician comfort.",
+    "Our proposed industrial range covers heavyweight work shirts, multi-pocket cargo trousers, full-body coveralls, boiler suits, and high-visibility vests. Stress zones such as pocket corners, crotch seams, knee panels, and belt loops receive reinforced stitching and bar-tacking so garments stay serviceable across demanding shifts.",
+    "While we prioritise tough fabrics and utility-driven tailoring, Forma Unifying does not claim safety or PPE certifications—our focus is reliable everyday workwear built around your plant workflow."
+  ],
+  "garments": [
+    {
+      "id": "ind-work-shirts",
+      "name": "Heavy-Duty Work Shirts",
+      "shortDescription": "Button-front and concealed-placket work shirts with twin flap chest pockets, pen divider, and double-needle yoke stitching.",
+      "fabricOptions": ["210–240 GSM cotton twill", "Durable poly-cotton drill"],
+      "colourOptions": ["Navy blue", "Khaki", "Slate grey", "Royal blue"],
+      "imageKey": "svg:work-shirt",
+      "altText": "Design concept heavy-duty industrial work shirt"
+    },
+    {
+      "id": "ind-cargo-trousers",
+      "name": "Cargo & Utility Trousers",
+      "shortDescription": "Action-fit trousers with expandable side bellows pockets, reinforced knee panels, and wide belt loops for heavy belts.",
+      "fabricOptions": ["260–280 GSM cotton drill", "Ripstop poly-cotton"],
+      "colourOptions": ["Deep navy", "Charcoal", "Olive", "Khaki"],
+      "imageKey": "svg:cargo-trousers",
+      "altText": "Design concept reinforced cargo work trousers"
+    },
+    {
+      "id": "ind-coveralls",
+      "name": "One-Piece Coveralls",
+      "shortDescription": "Full-length workshop coveralls with two-way concealed front zipper, elasticated waist back, and pleated action-back shoulders.",
+      "fabricOptions": ["240–280 GSM 100% cotton drill", "Heavy poly-cotton twill"],
+      "colourOptions": ["Royal blue", "Navy blue", "Orange", "Grey"],
+      "imageKey": "uniform-coverall",
+      "altText": "Design concept adult Indian technician in royal blue one-piece coverall"
+    },
+    {
+      "id": "ind-boiler-suits",
+      "name": "Boiler Suits",
+      "shortDescription": "Generously cut workshop boiler suits featuring snap-flap pockets, side pass-through openings, and reinforced cuffs.",
+      "fabricOptions": ["Heavyweight cotton drill", "Twill weave blend"],
+      "colourOptions": ["Navy", "Royal blue", "Khaki"],
+      "imageKey": "svg:boiler-suit",
+      "altText": "Design concept tailored factory boiler suit"
+    },
+    {
+      "id": "ind-reflective-vests",
+      "name": "Reflective Utility Vests",
+      "shortDescription": "Sleeveless zip-front vests fitted with reflective tape bands and radio/ID loops for warehouse bays and yard teams.",
+      "fabricOptions": ["Polyester twill", "Breathable mesh-front fabric"],
+      "colourOptions": ["High-vis yellow", "High-vis orange", "Navy with reflective trim"],
+      "imageKey": "uniform-industrial",
+      "altText": "Design concept reflective utility work vest"
+    }
+  ],
+  "climateGuidance": {
+    "heading": "Heavy-Duty Workwear Balanced for Humid Factory Floors",
+    "paragraphs": [
+      "Factory floors, service workshops, and loading docks in Malappuram and Kozhikode combine heat from machinery with Kerala's natural humidity. Overly thick synthetic coveralls make technicians overheat quickly, while thin shirting wears through at elbows and pockets within weeks.",
+      "We balance fabric GSM and weave breathability—using cotton-rich drill weaves for skin contact and airflow alongside action-back shoulder pleats and underarm ease so workers stay productive without restriction."
+    ],
+    "recommendedWeaves": [
+      {
+        "name": "100% Cotton Drill (240–260 GSM)",
+        "detail": "Naturally breathable on warm shop floors while offering high abrasion resistance and crisp pocket structure."
+      },
+      {
+        "name": "Poly-Cotton Work Twill",
+        "detail": "Reduces shrinkage and speeds up drying after industrial washing while holding dark navy and grey shades."
+      },
+      {
+        "name": "Ripstop Grid Blend",
+        "detail": "Cross-hatched reinforcement yarn helps stop small workshop snags from spreading across cargo trousers."
+      }
+    ]
+  },
+  "customisation": {
+    "heading": "Reinforced Utility & Team Identification",
+    "summary": "Custom pocket layouts, concealed hardware, and durable branding tailored to your plant floor.",
+    "options": [
+      {
+        "title": "Reinforced Stress Points",
+        "detail": "Bar-tacked pocket mouths, triple-stitched outseams where requested, and double-layered knee patches."
+      },
+      {
+        "title": "Tool & Scanner Pocket Layouts",
+        "detail": "Customised ruler pockets, radio loops, pen dividers, and Velcro-flap chest storage."
+      },
+      {
+        "title": "Back & Chest Branding",
+        "detail": "Durable chest embroidery and large high-contrast back prints identifying company name and division."
+      },
+      {
+        "title": "Concealed Buttons & Zippers",
+        "detail": "Covered plackets for automotive and assembly bays to minimise accidental scratches on finished surfaces."
+      }
+    ]
+  },
+  "orderingNotes": [
+    "Tell us your plant environment (machining, automotive, warehouse, logistics, or maintenance) and team size.",
+    "We recommend fabric GSM and pocket placements, then stitch a test garment for supervisor and technician feedback.",
+    "Please note: we manufacture durable general workwear and do not claim PPE, flame-retardant, or safety certifications."
+  ],
+  "faqs": [
+    {
+      "question": "Can you add concealed buttons or covered zips for automotive workshops?",
+      "answer": "Yes. Concealed plackets and covered metal hardware are standard options on work shirts and coveralls to prevent surface scratches."
+    },
+    {
+      "question": "Do you claim any PPE or safety certifications on industrial garments?",
+      "answer": "No. Forma Unifying stitches durable general factory and workshop uniforms with reinforced seams and reflective tape options, without claiming safety certifications."
+    },
+    {
+      "question": "Which fabric is cooler for Kerala workshops—cotton drill or poly-cotton?",
+      "answer": "100% cotton drill breathes best in warm, non-air-conditioned bays, while poly-cotton twill offers lower shrinkage and faster drying for frequent washes."
+    },
+    {
+      "question": "Can cargo trouser and coverall pockets be sized for specific tools?",
+      "answer": "Yes. Share the dimensions of scanners, calipers, radios, or notebooks your staff carry and we adjust pocket depth and flap closures."
+    },
+    {
+      "question": "Do you supply separate colours for technicians, supervisors, and helpers?",
+      "answer": "Yes. Colour-coding shirts, piping, or coveralls makes floor supervision and visitor safety orientation much clearer."
+    }
+  ],
+  "relatedSlugs": ["hypermarket", "hospitality", "corporate"]
+}

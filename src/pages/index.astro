@@ -1,0 +1,605 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryIcon from '../components/icons/CategoryIcon.astro';
+import FormaWatermark from '../components/FormaWatermark.astro';
+import OptionalProofBlocks from '../components/OptionalProofBlocks.astro';
+import { SITE, buildWhatsAppUrl } from '../data/site';
+import { getImageAsset } from '../data/images';
+import { PROCESS_STEPS, WHY_FORMA } from '../data/process';
+import { HOME_FAQS } from '../data/homeFaqs';
+
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+
+const heroImg = getImageAsset('hero-suit-collar-tie');
+const sewingImg = getImageAsset('sewing-machine-closeup');
+const swatchesImg = getImageAsset('fabric-swatches');
+
+const heroWaUrl = buildWhatsAppUrl(
+  'Hello Forma Unifying, I would like to enquire about uniform manufacturing in Kerala.'
+);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const whatWeDoChars = 'WHAT WE DO'.split('');
+---
+
+<BaseLayout
+  title="Uniform Manufacturer in Manjeri, Kerala - Forma Unifying"
+  description="Forma Unifying manufactures custom school, corporate, hypermarket, hospital, industrial & hospitality uniforms in Manjeri, Kerala. Request a bulk quote today."
+  canonicalPath="/"
+  extraSchemas={[faqSchema]}
+  mobileWhatsappMessage="Hello Forma Unifying, I would like to enquire about uniforms."
+>
+  <!-- 1. HERO: Never delay or hide hero heading or main image -->
+  <section
+    data-hero-parallax
+    class="relative overflow-hidden bg-forma-blue text-white slant-bottom pb-20 md:pb-28 pt-10 md:pt-14"
+  >
+    <FormaWatermark class="absolute -left-16 top-6 w-96 h-96 text-white opacity-[0.06]" />
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase text-white/95">
+            <span class="w-2 h-2 rounded-full bg-forma-red"></span>
+            Manjeri · Malappuram · Kozhikode · Kerala
+          </p>
+
+          <h1 class="heading-brochure text-3xl sm:text-5xl lg:text-[3.35rem] text-white">
+            Uniform Manufacturer in Manjeri, Kerala
+          </h1>
+
+          <p class="tagline-serif text-2xl sm:text-3xl text-white/95">
+            "{SITE.tagline}"
+          </p>
+
+          <p class="text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed">
+            Precision-tailored school, corporate, hypermarket, hospital, industrial, hospitality uniforms and custom dress codes built for comfort across Kerala.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href={heroWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="whatsapp"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white font-bold text-sm sm:text-base tracking-wide shadow-lg transition-colors"
+            >
+              <span>Enquire on WhatsApp</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href={SITE.phoneHref}
+              data-track="call"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-white text-forma-deep hover:bg-forma-surface font-bold text-sm sm:text-base transition-colors shadow-md"
+            >
+              Call {SITE.phone}
+            </a>
+            <a
+              href="/lookbook/#try-on"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white underline underline-offset-4 px-2 py-2"
+            >
+              Try Colour Studio
+            </a>
+          </div>
+        </div>
+
+        <!-- Suit, collar and tie visual with gentle depth parallax layers -->
+        <div class="lg:col-span-5 relative mx-auto w-full max-w-md lg:max-w-none">
+          <div
+            data-parallax-bg
+            class="absolute -inset-3 sm:-inset-4 rounded-2xl bg-forma-deep border border-white/15 -rotate-2"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            data-parallax-fg
+            class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-forma-deep aspect-[4/5]"
+          >
+            <Picture
+              src={heroImg}
+              formats={['avif', 'webp']}
+              widths={[400, 640, 960]}
+              sizes="(max-width: 1023px) 92vw, 40vw"
+              alt="Tailored deep navy suit jacket, crisp white collar shirt and blue-red silk tie representing Forma Unifying craftsmanship"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <div
+            data-parallax-accent
+            class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-white text-forma-ink px-4 py-3 rounded-xl shadow-xl border border-forma-border"
+          >
+            <span class="w-3 h-3 rounded-full bg-forma-red shrink-0"></span>
+            <div class="text-xs leading-tight">
+              <p class="font-bold uppercase tracking-wider text-forma-blue">Tailoring Studio</p>
+              <p class="text-forma-muted mt-0.5">Sample approval before bulk cut</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main sections wrapper -->
+  <div id="home-sections-wrap" class="relative overflow-x-clip">
+
+    <!-- 2. "WHAT WE DO": Seven category cards (pinned horizontal rail on desktop, swipe list on mobile) -->
+    <section class="py-16 md:py-24 bg-white overflow-x-clip">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">
+            Seven Specialised Sectors
+          </p>
+          <h2
+            data-what-we-do-heading
+            class="heading-brochure text-3xl sm:text-4xl lg:text-5xl text-forma-blue"
+            aria-label="What We Do"
+          >
+            {whatWeDoChars.map((ch) => (
+              <span data-letter class="inline-block whitespace-pre">{ch}</span>
+            ))}
+          </h2>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <p class="text-sm text-forma-muted max-w-md">
+            Scroll across our seven proposed uniform categories. Each garment specification is customised to your institution or business.
+          </p>
+          <a href="/uniforms/" class="thread-link shrink-0 text-sm font-bold text-forma-blue">
+            All uniforms &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile hint (visible when JS/reduced-motion falls back to swipe) -->
+      <div data-swipe-hint class="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 mb-3 flex items-center justify-between text-xs font-semibold text-forma-muted">
+        <span class="inline-flex items-center gap-1.5 text-forma-blue">
+          <span class="w-4 h-0.5 bg-forma-red inline-block"></span>
+          Scroll or swipe categories
+        </span>
+        <span aria-hidden="true">&rarr;</span>
+      </div>
+
+      <div data-category-rail-wrapper class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip">
+        <div
+          data-category-rail-track
+          class="mobile-swipe-rail flex flex-nowrap gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-4 lg:pb-0"
+        >
+          {categories.map((cat) => {
+            const img = getImageAsset(cat.data.heroImageKey);
+            return (
+              <article class="tailor-card snap-start shrink-0 w-[62vw] max-w-[235px] sm:w-[250px] sm:max-w-none lg:w-[270px] bg-forma-surface border border-forma-border rounded-2xl overflow-hidden flex flex-col">
+                <a href={`/uniforms/${cat.data.slug}/`} class="relative block aspect-square bg-white overflow-hidden">
+                  <Picture
+                    src={img}
+                    formats={['avif', 'webp']}
+                    widths={[260, 480]}
+                    sizes="(max-width: 640px) 62vw, 270px"
+                    alt={cat.data.heroImageAlt}
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-white/90 backdrop-blur text-[10px] font-semibold text-forma-ink border border-forma-border">
+                    Design concept
+                  </span>
+                </a>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2 text-forma-blue mb-1.5">
+                      <span class="p-1.5 rounded-lg bg-white border border-forma-border">
+                        <CategoryIcon name={cat.data.iconKey} size={17} />
+                      </span>
+                      <h3 class="font-display font-extrabold italic uppercase text-base text-forma-ink">
+                        {cat.data.shortLabel}
+                      </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-forma-muted leading-relaxed line-clamp-2">
+                      {cat.data.homeSummary}
+                    </p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-forma-border">
+                    <a
+                      href={`/uniforms/${cat.data.slug}/`}
+                      class="thread-link text-xs sm:text-sm font-bold text-forma-blue"
+                    >
+                      Explore &rarr;
+                    </a>
+                    <a
+                      href={buildWhatsAppUrl(`Hello Forma Unifying, I would like to enquire about ${cat.data.name}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="whatsapp"
+                      class="text-xs font-bold text-forma-red hover:underline"
+                    >
+                      Enquire
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT SNIPPET BESIDE SEWING MACHINE CLOSE-UP + FLAT PATTERN TO FINISHED GARMENT -->
+    <section data-slant-reveal class="py-16 md:py-24 bg-forma-surface border-y border-forma-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red">
+              Craftsmanship & Tailoring
+            </p>
+            <h2 class="heading-brochure text-3xl sm:text-4xl text-forma-ink">
+              Precision in Every Stitch
+            </h2>
+            <div class="space-y-4 text-forma-muted leading-relaxed">
+              <p>{SITE.aboutText[0]}</p>
+              <p>{SITE.aboutText[1]}</p>
+            </div>
+
+            <!-- Flat pattern outline -> finished garment SVG scroll morph -->
+            <div
+              data-pattern-morph
+              class="bg-white border border-forma-border rounded-xl p-5 flex items-center gap-5"
+            >
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" aria-hidden="true">
+                  <!-- Flat pattern outline -->
+                  <path
+                    data-pattern-outline
+                    d="M36 22 L48 16 L60 24 L72 16 L84 22 L102 36 L94 56 L84 52 L84 102 L36 102 L36 52 L26 56 L18 36 Z"
+                    stroke="#004E9F"
+                    stroke-width="2"
+                    stroke-dasharray="5 4"
+                  />
+                  <!-- Finished collar & placket detail -->
+                  <g data-finished-garment>
+                    <path d="M48 16 L60 32 L72 16" stroke="#E30613" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M60 32 V98" stroke="#004E9F" stroke-width="2" />
+                    <rect x="68" y="48" width="10" height="12" rx="1.5" stroke="#004E9F" stroke-width="1.6" />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-forma-blue">
+                  From Pattern Block to Finished Garment
+                </p>
+                <p class="text-sm text-forma-muted mt-1">
+                  Careful pattern grading, clean collar fusing, and balanced seam tension turn raw Kerala-ready fabrics into sharp daily uniforms.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-5">
+              <a href="/about/" class="thread-link text-sm font-bold text-forma-blue">
+                About Forma Unifying &rarr;
+              </a>
+              <a href="/process/" class="thread-link text-sm font-bold text-forma-ink">
+                Explore fabric & measurement guide &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-forma-border aspect-[4/3] bg-white">
+              <Picture
+                src={sewingImg}
+                formats={['avif', 'webp']}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 1023px) 92vw, 46vw"
+                alt="Close-up of industrial sewing machine needle stitching deep navy uniform fabric"
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROCESS IN SIX STEPS WITH NEEDLE & THREAD PROGRESS -->
+    <section data-process-track class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">
+            Structured Workflow
+          </p>
+          <h2 class="heading-brochure text-3xl sm:text-4xl text-forma-blue">
+            Six Clear Steps to Your Order
+          </h2>
+        </div>
+
+        <!-- Needle and thread progress visual (visible on both mobile & desktop) -->
+        <div class="relative mb-8 md:mb-10" aria-hidden="true">
+          <div class="relative h-8 md:h-10 flex items-center">
+            <svg viewBox="0 0 1000 24" class="w-full h-5 md:h-6" fill="none" preserveAspectRatio="none">
+              <path d="M0 12 H1000" stroke="#D9E1EA" stroke-width="2" stroke-dasharray="6 6" />
+              <path
+                id="process-thread-path"
+                d="M0 12 H1000"
+                stroke="#E30613"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div
+              id="process-needle"
+              class="absolute left-0 top-1/2 -translate-y-1/2 w-9 md:w-10 h-6 flex items-center"
+            >
+              <svg viewBox="0 0 40 16" class="w-9 md:w-10 h-4" fill="none">
+                <path d="M2 8 H32 L38 8" stroke="#101820" stroke-width="2.2" stroke-linecap="round" />
+                <ellipse cx="7" cy="8" rx="3.2" ry="1.4" stroke="#E30613" stroke-width="1.4" fill="#FFFFFF" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {PROCESS_STEPS.map((item) => (
+            <li data-scroll-item class="p-6 rounded-2xl bg-forma-surface border border-forma-border flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-forma-blue text-white font-display font-bold text-sm">
+                    {item.step}
+                  </span>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-forma-muted">
+                    Step 0{item.step}
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-forma-ink">{item.title}</h3>
+                <p class="text-sm text-forma-muted mt-2 leading-relaxed">{item.shortDesc}</p>
+              </div>
+              <p class="text-xs font-semibold text-forma-blue pt-3 border-t border-forma-border">
+                {item.deliverable}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-8">
+          <a href="/process/" class="thread-link text-sm font-bold text-forma-blue">
+            View detailed customisation & measurement guide &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHY FORMA (Blue section with slant & faint "F" watermark) -->
+    <section class="relative overflow-hidden bg-forma-deep text-white slant-top slant-bottom py-24 md:py-32">
+      <FormaWatermark class="absolute right-0 bottom-0 w-[26rem] h-[26rem] text-white opacity-[0.06]" />
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-2">
+            Built for Daily Wear
+          </p>
+          <h2 class="heading-brochure text-3xl sm:text-4xl text-white">
+            Why Choose Forma Unifying
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {WHY_FORMA.map((pillar) => (
+            <div data-scroll-item class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+              <div class="w-8 h-1 bg-forma-red rounded-full mb-4"></div>
+              <h3 class="font-display font-bold text-lg text-white">{pillar.title}</h3>
+              <p class="text-sm text-white/85 mt-2 leading-relaxed">{pillar.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LOOKBOOK PREVIEW & COLOUR TRY-ON DEMO CALLOUT -->
+    <section data-slant-reveal class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center bg-forma-surface border border-forma-border rounded-3xl p-6 sm:p-10">
+          <div class="lg:col-span-6 space-y-5">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red">
+              Interactive Lookbook & Studio Demo
+            </p>
+            <h2 class="heading-brochure text-3xl sm:text-4xl text-forma-ink">
+              Test Garment Colours Before You Enquire
+            </h2>
+            <p class="text-forma-muted leading-relaxed">
+              Browse uniform design concepts across all seven categories or open our live SVG Colour Try-On Demo. Mix body, collar, and trim colours, preview a logo badge, and send your colour specification directly over WhatsApp.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a
+                href="/lookbook/#try-on"
+                class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold transition-colors"
+              >
+                Open Colour Try-On Demo
+              </a>
+              <a
+                href="/lookbook/"
+                class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white border border-forma-border hover:border-forma-blue text-forma-blue text-sm font-bold transition-colors"
+              >
+                Browse Lookbook
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div class="relative rounded-xl overflow-hidden border border-forma-border bg-white aspect-[4/3]">
+              <Picture
+                src={swatchesImg}
+                formats={['avif', 'webp']}
+                widths={[360, 640]}
+                sizes="(max-width: 1023px) 44vw, 24vw"
+                alt="Uniform fabric swatches with tailor shears and chalk on cutting table"
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-white/90 text-[11px] font-semibold text-forma-ink">
+                Design concept
+              </span>
+            </div>
+            <div class="relative rounded-xl overflow-hidden border border-forma-border bg-white aspect-[4/3] flex flex-col items-center justify-center p-4 text-center">
+              <svg viewBox="0 0 120 110" class="w-24 h-24" aria-hidden="true">
+                <path d="M32 22 L46 14 L60 22 L74 14 L88 22 L106 36 L98 54 L86 49 L86 98 L34 98 L34 49 L22 54 L14 36 Z" fill="#004E9F" />
+                <path d="M46 14 L60 28 L74 14 L68 11 L60 19 L52 11 Z" fill="#E30613" />
+                <rect x="66" y="42" width="12" height="10" rx="1.5" fill="#FFFFFF" opacity="0.9" />
+              </svg>
+              <span class="text-xs font-bold text-forma-blue mt-2">Full Dress Customiser</span>
+              <span class="text-[11px] text-forma-muted">Top · Bottom · Collar · Pockets · Logo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden ready-made proof components (visible only when verified data is added) -->
+    <OptionalProofBlocks />
+
+    <!-- 7. FAQ WITH SIX QUESTIONS -->
+    <section class="py-16 md:py-20 bg-forma-surface border-t border-forma-border">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">
+            Frequently Asked Questions
+          </p>
+          <h2 class="heading-brochure text-3xl sm:text-4xl text-forma-ink">
+            Common Questions About Bulk Orders
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {HOME_FAQS.map((faq) => (
+            <details data-scroll-item class="group bg-white border border-forma-border rounded-xl p-5 open:border-forma-blue transition-colors">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-forma-ink list-none">
+                <span>{faq.question}</span>
+                <span class="text-forma-blue font-bold text-lg shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-forma-muted leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING QUOTE BANNER AND CLICK-TO-LOAD MAP -->
+    <section class="py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 relative overflow-hidden rounded-3xl bg-forma-blue text-white p-8 sm:p-10 flex flex-col justify-between gap-6">
+            <FormaWatermark class="absolute -right-8 -bottom-10 w-64 h-64 text-white opacity-[0.08]" />
+            <div class="relative z-10 space-y-4">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
+                Start Your Uniform Enquiry
+              </p>
+              <h2 class="heading-brochure text-3xl sm:text-4xl text-white">
+                Ready to Discuss Fabrics, Sizing & Pricing?
+              </h2>
+              <p class="text-white/90 max-w-xl leading-relaxed">
+                Speak directly with Forma Unifying in Manjeri for schools, offices, retail stores, hospitals, factories, and hospitality teams across Malappuram, Kozhikode, and Kerala.
+              </p>
+            </div>
+            <div class="relative z-10 flex flex-wrap gap-3">
+              <a
+                href={heroWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="whatsapp"
+                class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white font-bold text-sm transition-colors"
+              >
+                Enquire on WhatsApp &rarr;
+              </a>
+              <a
+                href={SITE.phoneHref}
+                data-track="call"
+                class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-white text-forma-deep hover:bg-forma-surface font-bold text-sm transition-colors"
+              >
+                Call {SITE.phone}
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-3xl border border-forma-border bg-forma-surface p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-forma-red mb-1">Showroom Address</p>
+              <h3 class="font-display font-bold text-lg text-forma-ink">{SITE.brand} — Manjeri</h3>
+              <p class="text-sm text-forma-muted mt-1 leading-relaxed">{SITE.address.full}</p>
+            </div>
+
+            <div
+              id="home-map-slot"
+              class="relative rounded-2xl overflow-hidden border border-forma-border bg-white min-h-[200px] flex flex-col items-center justify-center p-5 text-center gap-3"
+            >
+              <p class="text-xs text-forma-muted max-w-xs">
+                Interactive map loads only on click to keep your mobile browsing fast.
+              </p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button
+                  type="button"
+                  id="load-home-map-btn"
+                  data-map-src={SITE.address.mapEmbedUrl}
+                  class="px-4 py-2 rounded-md bg-forma-blue hover:bg-forma-deep text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  Load Interactive Map
+                </button>
+                <a
+                  href={SITE.address.mapQueryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-md border border-forma-border bg-white hover:bg-forma-surface text-forma-ink text-xs font-semibold"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Initialise stitching animations promptly without blocking initial hero paint
+  const startAnim = async () => {
+    const { initStitchingAnimations } = await import('../scripts/stitchingAnimations');
+    await initStitchingAnimations();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startAnim, { once: true });
+  } else {
+    startAnim();
+  }
+
+  const mapBtn = document.getElementById('load-home-map-btn');
+  const mapSlot = document.getElementById('home-map-slot');
+  if (mapBtn && mapSlot) {
+    mapBtn.addEventListener('click', () => {
+      const src = mapBtn.getAttribute('data-map-src');
+      if (!src) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Forma Unifying Location Map — City Point Shopping Mall, Manjeri';
+      iframe.className = 'w-full h-56 border-0';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      mapSlot.innerHTML = '';
+      mapSlot.className = 'relative rounded-2xl overflow-hidden border border-forma-border bg-white';
+      mapSlot.appendChild(iframe);
+    });
+  }
+</script>

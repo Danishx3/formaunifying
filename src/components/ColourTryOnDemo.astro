@@ -1,0 +1,2024 @@
+---
+import { SITE } from '../data/site';
+
+const swatches = [
+  { name: 'Forma Blue', hex: '#0058AC' },
+  { name: 'Deep Navy', hex: '#0F2544' },
+  { name: 'Royal Cobalt', hex: '#1D4ED8' },
+  { name: 'Accent Red', hex: '#E30613' },
+  { name: 'Crisp White', hex: '#F8FAFC' },
+  { name: 'Sky Blue', hex: '#7DB2E0' },
+  { name: 'Surgical Teal', hex: '#0E7478' },
+  { name: 'Charcoal Ink', hex: '#26303B' },
+  { name: 'Steel Grey', hex: '#64748B' },
+  { name: 'Forest Green', hex: '#1B5E3C' },
+  { name: 'Burgundy', hex: '#6E1D2B' },
+  { name: 'Sand Khaki', hex: '#C2AC88' },
+  { name: 'Ivory Cream', hex: '#F5EFE2' },
+  { name: 'Amber High-Vis', hex: '#EAB308' },
+];
+
+const presets = [
+  {
+    label: 'Kerala School',
+    top: 'school-kerala',
+    bottom: 'salwar',
+    collarStyle: 'round',
+    sleeve: 'half',
+    sleeveMode: 'match',
+    pocketStyle: 'none',
+    closureStyle: 'buttons',
+    panelStyle: 'solid-panel',
+    accessory: 'none',
+    fabric: 'check',
+    body: { hex: '#0F2544', name: 'Deep Navy' },
+    sleeveCol: { hex: '#7DB2E0', name: 'Sky Blue' },
+    collar: { hex: '#7DB2E0', name: 'Sky Blue' },
+    trim: { hex: '#0058AC', name: 'Forma Blue' },
+    bottomCol: { hex: '#0F2544', name: 'Deep Navy' },
+    piping: false,
+    reflective: false,
+  },
+  {
+    label: 'Pinafore + Tie',
+    top: 'pinafore',
+    bottom: 'pleated-skirt',
+    collarStyle: 'spread',
+    sleeve: 'half',
+    sleeveMode: 'match',
+    pocketStyle: 'none',
+    closureStyle: 'buttons',
+    panelStyle: 'solid-panel',
+    accessory: 'tie',
+    fabric: 'poplin',
+    body: { hex: '#0F2544', name: 'Deep Navy' },
+    sleeveCol: { hex: '#7DB2E0', name: 'Sky Blue' },
+    collar: { hex: '#7DB2E0', name: 'Sky Blue' },
+    trim: { hex: '#E30613', name: 'Accent Red' },
+    bottomCol: { hex: '#0F2544', name: 'Deep Navy' },
+    piping: false,
+    reflective: false,
+  },
+  {
+    label: 'Hypermarket Bib',
+    top: 'apron-set',
+    bottom: 'trousers',
+    collarStyle: 'polo',
+    sleeve: 'half',
+    sleeveMode: 'contrast',
+    pocketStyle: 'lower',
+    closureStyle: 'buttons',
+    panelStyle: 'side-panels',
+    accessory: 'id-lanyard',
+    fabric: 'pique',
+    body: { hex: '#0058AC', name: 'Forma Blue' },
+    sleeveCol: { hex: '#0F2544', name: 'Deep Navy' },
+    collar: { hex: '#E30613', name: 'Accent Red' },
+    trim: { hex: '#E30613', name: 'Accent Red' },
+    bottomCol: { hex: '#26303B', name: 'Charcoal Ink' },
+    piping: true,
+    reflective: false,
+  },
+  {
+    label: 'Office Waistcoat',
+    top: 'waistcoat-set',
+    bottom: 'trousers',
+    collarStyle: 'spread',
+    sleeve: 'full',
+    sleeveMode: 'match',
+    pocketStyle: 'none',
+    closureStyle: 'buttons',
+    panelStyle: 'solid-panel',
+    accessory: 'tie',
+    fabric: 'twill',
+    body: { hex: '#26303B', name: 'Charcoal Ink' },
+    sleeveCol: { hex: '#F8FAFC', name: 'Crisp White' },
+    collar: { hex: '#F8FAFC', name: 'Crisp White' },
+    trim: { hex: '#E30613', name: 'Accent Red' },
+    bottomCol: { hex: '#26303B', name: 'Charcoal Ink' },
+    piping: false,
+    reflective: false,
+  },
+  {
+    label: 'Hospital Scrub',
+    top: 'scrub',
+    bottom: 'salwar',
+    collarStyle: 'vneck',
+    sleeve: 'half',
+    sleeveMode: 'match',
+    pocketStyle: 'lower',
+    closureStyle: 'concealed',
+    panelStyle: 'solid-panel',
+    accessory: 'id-lanyard',
+    fabric: 'poplin',
+    body: { hex: '#0E7478', name: 'Surgical Teal' },
+    sleeveCol: { hex: '#0E7478', name: 'Surgical Teal' },
+    collar: { hex: '#F8FAFC', name: 'Crisp White' },
+    trim: { hex: '#0058AC', name: 'Forma Blue' },
+    bottomCol: { hex: '#0E7478', name: 'Surgical Teal' },
+    piping: true,
+    reflective: false,
+  },
+  {
+    label: 'Chef Crisp',
+    top: 'chef-coat',
+    bottom: 'trousers',
+    collarStyle: 'mandarin',
+    sleeve: 'full',
+    sleeveMode: 'match',
+    pocketStyle: 'none',
+    closureStyle: 'double',
+    panelStyle: 'solid-panel',
+    accessory: 'bowtie',
+    fabric: 'twill',
+    body: { hex: '#F8FAFC', name: 'Crisp White' },
+    sleeveCol: { hex: '#F8FAFC', name: 'Crisp White' },
+    collar: { hex: '#26303B', name: 'Charcoal Ink' },
+    trim: { hex: '#E30613', name: 'Accent Red' },
+    bottomCol: { hex: '#26303B', name: 'Charcoal Ink' },
+    piping: true,
+    reflective: false,
+  },
+  {
+    label: 'Team Event Cut',
+    top: 'polo',
+    bottom: 'track',
+    collarStyle: 'polo',
+    sleeve: 'half',
+    sleeveMode: 'contrast',
+    pocketStyle: 'none',
+    closureStyle: 'buttons',
+    panelStyle: 'diagonal-sash',
+    accessory: 'none',
+    fabric: 'pique',
+    body: { hex: '#0058AC', name: 'Forma Blue' },
+    sleeveCol: { hex: '#0F2544', name: 'Deep Navy' },
+    collar: { hex: '#F8FAFC', name: 'Crisp White' },
+    trim: { hex: '#E30613', name: 'Accent Red' },
+    bottomCol: { hex: '#0F2544', name: 'Deep Navy' },
+    piping: true,
+    reflective: false,
+  },
+];
+---
+
+<section
+  id="try-on"
+  class="bg-forma-surface border border-forma-border rounded-3xl p-4 sm:p-8 lg:p-10"
+  aria-labelledby="try-on-heading"
+>
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+    <div>
+      <span class="inline-block px-2.5 py-1 rounded bg-white border border-forma-border text-[11px] font-bold uppercase tracking-wider text-forma-blue mb-2">
+        Design concept · Full Dress Customiser
+      </span>
+      <h2 id="try-on-heading" class="heading-brochure text-2xl sm:text-4xl text-forma-ink">
+        Full Uniform Design Studio
+      </h2>
+    </div>
+    <p class="text-sm text-forma-muted max-w-md">
+      Design every layer from cut-and-sew panels, collars, neckwear, buttons, pockets, and fit to 5 colour zones, front/back prints, PNG export, and local saved checkout.
+    </p>
+  </div>
+
+  <!-- Shared Link Loaded Banner -->
+  <div
+    id="tryon-shared-banner"
+    class="hidden mb-4 px-4 py-2.5 rounded-xl bg-white border border-forma-blue/40 text-xs text-forma-ink flex items-center justify-between gap-3"
+  >
+    <span>Loaded shared uniform design from link. You can edit, download, or save it below.</span>
+    <button type="button" id="tryon-reset-draft" class="font-bold text-forma-blue hover:underline cursor-pointer shrink-0">
+      Reset to default
+    </button>
+  </div>
+
+  <!-- Quick Sector Presets -->
+  <div class="mb-6 flex flex-wrap items-center gap-2">
+    <span class="text-xs font-bold uppercase tracking-wider text-forma-muted mr-1">Quick Presets:</span>
+    {presets.map((p) => (
+      <button
+        type="button"
+        data-preset={JSON.stringify(p)}
+        class="px-3 py-1.5 rounded-full bg-white border border-forma-border hover:border-forma-blue text-xs font-semibold text-forma-ink cursor-pointer transition-colors"
+      >
+        {p.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-8 items-start">
+    <!-- Left: Realistic Studio Mannequin Stage -->
+    <div
+      class="lg:col-span-6 rounded-2xl border border-forma-border p-4 sm:p-6 flex flex-col items-center justify-between lg:sticky lg:top-24"
+      style="background: radial-gradient(circle at 50% 32%, #FFFFFF 0%, #E7EFF7 62%, #D1DFEC 100%);"
+    >
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs text-forma-muted mb-2">
+        <div>
+          <span class="font-bold text-forma-ink" id="tryon-garment-label">Formal Shirt + Trousers</span>
+          <span class="block text-[11px] text-forma-blue font-medium" id="tryon-meta-badge">Poplin · Half Sleeve · Regular Fit</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="tryon-autosave-badge" class="text-[10px] font-semibold text-forma-muted">Saved locally</span>
+          <div class="inline-flex rounded-lg bg-white border border-forma-border p-0.5">
+            <button type="button" data-view-btn="front" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-forma-blue text-white cursor-pointer">
+              Front
+            </button>
+            <button type="button" data-view-btn="back" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-forma-ink cursor-pointer">
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-detail Layered Garment Canvas -->
+      <div class="relative w-full max-w-[360px] aspect-[340/430] flex items-center justify-center my-1">
+        <svg
+          id="tryon-stage-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 340 430"
+          class="w-full h-full drop-shadow-[0_20px_30px_rgba(16,24,32,0.18)]"
+          role="img"
+          aria-label="Realistic interactive full uniform dress customiser"
+        >
+          <defs>
+            <linearGradient id="studio-cloth-shade" x1="8%" y1="0%" x2="96%" y2="28%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+              <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.06" />
+              <stop offset="68%" stop-color="#0F172A" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#0F172A" stop-opacity="0.24" />
+            </linearGradient>
+
+            <linearGradient id="drape-folds" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0F172A" stop-opacity="0.16" />
+              <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.08" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14" />
+              <stop offset="82%" stop-color="#0F172A" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#0F172A" stop-opacity="0.18" />
+            </linearGradient>
+
+            <linearGradient id="inner-neck-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0F172A" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#0F172A" stop-opacity="0.05" />
+            </linearGradient>
+
+            <linearGradient id="mannequin-bust" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#CFC3AE" />
+              <stop offset="45%" stop-color="#EFE7D8" />
+              <stop offset="100%" stop-color="#BFB19A" />
+            </linearGradient>
+
+            <linearGradient id="metal-stand" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#475569" />
+              <stop offset="50%" stop-color="#CBD5E1" />
+              <stop offset="100%" stop-color="#334155" />
+            </linearGradient>
+
+            <pattern id="tex-poplin" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M0 4 H8 M4 0 V8" stroke="#000000" stroke-opacity="0.035" stroke-width="0.6" />
+            </pattern>
+            <pattern id="tex-check" width="12" height="12" patternUnits="userSpaceOnUse">
+              <rect width="6" height="6" fill="#FFFFFF" fill-opacity="0.16" />
+              <rect x="6" y="6" width="6" height="6" fill="#FFFFFF" fill-opacity="0.16" />
+              <path d="M0 6 H12 M6 0 V12" stroke="#0F172A" stroke-opacity="0.13" stroke-width="0.7" />
+            </pattern>
+            <pattern id="tex-tartan" width="18" height="18" patternUnits="userSpaceOnUse">
+              <rect width="18" height="18" fill="none" />
+              <path d="M0 5 H18 M5 0 V18" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" />
+              <path d="M0 13 H18 M13 0 V18" stroke="#0F172A" stroke-opacity="0.22" stroke-width="1.6" />
+            </pattern>
+            <pattern id="tex-stripe" width="14" height="14" patternUnits="userSpaceOnUse">
+              <path d="M4 0 V14" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" />
+              <path d="M11 0 V14" stroke="#0F172A" stroke-opacity="0.12" stroke-width="1" />
+            </pattern>
+            <pattern id="tex-pique" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="0.9" fill="#000000" fill-opacity="0.09" />
+              <circle cx="5" cy="5" r="0.9" fill="#FFFFFF" fill-opacity="0.14" />
+            </pattern>
+            <pattern id="tex-twill" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M-2 10 L10 -2 M0 12 L12 0" stroke="#000000" stroke-opacity="0.075" stroke-width="1" />
+            </pattern>
+
+            <radialGradient id="floor-shadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#0F172A" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+            </radialGradient>
+
+            <clipPath id="logo-circle-clip">
+              <circle cx="0" cy="0" r="13" />
+            </clipPath>
+          </defs>
+
+          <!-- Studio floor shadow & stand -->
+          <ellipse cx="170" cy="414" rx="94" ry="11" fill="url(#floor-shadow)" />
+          <rect x="167" y="340" width="6" height="72" fill="url(#metal-stand)" />
+          <ellipse cx="170" cy="412" rx="34" ry="4.5" fill="#475569" stroke="#1E293B" stroke-width="1" />
+
+          <!-- Mannequin neck & finial -->
+          <path d="M151 20 H189 L194 60 H146 Z" fill="url(#mannequin-bust)" stroke="#8B7E6A" stroke-width="1" />
+          <ellipse cx="170" cy="20" rx="19" ry="4.5" fill="#475569" stroke="#1E293B" stroke-width="1" />
+
+          <!-- ==================== LOWER / BOTTOM WEAR LAYER ==================== -->
+          <g id="layer-bottom-wear">
+            <g data-bottom-style="trousers">
+              <path data-part="bottom" d="M104 252 H236 L246 402 H182 L170 300 L158 402 H94 Z" fill="#26303B" stroke="#101820" stroke-width="1.5" />
+              <path d="M104 252 H236 L246 402 H182 L170 300 L158 402 H94 Z" fill="url(#drape-folds)" pointer-events="none" />
+              <path d="M134 268 L124 400 M206 268 L216 400" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2" />
+              <rect data-part="trim" x="103" y="250" width="134" height="12" fill="#101820" opacity="0.7" />
+              <rect x="162" y="249" width="16" height="14" rx="2" fill="#CBD5E1" stroke="#1E293B" stroke-width="1" />
+            </g>
+
+            <g data-bottom-style="cargo" class="hidden">
+              <path data-part="bottom" d="M104 252 H236 L246 402 H182 L170 300 L158 402 H94 Z" fill="#26303B" stroke="#101820" stroke-width="1.5" />
+              <path d="M104 252 H236 L246 402 H182 L170 300 L158 402 H94 Z" fill="url(#drape-folds)" pointer-events="none" />
+              <rect data-part="bottom" x="92" y="302" width="22" height="44" rx="2" fill="#26303B" stroke="#101820" stroke-width="1.3" />
+              <rect data-part="bottom" x="226" y="302" width="22" height="44" rx="2" fill="#26303B" stroke="#101820" stroke-width="1.3" />
+              <rect data-part="trim" x="92" y="302" width="22" height="10" fill="#E30613" opacity="0.85" />
+              <rect data-part="trim" x="226" y="302" width="22" height="10" fill="#E30613" opacity="0.85" />
+            </g>
+
+            <g data-bottom-style="pleated-skirt" class="hidden">
+              <path data-part="bottom" d="M106 250 H234 L256 368 Q170 378 84 368 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path d="M106 250 H234 L256 368 Q170 378 84 368 Z" fill="url(#drape-folds)" pointer-events="none" />
+              {[120, 136, 152, 170, 188, 204, 220].map((x) => (
+                <path d={`M${x} 262 L${x + (x - 170) * 0.18} 370`} stroke="#0F172A" stroke-opacity="0.35" stroke-width="1.3" />
+              ))}
+              <rect data-part="trim" x="106" y="250" width="128" height="12" fill="#E30613" stroke="#101820" stroke-width="1" />
+            </g>
+
+            <g data-bottom-style="office-skirt" class="hidden">
+              <path data-part="bottom" d="M106 250 H234 L240 368 Q170 374 100 368 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path d="M106 250 H234 L240 368 Q170 374 100 368 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path d="M170 338 V371" stroke="#101820" stroke-width="1.4" />
+              <rect data-part="trim" x="106" y="250" width="128" height="12" fill="#0058AC" stroke="#101820" stroke-width="1" />
+            </g>
+
+            <g data-bottom-style="salwar" class="hidden">
+              <path data-part="bottom" d="M106 252 H234 L228 400 H184 L170 300 L156 400 H112 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path d="M106 252 H234 L228 400 H184 L170 300 L156 400 H112 Z" fill="url(#drape-folds)" pointer-events="none" />
+            </g>
+
+            <g data-bottom-style="track" class="hidden">
+              <path data-part="bottom" d="M104 252 H236 L244 402 H182 L170 302 L158 402 H96 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path data-part="trim" d="M105 256 L97 401 M235 256 L243 401" stroke="#E30613" stroke-width="4.5" />
+              <path d="M108 256 L100 401 M232 256 L240 401" stroke="#FFFFFF" stroke-width="1.4" />
+              <path d="M104 252 H236 L244 402 H182 L170 302 L158 402 H96 Z" fill="url(#drape-folds)" pointer-events="none" />
+            </g>
+          </g>
+
+          <!-- ==================== SLEEVES LAYER ==================== -->
+          <g id="layer-sleeves">
+            <g data-sleeve-len="full">
+              <path data-part="sleeve" d="M96 68 L36 116 L46 232 L74 230 L94 132 Z" fill="#0058AC" stroke="#101820" stroke-width="1.4" />
+              <path data-part="sleeve" d="M244 68 L304 116 L294 232 L266 230 L246 132 Z" fill="#0058AC" stroke="#101820" stroke-width="1.4" />
+              <path data-part="sleeve-tex" d="M96 68 L36 116 L46 232 L74 230 L94 132 Z" fill="url(#tex-poplin)" pointer-events="none" />
+              <path data-part="sleeve-tex" d="M244 68 L304 116 L294 232 L266 230 L246 132 Z" fill="url(#tex-poplin)" pointer-events="none" />
+              <path d="M96 68 L36 116 L46 232 L74 230 L94 132 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path d="M244 68 L304 116 L294 232 L266 230 L246 132 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path data-part="collar" d="M44 214 L74 212 L74 230 L46 232 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.2" />
+              <path data-part="collar" d="M266 212 L296 214 L294 232 L266 230 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.2" />
+            </g>
+
+            <g data-sleeve-len="half" class="hidden">
+              <path data-part="sleeve" d="M96 68 L40 112 L62 158 L96 136 Z" fill="#0058AC" stroke="#101820" stroke-width="1.4" />
+              <path data-part="sleeve" d="M244 68 L300 112 L278 158 L244 136 Z" fill="#0058AC" stroke="#101820" stroke-width="1.4" />
+              <path data-part="sleeve-tex" d="M96 68 L40 112 L62 158 L96 136 Z" fill="url(#tex-poplin)" pointer-events="none" />
+              <path data-part="sleeve-tex" d="M244 68 L300 112 L278 158 L244 136 Z" fill="url(#tex-poplin)" pointer-events="none" />
+              <path d="M96 68 L40 112 L62 158 L96 136 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path d="M244 68 L300 112 L278 158 L244 136 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path data-part="trim" d="M56 146 L96 124 L96 134 L62 158 Z" fill="#E30613" opacity="0.92" />
+              <path data-part="trim" d="M284 146 L244 124 L244 134 L278 158 Z" fill="#E30613" opacity="0.92" />
+            </g>
+
+            <!-- Sleeve Pen / Thermometer Pocket -->
+            <g id="sleeve-pen-pocket" class="hidden">
+              <rect data-part="trim" x="56" y="108" width="16" height="24" rx="2" fill="#E30613" opacity="0.85" stroke="#101820" stroke-width="1" />
+              <path d="M64 108 V132" stroke="#FFFFFF" stroke-width="0.9" stroke-dasharray="2 2" />
+            </g>
+          </g>
+
+          <!-- ==================== TORSO / MAIN GARMENT SILHOUETTE ==================== -->
+          <g id="layer-top-body">
+            <!-- Standard Shirt / Polo / Scrub -->
+            <g data-body-shape="standard">
+              <path data-part="body" d="M136 52 Q170 62 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="#0058AC" stroke="#101820" stroke-width="1.5" />
+              <path data-part="body-tex" d="M136 52 Q170 62 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="url(#tex-poplin)" pointer-events="none" />
+              <path d="M136 52 Q170 62 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="url(#drape-folds)" pointer-events="none" />
+              <path d="M136 52 Q170 62 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+            </g>
+
+            <!-- Corporate Blazer Cut -->
+            <g data-body-shape="blazer" class="hidden">
+              <path data-part="collar" d="M138 52 H202 L198 168 H142 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.2" />
+              <path data-part="body" d="M134 52 L96 68 L98 272 L166 276 L170 154 L142 52 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path data-part="body" d="M206 52 L244 68 L242 272 L174 276 L170 154 L198 52 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path data-part="body-tex" d="M96 68 H244 V274 H96 Z" fill="url(#tex-twill)" pointer-events="none" />
+              <path d="M96 68 L98 272 L242 272 L244 68 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path data-part="body" d="M134 52 L118 104 L132 110 L122 122 L168 158 L146 62 Z" fill="#0F2544" stroke="#101820" stroke-width="1.3" />
+              <path data-part="body" d="M206 52 L222 104 L208 110 L218 122 L172 158 L194 62 Z" fill="#0F2544" stroke="#101820" stroke-width="1.3" />
+              <path data-part="trim" d="M198 114 L222 110 L218 120 L198 120 Z" fill="#E30613" />
+              <circle data-btn-hw cx="170" cy="176" r="3.6" fill="#101820" stroke="#CBD5E1" stroke-width="1" />
+              <circle data-btn-hw cx="170" cy="208" r="3.6" fill="#101820" stroke="#CBD5E1" stroke-width="1" />
+            </g>
+
+            <!-- Waistcoat + Shirt -->
+            <g data-body-shape="waistcoat-set" class="hidden">
+              <path data-part="collar" d="M136 52 Q170 62 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.4" />
+              <path data-part="body-tex" d="M96 68 H244 V264 H96 Z" fill="url(#tex-poplin)" pointer-events="none" />
+              <path data-part="body" d="M114 54 L138 52 L170 128 L202 52 L226 54 L234 252 L170 236 L106 252 Z" fill="#26303B" stroke="#101820" stroke-width="1.5" />
+              <path d="M114 54 L226 54 L234 252 L170 236 L106 252 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path d="M170 128 V236" stroke="#101820" stroke-width="1.3" />
+              {[144, 168, 192, 216].map((y) => (
+                <circle data-btn-hw cx="170" cy={y} r="3.2" fill="#FFFFFF" stroke="#101820" stroke-width="0.9" />
+              ))}
+            </g>
+
+            <!-- Bib Apron Set (over Shirt/Polo) -->
+            <g data-body-shape="apron-set" class="hidden">
+              <path data-part="collar" d="M136 52 Q170 62 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="#7DB2E0" stroke="#101820" stroke-width="1.4" />
+              <path data-part="body-tex" d="M96 68 H244 V264 H96 Z" fill="url(#tex-pique)" pointer-events="none" />
+              <!-- Bib Apron -->
+              <path d="M142 56 V88 M198 56 V88" stroke="#101820" stroke-width="3.5" />
+              <path data-part="body" d="M126 88 H214 L222 184 L238 196 L236 334 H104 L102 196 L118 184 Z" fill="#0058AC" stroke="#101820" stroke-width="1.5" />
+              <path d="M126 88 H214 L236 334 H104 Z" fill="url(#drape-folds)" pointer-events="none" />
+              <path data-part="trim" d="M84 190 H102 M238 190 H256" stroke="#E30613" stroke-width="4" stroke-linecap="round" />
+              <rect data-part="trim" x="128" y="216" width="84" height="48" rx="4" fill="#E30613" opacity="0.24" stroke="#101820" stroke-width="1.2" />
+            </g>
+
+            <!-- School Pinafore Dress -->
+            <g data-body-shape="pinafore" class="hidden">
+              <path data-part="collar" d="M136 52 Q170 62 204 52 L244 68 L240 198 H100 L96 68 Z" fill="#7DB2E0" stroke="#101820" stroke-width="1.4" />
+              <path data-part="body" d="M120 56 L142 54 L144 126 H196 L198 54 L220 56 L228 192 L254 358 Q170 368 86 358 L112 192 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path d="M112 192 L228 192 L254 358 Q170 368 86 358 Z" fill="url(#drape-folds)" pointer-events="none" />
+              {[118, 138, 158, 182, 202, 222].map((x) => (
+                <path d={`M${x} 200 L${x + (x - 170) * 0.2} 360`} stroke="#0F172A" stroke-opacity="0.32" stroke-width="1.2" />
+              ))}
+              <rect data-part="trim" x="112" y="186" width="116" height="12" fill="#E30613" stroke="#101820" stroke-width="1" />
+            </g>
+
+            <!-- Kerala Churidar Kurta + Overcoat Vest -->
+            <g data-body-shape="kerala-churidar" class="hidden">
+              <path data-part="collar" d="M136 52 Q170 62 204 52 L244 68 L240 290 Q170 296 100 290 L96 68 Z" fill="#7DB2E0" stroke="#101820" stroke-width="1.4" />
+              <path data-part="body-tex" d="M96 68 H244 V292 H96 Z" fill="url(#tex-check)" pointer-events="none" />
+              <path data-part="body" d="M122 54 L142 50 L170 104 L198 50 L218 54 L224 190 L170 206 L116 190 Z" fill="#0F2544" stroke="#101820" stroke-width="1.5" />
+              <path d="M122 54 L218 54 L224 190 L170 206 L116 190 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+              <path d="M170 104 V206" stroke="#101820" stroke-width="1.2" />
+              {[124, 150, 176].map((y) => (
+                <circle data-btn-hw cx="170" cy={y} r="3" fill="#FFFFFF" stroke="#101820" stroke-width="0.9" />
+              ))}
+            </g>
+
+            <!-- One-Piece Industrial Coverall -->
+            <g data-body-shape="coverall" class="hidden">
+              <path data-part="body" d="M136 52 Q170 62 204 52 L244 68 L236 206 L246 402 H182 L170 278 L158 402 H94 L104 206 L96 68 Z" fill="#0058AC" stroke="#101820" stroke-width="1.5" />
+              <path data-part="body-tex" d="M96 68 H244 V402 H94 Z" fill="url(#tex-twill)" pointer-events="none" />
+              <path d="M96 68 L244 68 L246 402 H94 Z" fill="url(#drape-folds)" pointer-events="none" />
+              <path d="M170 68 V278" stroke="#101820" stroke-width="2.2" />
+              <rect data-part="trim" x="104" y="198" width="132" height="12" fill="#EAB308" stroke="#101820" stroke-width="0.9" />
+            </g>
+          </g>
+
+          <!-- ==================== CUT-AND-SEW PANELS & CLOSURES ==================== -->
+          <g id="layer-details-front">
+            <!-- Panel Style Overlays -->
+            <g id="layer-panels">
+              <path data-panel-style="shoulder-yoke" d="M136 52 Q170 62 204 52 L244 68 L244 102 H96 L96 68 Z" data-part="trim" fill="#0F2544" opacity="0.88" class="hidden" />
+              <rect data-panel-style="raglan-band" x="98" y="120" width="144" height="22" data-part="trim" fill="#E30613" opacity="0.9" class="hidden" />
+              <g data-panel-style="side-panels" class="hidden">
+                <path data-part="trim" d="M96 94 L120 112 L116 260 L100 260 Z" fill="#E30613" opacity="0.88" />
+                <path data-part="trim" d="M244 94 L220 112 L224 260 L240 260 Z" fill="#E30613" opacity="0.88" />
+              </g>
+              <path data-panel-style="diagonal-sash" d="M96 164 L244 84 L244 118 L96 198 Z" data-part="trim" fill="#E30613" opacity="0.9" class="hidden" />
+            </g>
+
+            <!-- Front Closures -->
+            <g data-closure="buttons">
+              <rect data-part="trim" x="164" y="68" width="12" height="192" fill="#E30613" opacity="0.88" />
+              <path d="M164 68 V260 M176 68 V260" stroke="#101820" stroke-width="0.7" stroke-dasharray="3 2" opacity="0.5" />
+              {[90, 122, 154, 186, 218, 246].map((y) => (
+                <circle data-btn-hw cx="170" cy={y} r="2.8" fill="#FFFFFF" stroke="#101820" stroke-width="0.9" />
+              ))}
+            </g>
+
+            <g data-closure="concealed" class="hidden">
+              <path d="M170 72 V256" stroke="#101820" stroke-width="1.8" />
+              <path d="M167 72 V256" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 2" />
+            </g>
+
+            <g data-closure="double" class="hidden">
+              <path data-part="trim" d="M144 66 H196 V258 H144 Z" fill="none" stroke="#E30613" stroke-width="2.4" />
+              {[88, 118, 148, 178].map((y) => (
+                <g>
+                  <circle data-btn-hw cx="155" cy={y} r="3.4" fill="#FFFFFF" stroke="#101820" stroke-width="0.9" />
+                  <circle data-btn-hw cx="185" cy={y} r="3.4" fill="#FFFFFF" stroke="#101820" stroke-width="0.9" />
+                </g>
+              ))}
+            </g>
+
+            <!-- Collars -->
+            <g id="layer-collars">
+              <path d="M138 52 Q170 74 202 52 Q170 40 138 52 Z" fill="url(#inner-neck-shadow)" />
+              <g data-collar-style="spread">
+                <path data-part="collar" d="M138 50 L170 70 L202 50 L194 38 L170 54 L146 38 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.4" />
+                <path data-part="collar" d="M138 50 L124 76 L162 68 Z M202 50 L216 76 L178 68 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.4" />
+              </g>
+              <g data-collar-style="polo" class="hidden">
+                <path data-part="collar" d="M136 50 L170 72 L204 50 L196 38 L170 56 L144 38 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.4" />
+                <path data-part="collar" d="M136 50 L122 76 L162 68 Z M204 50 L218 76 L178 68 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.4" />
+                <path data-part="trim" d="M126 74 L162 66 M214 74 L178 66" stroke="#E30613" stroke-width="2.8" />
+              </g>
+              <g data-collar-style="mandarin" class="hidden">
+                <rect data-part="collar" x="138" y="40" width="64" height="19" rx="4" fill="#26303B" stroke="#101820" stroke-width="1.4" />
+              </g>
+              <g data-collar-style="vneck" class="hidden">
+                <path data-part="collar" d="M136 50 L170 96 L204 50 L194 46 L170 80 L146 46 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.4" />
+              </g>
+              <g data-collar-style="round" class="hidden">
+                <path data-part="collar" d="M138 50 Q170 74 202 50 L196 44 Q170 64 144 44 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.3" />
+              </g>
+            </g>
+
+            <!-- Neckwear & Accessories -->
+            <g id="layer-accessories">
+              <g data-acc="tie" class="hidden">
+                <path data-part="trim" d="M164 62 H176 L174 74 H166 Z" fill="#E30613" stroke="#101820" stroke-width="1" />
+                <path data-part="trim" d="M166 74 H174 L179 162 L170 174 L161 162 Z" fill="#E30613" stroke="#101820" stroke-width="1.1" />
+                <path d="M165 92 L175 84 M164 114 L176 106 M163 136 L177 128" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8" />
+              </g>
+              <g data-acc="bowtie" class="hidden">
+                <path data-part="trim" d="M150 56 L170 64 L150 72 Z M190 56 L170 64 L190 72 Z" fill="#E30613" stroke="#101820" stroke-width="1.1" />
+                <rect data-part="trim" x="166" y="59" width="8" height="10" rx="2" fill="#E30613" stroke="#101820" stroke-width="1" />
+              </g>
+              <g data-acc="scarf" class="hidden">
+                <path data-part="trim" d="M140 50 Q170 76 200 50 L204 64 Q170 86 136 64 Z" fill="#E30613" stroke="#101820" stroke-width="1" />
+                <path data-part="trim" d="M174 72 L192 128 L178 134 L166 76 Z" fill="#E30613" stroke="#101820" stroke-width="1" />
+              </g>
+              <g data-acc="id-lanyard" class="hidden">
+                <path data-part="trim" d="M146 52 L170 142 L194 52" fill="none" stroke="#E30613" stroke-width="3.2" />
+                <rect x="158" y="140" width="24" height="32" rx="2.5" fill="#FFFFFF" stroke="#101820" stroke-width="1.2" />
+                <rect x="162" y="144" width="16" height="12" rx="1" fill="#CBD5E1" />
+                <path d="M162 162 H178 M162 166 H174" stroke="#0058AC" stroke-width="1.4" />
+              </g>
+            </g>
+
+            <!-- Pockets -->
+            <g id="layer-pockets">
+              <g data-pocket-style="left">
+                <path data-part="trim" d="M192 114 H224 V148 Q208 154 192 148 Z" fill="#E30613" opacity="0.25" stroke="#101820" stroke-width="1.2" />
+                <path d="M192 114 H224" stroke="#101820" stroke-width="1.6" />
+              </g>
+              <g data-pocket-style="twin-flap" class="hidden">
+                <path data-part="trim" d="M116 114 H148 V148 H116 Z M192 114 H224 V148 H192 Z" fill="#E30613" opacity="0.25" stroke="#101820" stroke-width="1.2" />
+                <path data-part="trim" d="M114 114 H150 L146 126 H118 Z M190 114 H226 L222 126 H194 Z" fill="#E30613" stroke="#101820" stroke-width="1.2" />
+              </g>
+              <g data-pocket-style="lower" class="hidden">
+                <rect data-part="trim" x="110" y="186" width="44" height="52" rx="4" fill="#E30613" opacity="0.28" stroke="#101820" stroke-width="1.2" />
+                <rect data-part="trim" x="186" y="186" width="44" height="52" rx="4" fill="#E30613" opacity="0.28" stroke="#101820" stroke-width="1.2" />
+              </g>
+            </g>
+
+            <!-- Chest Name Tag -->
+            <g id="layer-chest-tag" class="hidden" transform="translate(132, 102)">
+              <rect x="-26" y="-8" width="52" height="16" rx="2" fill="#101820" stroke="#FFFFFF" stroke-width="0.9" />
+              <text id="tryon-chest-tag-text" x="0" y="3" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">
+                NAME TAG
+              </text>
+            </g>
+
+            <g data-piping-layer class="hidden">
+              <path data-part="trim" d="M100 256 Q170 264 240 256" stroke="#E30613" stroke-width="3" fill="none" />
+              <path data-part="trim" d="M96 68 L136 52 M244 68 L204 52" stroke="#E30613" stroke-width="2.5" fill="none" />
+            </g>
+
+            <g data-reflective-layer class="hidden">
+              <rect x="98" y="170" width="144" height="10" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.8" />
+              <rect x="98" y="173" width="144" height="4" fill="#FACC15" opacity="0.85" />
+              <rect x="97" y="340" width="60" height="9" fill="#E2E8F0" />
+              <rect x="183" y="340" width="60" height="9" fill="#E2E8F0" />
+            </g>
+          </g>
+
+          <!-- ==================== BACK VIEW OVERLAY ==================== -->
+          <g id="layer-back-view" class="hidden">
+            <path data-part="body" d="M136 52 Q170 58 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="#0058AC" stroke="#101820" stroke-width="1.5" />
+            <path data-part="body-tex" d="M136 52 Q170 58 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="url(#tex-poplin)" pointer-events="none" />
+            <path d="M136 52 Q170 58 204 52 L244 68 L240 260 Q170 268 100 260 L96 68 Z" fill="url(#studio-cloth-shade)" pointer-events="none" />
+            <path data-part="collar" d="M136 52 Q170 58 204 52 L198 40 Q170 46 142 40 Z" fill="#F8FAFC" stroke="#101820" stroke-width="1.3" />
+            <path d="M96 96 H244" stroke="#101820" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 3" />
+            <path d="M170 96 V112" stroke="#101820" stroke-opacity="0.35" stroke-width="1.4" />
+            <text
+              id="tryon-back-text-preview"
+              x="170"
+              y="148"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="800"
+              letter-spacing="1.2"
+              fill="#FFFFFF"
+              stroke="#101820"
+              stroke-width="0.4"
+            >
+              FORMA
+            </text>
+          </g>
+
+          <!-- Shared Logo Badge -->
+          <g id="tryon-logo-badge" transform="translate(208, 96)">
+            <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#101820" stroke-width="1.3" />
+            <text id="tryon-logo-default" x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="800" font-style="italic" fill="#0058AC">F</text>
+            <image
+              id="tryon-logo-custom"
+              href=""
+              x="-12"
+              y="-12"
+              width="24"
+              height="24"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#logo-circle-clip)"
+              class="hidden"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Live 5-Zone Summary Strip -->
+      <div class="w-full pt-3 border-t border-forma-border grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-center text-[11px]">
+        <div class="p-1.5 rounded-lg bg-white/90 border border-forma-border">
+          <span class="block text-[9px] uppercase text-forma-muted">Body</span>
+          <span id="tryon-body-code" class="font-bold text-forma-ink truncate block">Forma Blue</span>
+        </div>
+        <div class="p-1.5 rounded-lg bg-white/90 border border-forma-border">
+          <span class="block text-[9px] uppercase text-forma-muted">Sleeves</span>
+          <span id="tryon-sleeve-code" class="font-bold text-forma-ink truncate block">Match Body</span>
+        </div>
+        <div class="p-1.5 rounded-lg bg-white/90 border border-forma-border">
+          <span class="block text-[9px] uppercase text-forma-muted">Collar</span>
+          <span id="tryon-collar-code" class="font-bold text-forma-ink truncate block">Crisp White</span>
+        </div>
+        <div class="p-1.5 rounded-lg bg-white/90 border border-forma-border">
+          <span class="block text-[9px] uppercase text-forma-muted">Trim</span>
+          <span id="tryon-trim-code" class="font-bold text-forma-ink truncate block">Accent Red</span>
+        </div>
+        <div class="p-1.5 rounded-lg bg-white/90 border border-forma-border col-span-2 sm:col-span-1">
+          <span class="block text-[9px] uppercase text-forma-muted">Bottom</span>
+          <span id="tryon-bottom-code" class="font-bold text-forma-ink truncate block">Charcoal Ink</span>
+        </div>
+      </div>
+
+      <!-- Quick Save / Download / Copy Link bar under stage -->
+      <div class="w-full grid grid-cols-2 sm:grid-cols-3 gap-2 pt-3">
+        <button
+          type="button"
+          id="tryon-download-btn"
+          class="px-3 py-2.5 rounded-lg bg-white border border-forma-border hover:border-forma-blue text-forma-ink text-xs font-bold cursor-pointer transition-colors"
+        >
+          Download PNG
+        </button>
+        <button
+          type="button"
+          id="tryon-copy-link-btn"
+          class="px-3 py-2.5 rounded-lg bg-white border border-forma-border hover:border-forma-blue text-forma-blue text-xs font-bold cursor-pointer transition-colors"
+        >
+          Copy Design Link
+        </button>
+        <button
+          type="button"
+          id="tryon-save-btn"
+          class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-lg bg-forma-blue hover:bg-forma-deep text-white text-xs font-bold cursor-pointer transition-colors"
+        >
+          + Save Uniform
+        </button>
+      </div>
+      <p id="tryon-action-toast" role="status" class="hidden w-full text-center text-xs font-semibold text-forma-blue mt-2"></p>
+    </div>
+
+    <!-- Right: Entire Dress Design Controls -->
+    <div class="lg:col-span-6 space-y-4">
+      <!-- 1. Top Style (10 Cuts) & Bottom Style -->
+      <div class="bg-white border border-forma-border rounded-xl p-4 space-y-3">
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-forma-blue mb-2">
+            1. Top / Outfit Style (10 Templates)
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5" id="tryon-top-buttons">
+            <button type="button" data-top-btn="shirt" data-label="Formal Shirt" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-blue bg-forma-blue text-white cursor-pointer">
+              Shirt
+            </button>
+            <button type="button" data-top-btn="polo" data-label="Polo T-Shirt" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Polo
+            </button>
+            <button type="button" data-top-btn="blazer" data-label="Blazer Suit" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Blazer
+            </button>
+            <button type="button" data-top-btn="waistcoat-set" data-label="Waistcoat Set" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Waistcoat
+            </button>
+            <button type="button" data-top-btn="apron-set" data-label="Bib Apron Set" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Apron Set
+            </button>
+            <button type="button" data-top-btn="scrub" data-label="Medical Scrub" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Scrub
+            </button>
+            <button type="button" data-top-btn="chef-coat" data-label="Chef Coat" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Chef Coat
+            </button>
+            <button type="button" data-top-btn="coverall" data-label="Industrial Coverall" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Coverall
+            </button>
+            <button type="button" data-top-btn="school-kerala" data-label="Kerala Churidar Set" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Kerala Kurta
+            </button>
+            <button type="button" data-top-btn="pinafore" data-label="School Pinafore" class="px-2 py-2 rounded-lg text-[11px] font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Pinafore
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-2.5 pt-1 border-t border-forma-border">
+          <div>
+            <label for="tryon-bottom" class="block text-[11px] font-bold uppercase tracking-wider text-forma-ink mb-1">
+              2. Bottom Wear
+            </label>
+            <select id="tryon-bottom" class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="trousers">Formal Trousers</option>
+              <option value="cargo">Cargo Trousers</option>
+              <option value="pleated-skirt">Pleated Skirt</option>
+              <option value="office-skirt">Office Skirt</option>
+              <option value="salwar">Salwar Pants</option>
+              <option value="track">Track Pants</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-collar-style" class="block text-[11px] font-bold uppercase tracking-wider text-forma-ink mb-1">
+              3. Collar Style
+            </label>
+            <select id="tryon-collar-style" class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="spread">Spread Collar</option>
+              <option value="polo">Tipped Polo Collar</option>
+              <option value="mandarin">Mandarin Collar</option>
+              <option value="vneck">V-Neck Scrub</option>
+              <option value="round">Round / Kurta</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-accessory" class="block text-[11px] font-bold uppercase tracking-wider text-forma-ink mb-1">
+              4. Neckwear / ID
+            </label>
+            <select id="tryon-accessory" class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="none">No Neckwear</option>
+              <option value="tie">Striped Necktie</option>
+              <option value="bowtie">Bow Tie</option>
+              <option value="scarf">Reception Scarf</option>
+              <option value="id-lanyard">Staff ID Lanyard</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Cut-and-Sew Panels, Fabric, Pockets, Buttons, Fit & Sleeves -->
+      <div class="bg-white border border-forma-border rounded-xl p-4 space-y-3">
+        <span class="block text-xs font-bold uppercase tracking-wider text-forma-blue">
+          5. Cut-and-Sew Design, Fabric & Tailoring Details
+        </span>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="tryon-panel-style" class="block text-[11px] font-semibold text-forma-muted mb-1">Cut-and-Sew Panel Pattern</label>
+            <select id="tryon-panel-style" class="w-full rounded-lg border border-forma-border px-3 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="solid-panel">Clean Solid Body</option>
+              <option value="shoulder-yoke">Contrast Shoulder Yoke</option>
+              <option value="raglan-band">Contrast Chest Band</option>
+              <option value="side-panels">Athletic Side Panels</option>
+              <option value="diagonal-sash">Diagonal Brochure Sash</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-fabric" class="block text-[11px] font-semibold text-forma-muted mb-1">Fabric Weave / Pattern</label>
+            <select id="tryon-fabric" class="w-full rounded-lg border border-forma-border px-3 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="poplin">Smooth Cotton-Poly Poplin</option>
+              <option value="check">Kerala Fine Check</option>
+              <option value="tartan">School Tartan Check</option>
+              <option value="stripe">Woven Fine Stripe</option>
+              <option value="pique">Honeycomb Pique Knit</option>
+              <option value="twill">Heavy Uniform Twill</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-pocket-style" class="block text-[11px] font-semibold text-forma-muted mb-1">Pocket Layout</label>
+            <select id="tryon-pocket-style" class="w-full rounded-lg border border-forma-border px-3 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="left">Single Chest Pocket</option>
+              <option value="twin-flap">Twin Flap Utility Pockets</option>
+              <option value="lower">Lower Patch Pockets</option>
+              <option value="none">Clean Front (No Pocket)</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-closure-style" class="block text-[11px] font-semibold text-forma-muted mb-1">Front Placket / Closure</label>
+            <select id="tryon-closure-style" class="w-full rounded-lg border border-forma-border px-3 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="buttons">Button Placket</option>
+              <option value="concealed">Concealed Zip / Placket</option>
+              <option value="double">Double-Breasted Buttons</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-button-style" class="block text-[11px] font-semibold text-forma-muted mb-1">Button Finish</label>
+            <select id="tryon-button-style" class="w-full rounded-lg border border-forma-border px-3 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="white">Crisp White Pearl</option>
+              <option value="dark">Matte Charcoal Horn</option>
+              <option value="brass">Antique Brass / Gold</option>
+              <option value="matched">Dyed-to-Match Trim</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-fit-style" class="block text-[11px] font-semibold text-forma-muted mb-1">Garment Fit</label>
+            <select id="tryon-fit-style" class="w-full rounded-lg border border-forma-border px-3 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="Regular Comfort Fit">Regular Comfort Fit</option>
+              <option value="Tailored Slim Fit">Tailored Slim Fit</option>
+              <option value="Relaxed Utility Fit">Relaxed Utility Fit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-forma-border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-forma-muted mr-1">Sleeves:</span>
+            <button type="button" data-sleeve-btn="sleeveless" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Sleeveless
+            </button>
+            <button type="button" data-sleeve-btn="half" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-forma-blue bg-forma-blue text-white cursor-pointer">
+              Half
+            </button>
+            <button type="button" data-sleeve-btn="full" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-forma-border bg-white text-forma-ink cursor-pointer">
+              Full
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-forma-ink">
+            <label class="inline-flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="tryon-piping" class="accent-forma-red w-3.5 h-3.5" />
+              <span>Piping</span>
+            </label>
+            <label class="inline-flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="tryon-reflective" class="accent-forma-blue w-3.5 h-3.5" />
+              <span>Reflective</span>
+            </label>
+            <label class="inline-flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="tryon-sleeve-pocket" class="accent-forma-blue w-3.5 h-3.5" />
+              <span>Sleeve Pen Slot</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 5-Zone Colour Customisation -->
+      <div class="space-y-2.5">
+        {[
+          { key: 'body', title: '6A. Body / Main Colour', def: '#0058AC' },
+          { key: 'sleeveCol', title: '6B. Sleeves Colour (Two-Tone Toggle)', def: '#0058AC', hasToggle: true },
+          { key: 'collar', title: '6C. Collar / Inner Kurta / Shirt Layer', def: '#F8FAFC' },
+          { key: 'trim', title: '6D. Trim / Panel / Tie / Placket Colour', def: '#E30613' },
+          { key: 'bottomCol', title: '6E. Bottom Wear (Trousers / Skirt / Salwar)', def: '#26303B' },
+        ].map((zone) => (
+          <div class="bg-white border border-forma-border rounded-xl p-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-forma-ink">{zone.title}</span>
+              <div class="flex items-center gap-2">
+                {zone.hasToggle && (
+                  <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-forma-blue cursor-pointer">
+                    <input type="checkbox" id="tryon-sleeve-contrast" class="accent-forma-blue w-3.5 h-3.5" />
+                    <span>Contrast sleeves</span>
+                  </label>
+                )}
+                <input
+                  type="color"
+                  id={`picker-${zone.key}`}
+                  value={zone.def}
+                  aria-label={`Custom ${zone.key} colour`}
+                  class="w-6 h-6 rounded cursor-pointer border border-forma-border"
+                />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              {swatches.map((sw) => (
+                <button
+                  type="button"
+                  data-swatch-part={zone.key}
+                  data-hex={sw.hex}
+                  data-name={sw.name}
+                  title={sw.name}
+                  aria-label={`${zone.key} colour ${sw.name}`}
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-forma-ink/25 cursor-pointer transition-transform hover:scale-110"
+                  style={`background-color: ${sw.hex};`}
+                ></button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- 7. Branding, Name Badge, Back Print, Save Label & Custom Logo -->
+      <div class="bg-white border border-forma-border rounded-xl p-4 space-y-3">
+        <span class="block text-xs font-bold uppercase tracking-wider text-forma-blue">
+          7. Branding, Name Badge & Save Details
+        </span>
+        <div class="grid sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="tryon-logo-pos" class="block text-[11px] font-semibold text-forma-muted mb-1">Logo Placement</label>
+            <select id="tryon-logo-pos" class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="left-chest">Left Chest</option>
+              <option value="right-chest">Right Chest</option>
+              <option value="sleeve">Sleeve</option>
+              <option value="back">Back Centre</option>
+              <option value="none">No Logo</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-brand-method" class="block text-[11px] font-semibold text-forma-muted mb-1">Method</label>
+            <select id="tryon-brand-method" class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink">
+              <option value="Embroidery">Embroidery</option>
+              <option value="Screen / DTF Print">Screen / DTF</option>
+              <option value="Woven Badge">Woven Badge</option>
+            </select>
+          </div>
+          <div>
+            <label for="tryon-back-text" class="block text-[11px] font-semibold text-forma-muted mb-1">Back Print Text</label>
+            <input
+              type="text"
+              id="tryon-back-text"
+              value="FORMA"
+              maxlength="18"
+              placeholder="Team / School name"
+              class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink"
+            />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-2.5 pt-1">
+          <div>
+            <label for="tryon-chest-tag" class="block text-[11px] font-semibold text-forma-muted mb-1">Chest Name Tag (optional)</label>
+            <input
+              type="text"
+              id="tryon-chest-tag"
+              maxlength="14"
+              placeholder="e.g., SUPERVISOR"
+              class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink"
+            />
+          </div>
+          <div>
+            <label for="tryon-design-name" class="block text-[11px] font-semibold text-forma-muted mb-1">Design Name (for saving)</label>
+            <input
+              type="text"
+              id="tryon-design-name"
+              maxlength="40"
+              placeholder="e.g., Floor Staff Polo Set"
+              class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink"
+            />
+          </div>
+          <div>
+            <label for="tryon-qty" class="block text-[11px] font-semibold text-forma-muted mb-1">Quantity (optional)</label>
+            <input
+              type="number"
+              id="tryon-qty"
+              min="1"
+              max="100000"
+              placeholder="e.g., 50"
+              class="w-full rounded-lg border border-forma-border px-2.5 py-2 text-xs font-semibold bg-white text-forma-ink"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="tryon-logo-upload" class="block text-[11px] font-semibold text-forma-muted mb-1">
+            Upload Your Own Logo (stays in browser & exports in PNG)
+          </label>
+          <div class="flex items-center gap-2">
+            <input
+              type="file"
+              id="tryon-logo-upload"
+              accept="image/*"
+              class="flex-1 text-xs text-forma-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-forma-surface file:text-forma-blue file:font-bold cursor-pointer"
+            />
+            <button type="button" id="tryon-logo-reset" class="hidden text-xs font-bold text-forma-red hover:underline cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct WhatsApp Action for Current Uniform -->
+      <div class="pt-1">
+        <a
+          id="tryon-wa-btn"
+          href={`https://wa.me/${SITE.whatsapp.number}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp"
+          data-wa-number={SITE.whatsapp.number}
+          class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold transition-colors shadow-md"
+        >
+          Send Current Design + Link on WhatsApp &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Uniforms Bag / Tray (persisted in localStorage for later checkout) -->
+  <div id="saved-uniforms-panel" class="mt-10 pt-8 border-t border-forma-border">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+      <div>
+        <h3 class="font-display font-extrabold italic uppercase text-xl sm:text-2xl text-forma-ink">
+          Saved Uniforms (<span id="saved-count">0</span>)
+        </h3>
+        <p class="text-xs sm:text-sm text-forma-muted mt-0.5">
+          Saved designs are stored locally in your browser so you can come back later and enquire for all sets together.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          id="saved-clear-btn"
+          class="hidden px-4 py-2.5 rounded-md border border-forma-border bg-white hover:border-forma-red text-xs font-bold text-forma-muted hover:text-forma-red cursor-pointer"
+        >
+          Clear All
+        </button>
+        <a
+          id="saved-checkout-wa-btn"
+          href={`https://wa.me/${SITE.whatsapp.number}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp"
+          data-wa-number={SITE.whatsapp.number}
+          class="hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-xs sm:text-sm font-bold shadow-sm"
+        >
+          Checkout Saved Uniforms on WhatsApp &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div id="saved-empty-state" class="p-6 rounded-2xl bg-white border border-dashed border-forma-border text-center text-sm text-forma-muted">
+      No saved uniforms yet. Customise any uniform above and click <strong>+ Save Uniform</strong> to store it here for later checkout.
+    </div>
+
+    <div id="saved-uniforms-grid" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<script>
+  const DRAFT_KEY = 'forma_tryon_draft_v1';
+  const SAVED_KEY = 'forma_saved_uniforms_v1';
+
+  interface ColorSpec {
+    hex: string;
+    name: string;
+  }
+
+  interface DesignState {
+    view: 'front' | 'back';
+    top: string;
+    topLabel: string;
+    bottom: string;
+    collarStyle: string;
+    accessory: string;
+    panelStyle: string;
+    buttonStyle: string;
+    fitStyle: string;
+    sleeve: string;
+    sleeveMode: 'match' | 'contrast';
+    pocketStyle: string;
+    closureStyle: string;
+    fabric: string;
+    piping: boolean;
+    reflective: boolean;
+    sleevePocket: boolean;
+    body: ColorSpec;
+    sleeveCol: ColorSpec;
+    collar: ColorSpec;
+    trim: ColorSpec;
+    bottomCol: ColorSpec;
+    logoPos: string;
+    brandMethod: string;
+    backText: string;
+    chestTag: string;
+    designName: string;
+    qty: string;
+  }
+
+  interface SavedDesignItem {
+    id: string;
+    savedAt: string;
+    design: DesignState;
+  }
+
+  const defaultState = (): DesignState => ({
+    view: 'front',
+    top: 'shirt',
+    topLabel: 'Formal Shirt',
+    bottom: 'trousers',
+    collarStyle: 'spread',
+    accessory: 'none',
+    panelStyle: 'solid-panel',
+    buttonStyle: 'white',
+    fitStyle: 'Regular Comfort Fit',
+    sleeve: 'half',
+    sleeveMode: 'match',
+    pocketStyle: 'left',
+    closureStyle: 'buttons',
+    fabric: 'poplin',
+    piping: false,
+    reflective: false,
+    sleevePocket: false,
+    body: { hex: '#0058AC', name: 'Forma Blue' },
+    sleeveCol: { hex: '#0058AC', name: 'Forma Blue' },
+    collar: { hex: '#F8FAFC', name: 'Crisp White' },
+    trim: { hex: '#E30613', name: 'Accent Red' },
+    bottomCol: { hex: '#26303B', name: 'Charcoal Ink' },
+    logoPos: 'left-chest',
+    brandMethod: 'Embroidery',
+    backText: 'FORMA',
+    chestTag: '',
+    designName: '',
+    qty: '',
+  });
+
+  let state: DesignState = defaultState();
+
+  const fabricNames: Record<string, string> = {
+    poplin: 'Poplin',
+    check: 'Kerala Check',
+    tartan: 'School Tartan',
+    stripe: 'Woven Stripe',
+    pique: 'Pique Knit',
+    twill: 'Heavy Twill',
+  };
+
+  const bottomNames: Record<string, string> = {
+    trousers: 'Formal Trousers',
+    cargo: 'Cargo Trousers',
+    'pleated-skirt': 'Pleated Skirt',
+    'office-skirt': 'Office Skirt',
+    salwar: 'Salwar Pants',
+    track: 'Track Pants',
+  };
+
+  const collarNames: Record<string, string> = {
+    spread: 'Spread Collar',
+    polo: 'Tipped Polo Collar',
+    mandarin: 'Mandarin Collar',
+    vneck: 'V-Neck Scrub',
+    round: 'Round / Kurta Neck',
+  };
+
+  const accNames: Record<string, string> = {
+    none: 'None',
+    tie: 'Striped Necktie',
+    bowtie: 'Bow Tie',
+    scarf: 'Reception Scarf',
+    'id-lanyard': 'Staff ID Lanyard',
+  };
+
+  const panelNames: Record<string, string> = {
+    'solid-panel': 'Solid Body',
+    'shoulder-yoke': 'Shoulder Yoke',
+    'raglan-band': 'Chest Band',
+    'side-panels': 'Side Panels',
+    'diagonal-sash': 'Diagonal Sash',
+  };
+
+  function encodeDesignParam(d: DesignState): string {
+    const compact = {
+      t: d.top,
+      tl: d.topLabel,
+      b: d.bottom,
+      cs: d.collarStyle,
+      ac: d.accessory,
+      pn: d.panelStyle,
+      bs: d.buttonStyle,
+      ft: d.fitStyle,
+      sl: d.sleeve,
+      sm: d.sleeveMode,
+      pk: d.pocketStyle,
+      cl: d.closureStyle,
+      fb: d.fabric,
+      pp: d.piping ? 1 : 0,
+      rf: d.reflective ? 1 : 0,
+      sp: d.sleevePocket ? 1 : 0,
+      c1: [d.body.hex, d.body.name],
+      c2: [d.sleeveCol.hex, d.sleeveCol.name],
+      c3: [d.collar.hex, d.collar.name],
+      c4: [d.trim.hex, d.trim.name],
+      c5: [d.bottomCol.hex, d.bottomCol.name],
+      lp: d.logoPos,
+      bm: d.brandMethod,
+      bt: d.backText,
+      ct: d.chestTag,
+      dn: d.designName,
+      qt: d.qty,
+    };
+    const json = JSON.stringify(compact);
+    const bytes = new TextEncoder().encode(json);
+    let bin = '';
+    bytes.forEach((b) => {
+      bin += String.fromCharCode(b);
+    });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeDesignParam(token: string): Partial<DesignState> | null {
+    try {
+      const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      const p = JSON.parse(new TextDecoder().decode(bytes));
+      return {
+        top: p.t || 'shirt',
+        topLabel: p.tl || 'Formal Shirt',
+        bottom: p.b || 'trousers',
+        collarStyle: p.cs || 'spread',
+        accessory: p.ac || 'none',
+        panelStyle: p.pn || 'solid-panel',
+        buttonStyle: p.bs || 'white',
+        fitStyle: p.ft || 'Regular Comfort Fit',
+        sleeve: p.sl || 'half',
+        sleeveMode: p.sm === 'contrast' ? 'contrast' : 'match',
+        pocketStyle: p.pk || 'left',
+        closureStyle: p.cl || 'buttons',
+        fabric: p.fb || 'poplin',
+        piping: Boolean(p.pp),
+        reflective: Boolean(p.rf),
+        sleevePocket: Boolean(p.sp),
+        body: Array.isArray(p.c1) ? { hex: p.c1[0], name: p.c1[1] } : defaultState().body,
+        sleeveCol: Array.isArray(p.c2) ? { hex: p.c2[0], name: p.c2[1] } : defaultState().sleeveCol,
+        collar: Array.isArray(p.c3) ? { hex: p.c3[0], name: p.c3[1] } : defaultState().collar,
+        trim: Array.isArray(p.c4) ? { hex: p.c4[0], name: p.c4[1] } : defaultState().trim,
+        bottomCol: Array.isArray(p.c5) ? { hex: p.c5[0], name: p.c5[1] } : defaultState().bottomCol,
+        logoPos: p.lp || 'left-chest',
+        brandMethod: p.bm || 'Embroidery',
+        backText: typeof p.bt === 'string' ? p.bt : 'FORMA',
+        chestTag: typeof p.ct === 'string' ? p.ct : '',
+        designName: typeof p.dn === 'string' ? p.dn : '',
+        qty: typeof p.qt === 'string' ? p.qt : '',
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function buildShareUrl(d: DesignState): string {
+    const base = window.location.origin.startsWith('http')
+      ? window.location.origin
+      : 'https://formaunifying.in';
+    return `${base}/lookbook/?d=${encodeDesignParam(d)}#try-on`;
+  }
+
+  function formatSpecLines(d: DesignState): string {
+    const isOnePiece = d.top === 'coverall' || d.top === 'pinafore';
+    const title = d.designName.trim() || (isOnePiece ? d.topLabel : `${d.topLabel} + ${bottomNames[d.bottom]}`);
+    const sleeveText = d.sleeve === 'sleeveless' ? 'Sleeveless' : d.sleeve === 'full' ? 'Full Sleeve' : 'Half Sleeve';
+    return [
+      `Design: ${title}${d.qty ? ` (Qty: ${d.qty})` : ''}`,
+      `Top: ${d.topLabel} (${sleeveText}, ${collarNames[d.collarStyle]}, ${d.fitStyle}, ${panelNames[d.panelStyle]}, ${d.closureStyle}, pockets: ${d.pocketStyle})`,
+      isOnePiece ? `Lower: Integrated dress / one-piece` : `Bottom: ${bottomNames[d.bottom]} (${d.bottomCol.name} ${d.bottomCol.hex})`,
+      `Fabric & Extras: ${fabricNames[d.fabric]} | Buttons: ${d.buttonStyle}${d.accessory !== 'none' ? ` | Neckwear: ${accNames[d.accessory]}` : ''}${d.piping ? ' + Piping' : ''}${d.reflective ? ' + Reflective' : ''}${d.sleevePocket ? ' + Sleeve Pen Slot' : ''}`,
+      `Body: ${d.body.name} (${d.body.hex}) | Sleeves: ${d.sleeveMode === 'contrast' ? `${d.sleeveCol.name} (${d.sleeveCol.hex})` : 'Match Body'}`,
+      `Collar/Inner: ${d.collar.name} (${d.collar.hex}) | Trim/Panel: ${d.trim.name} (${d.trim.hex})`,
+      `Branding: ${d.logoPos === 'none' ? 'None' : `${d.brandMethod} at ${d.logoPos}`}${d.chestTag ? ` | Chest Tag: "${d.chestTag}"` : ''}${d.backText ? ` | Back: "${d.backText}"` : ''}`,
+      `Design Link: ${buildShareUrl(d)}`,
+    ].join('\n');
+  }
+
+  const stage = document.getElementById('tryon-stage-svg') as SVGSVGElement | null;
+  const topBtns = document.querySelectorAll<HTMLButtonElement>('[data-top-btn]');
+  const sleeveBtns = document.querySelectorAll<HTMLButtonElement>('[data-sleeve-btn]');
+  const viewBtns = document.querySelectorAll<HTMLButtonElement>('[data-view-btn]');
+
+  const labelEl = document.getElementById('tryon-garment-label');
+  const metaEl = document.getElementById('tryon-meta-badge');
+  const autosaveBadge = document.getElementById('tryon-autosave-badge');
+  const toastEl = document.getElementById('tryon-action-toast');
+  const sharedBanner = document.getElementById('tryon-shared-banner');
+  const resetDraftBtn = document.getElementById('tryon-reset-draft');
+
+  const bodyCodeEl = document.getElementById('tryon-body-code');
+  const sleeveCodeEl = document.getElementById('tryon-sleeve-code');
+  const collarCodeEl = document.getElementById('tryon-collar-code');
+  const trimCodeEl = document.getElementById('tryon-trim-code');
+  const bottomCodeEl = document.getElementById('tryon-bottom-code');
+  const waBtn = document.getElementById('tryon-wa-btn') as HTMLAnchorElement | null;
+
+  const bottomSelect = document.getElementById('tryon-bottom') as HTMLSelectElement | null;
+  const collarSelect = document.getElementById('tryon-collar-style') as HTMLSelectElement | null;
+  const accessorySelect = document.getElementById('tryon-accessory') as HTMLSelectElement | null;
+  const panelSelect = document.getElementById('tryon-panel-style') as HTMLSelectElement | null;
+  const fabricSelect = document.getElementById('tryon-fabric') as HTMLSelectElement | null;
+  const pocketSelect = document.getElementById('tryon-pocket-style') as HTMLSelectElement | null;
+  const closureSelect = document.getElementById('tryon-closure-style') as HTMLSelectElement | null;
+  const buttonSelect = document.getElementById('tryon-button-style') as HTMLSelectElement | null;
+  const fitSelect = document.getElementById('tryon-fit-style') as HTMLSelectElement | null;
+
+  const pipingCheck = document.getElementById('tryon-piping') as HTMLInputElement | null;
+  const reflectiveCheck = document.getElementById('tryon-reflective') as HTMLInputElement | null;
+  const sleevePocketCheck = document.getElementById('tryon-sleeve-pocket') as HTMLInputElement | null;
+  const sleeveContrastCheck = document.getElementById('tryon-sleeve-contrast') as HTMLInputElement | null;
+
+  const logoSelect = document.getElementById('tryon-logo-pos') as HTMLSelectElement | null;
+  const methodSelect = document.getElementById('tryon-brand-method') as HTMLSelectElement | null;
+  const backTextInput = document.getElementById('tryon-back-text') as HTMLInputElement | null;
+  const chestTagInput = document.getElementById('tryon-chest-tag') as HTMLInputElement | null;
+  const designNameInput = document.getElementById('tryon-design-name') as HTMLInputElement | null;
+  const qtyInput = document.getElementById('tryon-qty') as HTMLInputElement | null;
+
+  const backTextSvg = document.getElementById('tryon-back-text-preview');
+  const chestTagLayer = document.getElementById('layer-chest-tag');
+  const chestTagTextSvg = document.getElementById('tryon-chest-tag-text');
+
+  const logoUpload = document.getElementById('tryon-logo-upload') as HTMLInputElement | null;
+  const logoReset = document.getElementById('tryon-logo-reset');
+  const logoBadge = document.getElementById('tryon-logo-badge');
+  const logoDefault = document.getElementById('tryon-logo-default');
+  const logoCustom = document.getElementById('tryon-logo-custom');
+
+  const downloadBtn = document.getElementById('tryon-download-btn');
+  const copyLinkBtn = document.getElementById('tryon-copy-link-btn');
+  const saveBtn = document.getElementById('tryon-save-btn');
+
+  const savedCountEl = document.getElementById('saved-count');
+  const savedEmptyEl = document.getElementById('saved-empty-state');
+  const savedGridEl = document.getElementById('saved-uniforms-grid');
+  const savedClearBtn = document.getElementById('saved-clear-btn');
+  const savedCheckoutBtn = document.getElementById('saved-checkout-wa-btn') as HTMLAnchorElement | null;
+
+  const pickers = {
+    body: document.getElementById('picker-body') as HTMLInputElement | null,
+    sleeveCol: document.getElementById('picker-sleeveCol') as HTMLInputElement | null,
+    collar: document.getElementById('picker-collar') as HTMLInputElement | null,
+    trim: document.getElementById('picker-trim') as HTMLInputElement | null,
+    bottomCol: document.getElementById('picker-bottomCol') as HTMLInputElement | null,
+  };
+
+  let toastTimer: number | undefined;
+  function showToast(msg: string) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.add('hidden'), 3000);
+  }
+
+  function getSavedList(): SavedDesignItem[] {
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function setSavedList(items: SavedDesignItem[]) {
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(items));
+    } catch {}
+    renderSavedList();
+  }
+
+  function persistDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+      if (autosaveBadge) autosaveBadge.textContent = 'Saved locally';
+    } catch {}
+  }
+
+  function getBodyShapeForTop(top: string): string {
+    if (top === 'blazer') return 'blazer';
+    if (top === 'waistcoat-set') return 'waistcoat-set';
+    if (top === 'apron-set') return 'apron-set';
+    if (top === 'pinafore') return 'pinafore';
+    if (top === 'school-kerala') return 'kerala-churidar';
+    if (top === 'coverall') return 'coverall';
+    return 'standard';
+  }
+
+  function applyColorToPart(part: string, hex: string) {
+    stage?.querySelectorAll<SVGElement>(`[data-part="${part}"]`).forEach((el) => {
+      if (el.getAttribute('fill') !== 'none') {
+        el.setAttribute('fill', hex);
+      }
+      if (el.tagName === 'path' || el.tagName === 'rect') {
+        const stroke = el.getAttribute('stroke');
+        if (stroke && stroke !== '#101820' && stroke !== '#CBD5E1') {
+          el.setAttribute('stroke', hex);
+        }
+      }
+    });
+  }
+
+  function syncUI(saveDraft = true) {
+    if (!stage) return;
+
+    const effectiveSleeveHex = state.sleeveMode === 'contrast' ? state.sleeveCol.hex : state.body.hex;
+    const isOnePiece = state.top === 'coverall' || state.top === 'pinafore';
+    const activeShape = getBodyShapeForTop(state.top);
+
+    stage.querySelectorAll<SVGElement>('[data-body-shape]').forEach((el) => {
+      el.classList.toggle('hidden', el.getAttribute('data-body-shape') !== activeShape);
+    });
+
+    const bottomLayer = document.getElementById('layer-bottom-wear');
+    bottomLayer?.classList.toggle('hidden', isOnePiece);
+    if (!isOnePiece) {
+      stage.querySelectorAll<SVGElement>('[data-bottom-style]').forEach((el) => {
+        el.classList.toggle('hidden', el.getAttribute('data-bottom-style') !== state.bottom);
+      });
+    }
+
+    const sleevesLayer = document.getElementById('layer-sleeves');
+    sleevesLayer?.classList.toggle('hidden', state.sleeve === 'sleeveless');
+    stage.querySelectorAll<SVGElement>('[data-sleeve-len]').forEach((el) => {
+      el.classList.toggle('hidden', el.getAttribute('data-sleeve-len') !== state.sleeve);
+    });
+
+    const penPocketEl = document.getElementById('sleeve-pen-pocket');
+    penPocketEl?.classList.toggle('hidden', !state.sleevePocket || state.sleeve === 'sleeveless');
+
+    const frontDetails = document.getElementById('layer-details-front');
+    const backLayer = document.getElementById('layer-back-view');
+    const isBack = state.view === 'back';
+    frontDetails?.classList.toggle('hidden', isBack);
+    backLayer?.classList.toggle('hidden', !isBack);
+
+    if (!isBack) {
+      const showCollarAndPlacket = activeShape !== 'blazer';
+      document.getElementById('layer-collars')?.classList.toggle('hidden', !showCollarAndPlacket);
+      stage.querySelectorAll<SVGElement>('[data-collar-style]').forEach((el) => {
+        el.classList.toggle('hidden', el.getAttribute('data-collar-style') !== state.collarStyle);
+      });
+      stage.querySelectorAll<SVGElement>('[data-pocket-style]').forEach((el) => {
+        el.classList.toggle('hidden', el.getAttribute('data-pocket-style') !== state.pocketStyle);
+      });
+      stage.querySelectorAll<SVGElement>('[data-closure]').forEach((el) => {
+        const c = el.getAttribute('data-closure');
+        el.classList.toggle('hidden', !showCollarAndPlacket || c !== state.closureStyle);
+      });
+      stage.querySelectorAll<SVGElement>('[data-panel-style]').forEach((el) => {
+        el.classList.toggle('hidden', el.getAttribute('data-panel-style') !== state.panelStyle);
+      });
+      stage.querySelectorAll<SVGElement>('[data-acc]').forEach((el) => {
+        el.classList.toggle('hidden', el.getAttribute('data-acc') !== state.accessory);
+      });
+    }
+
+    stage.querySelectorAll<SVGElement>('[data-piping-layer]').forEach((el) => {
+      el.classList.toggle('hidden', !state.piping || isBack);
+    });
+    stage.querySelectorAll<SVGElement>('[data-reflective-layer]').forEach((el) => {
+      el.classList.toggle('hidden', !state.reflective || isBack);
+    });
+
+    applyColorToPart('body', state.body.hex);
+    applyColorToPart('sleeve', effectiveSleeveHex);
+    applyColorToPart('collar', state.collar.hex);
+    applyColorToPart('trim', state.trim.hex);
+    applyColorToPart('bottom', state.bottomCol.hex);
+
+    // Button hardware finish
+    const btnColors: Record<string, string> = {
+      white: '#FFFFFF',
+      dark: '#1F2937',
+      brass: '#D4A017',
+      matched: state.trim.hex,
+    };
+    const btnFill = btnColors[state.buttonStyle] || '#FFFFFF';
+    stage.querySelectorAll<SVGElement>('[data-btn-hw]').forEach((b) => {
+      b.setAttribute('fill', btnFill);
+    });
+
+    stage.querySelectorAll<SVGElement>('[data-part="body-tex"], [data-part="sleeve-tex"]').forEach((tex) => {
+      tex.setAttribute('fill', `url(#tex-${state.fabric})`);
+    });
+
+    if (backTextSvg) {
+      backTextSvg.textContent = state.backText.trim() || '';
+    }
+
+    if (chestTagLayer && chestTagTextSvg) {
+      const tagVal = state.chestTag.trim();
+      chestTagLayer.classList.toggle('hidden', !tagVal || isBack);
+      if (tagVal) chestTagTextSvg.textContent = tagVal.toUpperCase();
+    }
+
+    if (logoBadge) {
+      const coords: Record<string, { x: number; y: number; visible: boolean }> = {
+        'left-chest': { x: 208, y: 96, visible: !isBack },
+        'right-chest': { x: 132, y: 96, visible: !isBack },
+        sleeve: { x: 274, y: 112, visible: state.sleeve !== 'sleeveless' },
+        back: { x: 170, y: 118, visible: isBack },
+        none: { x: 208, y: 96, visible: false },
+      };
+      const pos = coords[state.logoPos] || coords['left-chest'];
+      logoBadge.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
+      logoBadge.classList.toggle('hidden', !pos.visible);
+    }
+
+    topBtns.forEach((b) => {
+      const active = b.getAttribute('data-top-btn') === state.top;
+      b.classList.toggle('bg-forma-blue', active);
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('border-forma-blue', active);
+      b.classList.toggle('bg-white', !active);
+      b.classList.toggle('text-forma-ink', !active);
+      b.classList.toggle('border-forma-border', !active);
+    });
+
+    sleeveBtns.forEach((b) => {
+      const active = b.getAttribute('data-sleeve-btn') === state.sleeve;
+      b.classList.toggle('bg-forma-blue', active);
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('border-forma-blue', active);
+      b.classList.toggle('bg-white', !active);
+      b.classList.toggle('text-forma-ink', !active);
+      b.classList.toggle('border-forma-border', !active);
+    });
+
+    viewBtns.forEach((b) => {
+      const active = b.getAttribute('data-view-btn') === state.view;
+      b.classList.toggle('bg-forma-blue', active);
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('text-forma-ink', !active);
+    });
+
+    if (bottomSelect) {
+      bottomSelect.value = state.bottom;
+      bottomSelect.disabled = isOnePiece;
+    }
+    if (collarSelect) collarSelect.value = state.collarStyle;
+    if (accessorySelect) accessorySelect.value = state.accessory;
+    if (panelSelect) panelSelect.value = state.panelStyle;
+    if (fabricSelect) fabricSelect.value = state.fabric;
+    if (pocketSelect) pocketSelect.value = state.pocketStyle;
+    if (closureSelect) closureSelect.value = state.closureStyle;
+    if (buttonSelect) buttonSelect.value = state.buttonStyle;
+    if (fitSelect) fitSelect.value = state.fitStyle;
+
+    if (pipingCheck) pipingCheck.checked = state.piping;
+    if (reflectiveCheck) reflectiveCheck.checked = state.reflective;
+    if (sleevePocketCheck) sleevePocketCheck.checked = state.sleevePocket;
+    if (sleeveContrastCheck) sleeveContrastCheck.checked = state.sleeveMode === 'contrast';
+    if (logoSelect) logoSelect.value = state.logoPos;
+    if (methodSelect) methodSelect.value = state.brandMethod;
+    if (backTextInput && backTextInput.value !== state.backText) backTextInput.value = state.backText;
+    if (chestTagInput && chestTagInput.value !== state.chestTag) chestTagInput.value = state.chestTag;
+    if (designNameInput && designNameInput.value !== state.designName) designNameInput.value = state.designName;
+    if (qtyInput && qtyInput.value !== state.qty) qtyInput.value = state.qty;
+
+    if (pickers.body) pickers.body.value = state.body.hex;
+    if (pickers.sleeveCol) pickers.sleeveCol.value = effectiveSleeveHex;
+    if (pickers.collar) pickers.collar.value = state.collar.hex;
+    if (pickers.trim) pickers.trim.value = state.trim.hex;
+    if (pickers.bottomCol) pickers.bottomCol.value = state.bottomCol.hex;
+
+    if (labelEl) {
+      labelEl.textContent = isOnePiece
+        ? state.topLabel
+        : `${state.topLabel} + ${bottomNames[state.bottom] || state.bottom}`;
+    }
+    if (metaEl) {
+      const sleeveLbl = state.sleeve === 'sleeveless' ? 'Sleeveless' : state.sleeve === 'full' ? 'Full Sleeve' : 'Half Sleeve';
+      metaEl.textContent = `${fabricNames[state.fabric] || state.fabric} · ${sleeveLbl} · ${state.fitStyle}`;
+    }
+    if (bodyCodeEl) bodyCodeEl.textContent = state.body.name;
+    if (sleeveCodeEl) sleeveCodeEl.textContent = state.sleeveMode === 'contrast' ? state.sleeveCol.name : 'Match Body';
+    if (collarCodeEl) collarCodeEl.textContent = state.collar.name;
+    if (trimCodeEl) trimCodeEl.textContent = state.trim.name;
+    if (bottomCodeEl) bottomCodeEl.textContent = isOnePiece ? 'One-Piece' : state.bottomCol.name;
+
+    if (waBtn) {
+      const num = waBtn.getAttribute('data-wa-number') || '917559055077';
+      const msg = `Hello Forma Unifying, here is my custom uniform design:\n\n${formatSpecLines(state)}`;
+      waBtn.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    }
+
+    if (saveDraft) persistDraft();
+  }
+
+  async function downloadDesignPng(targetDesign: DesignState) {
+    if (!stage) return;
+    const clone = stage.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute('width', '680');
+    clone.setAttribute('height', '860');
+    const svgStr = new XMLSerializer().serializeToString(clone);
+    const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 1140;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const grad = ctx.createLinearGradient(0, 0, 0, 1140);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(1, '#DCE8F3');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 960, 1140);
+
+      ctx.fillStyle = '#0058AC';
+      ctx.fillRect(0, 0, 960, 86);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic bold 30px sans-serif';
+      ctx.fillText('FORMA UNIFYING — DESIGN CONCEPT', 40, 54);
+
+      ctx.drawImage(img, 140, 105, 680, 860);
+      URL.revokeObjectURL(url);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(40, 975, 880, 134);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(40, 975, 880, 134);
+
+      const isOnePiece = targetDesign.top === 'coverall' || targetDesign.top === 'pinafore';
+      const title =
+        targetDesign.designName.trim() ||
+        (isOnePiece ? targetDesign.topLabel : `${targetDesign.topLabel} + ${bottomNames[targetDesign.bottom]}`);
+      ctx.fillStyle = '#101820';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(title, 62, 1010);
+
+      ctx.fillStyle = '#4A5562';
+      ctx.font = '15px sans-serif';
+      ctx.fillText(
+        `${fabricNames[targetDesign.fabric]} | ${targetDesign.fitStyle} | ${collarNames[targetDesign.collarStyle]} | ${panelNames[targetDesign.panelStyle]} | ${targetDesign.brandMethod}`,
+        62,
+        1040
+      );
+
+      const zones = [
+        { label: 'Body', hex: targetDesign.body.hex },
+        { label: 'Sleeves', hex: targetDesign.sleeveMode === 'contrast' ? targetDesign.sleeveCol.hex : targetDesign.body.hex },
+        { label: 'Collar', hex: targetDesign.collar.hex },
+        { label: 'Trim', hex: targetDesign.trim.hex },
+        { label: 'Bottom', hex: isOnePiece ? targetDesign.body.hex : targetDesign.bottomCol.hex },
+      ];
+      zones.forEach((z, idx) => {
+        const x = 62 + idx * 168;
+        ctx.fillStyle = z.hex;
+        ctx.fillRect(x, 1062, 24, 24);
+        ctx.strokeStyle = '#101820';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, 1062, 24, 24);
+        ctx.fillStyle = '#101820';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(`${z.label}: ${z.hex}`, x + 32, 1079);
+      });
+
+      const a = document.createElement('a');
+      a.download = `forma-uniform-${targetDesign.top}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('Downloaded PNG spec sheet.');
+    };
+    img.src = url;
+  }
+
+  function renderSavedList() {
+    const items = getSavedList();
+    if (savedCountEl) savedCountEl.textContent = String(items.length);
+    savedEmptyEl?.classList.toggle('hidden', items.length > 0);
+    savedGridEl?.classList.toggle('hidden', items.length === 0);
+    savedClearBtn?.classList.toggle('hidden', items.length === 0);
+    savedCheckoutBtn?.classList.toggle('hidden', items.length === 0);
+
+    if (savedCheckoutBtn && items.length > 0) {
+      const num = savedCheckoutBtn.getAttribute('data-wa-number') || '917559055077';
+      const lines = items.map((item, idx) => `--- Uniform #${idx + 1} ---\n${formatSpecLines(item.design)}`);
+      const msg = `Hello Forma Unifying, I would like to enquire about these ${items.length} saved uniform design(s):\n\n${lines.join('\n\n')}`;
+      savedCheckoutBtn.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    }
+
+    if (!savedGridEl) return;
+    savedGridEl.innerHTML = '';
+
+    items.forEach((item) => {
+      const d = item.design;
+      const isOnePiece = d.top === 'coverall' || d.top === 'pinafore';
+      const title = d.designName.trim() || (isOnePiece ? d.topLabel : `${d.topLabel} + ${bottomNames[d.bottom]}`);
+      const shareUrl = buildShareUrl(d);
+
+      const card = document.createElement('article');
+      card.className = 'bg-white border border-forma-border rounded-2xl p-4 flex flex-col justify-between gap-3';
+
+      const swatchRow = [d.body.hex, d.sleeveMode === 'contrast' ? d.sleeveCol.hex : d.body.hex, d.collar.hex, d.trim.hex, d.bottomCol.hex]
+        .map((hex) => `<span class="w-4 h-4 rounded-full border border-forma-ink/25 inline-block" style="background:${hex};" title="${hex}"></span>`)
+        .join('');
+
+      card.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="font-display font-bold text-sm text-forma-ink">${title.replace(/</g, '&lt;')}</h4>
+            ${d.qty ? `<span class="px-2 py-0.5 rounded bg-forma-surface text-[11px] font-bold text-forma-blue shrink-0">Qty: ${d.qty.replace(/</g, '&lt;')}</span>` : ''}
+          </div>
+          <p class="text-xs text-forma-muted">
+            ${fabricNames[d.fabric]} · ${d.fitStyle} · ${panelNames[d.panelStyle]}
+          </p>
+          <div class="flex items-center gap-1.5 pt-0.5">${swatchRow}</div>
+        </div>
+        <div class="pt-3 border-t border-forma-border flex flex-wrap gap-1.5 text-xs">
+          <button type="button" data-load-id="${item.id}" class="px-2.5 py-1.5 rounded bg-forma-blue text-white font-bold cursor-pointer">Edit</button>
+          <button type="button" data-copy-url="${shareUrl}" class="px-2.5 py-1.5 rounded border border-forma-border text-forma-blue font-semibold cursor-pointer">Copy Link</button>
+          <button type="button" data-remove-id="${item.id}" class="ml-auto px-2.5 py-1.5 rounded text-forma-red font-semibold hover:underline cursor-pointer">Remove</button>
+        </div>
+      `;
+      savedGridEl.appendChild(card);
+    });
+
+    savedGridEl.querySelectorAll<HTMLButtonElement>('[data-load-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-load-id');
+        const found = getSavedList().find((x) => x.id === id);
+        if (!found) return;
+        state = { ...defaultState(), ...found.design };
+        syncUI(true);
+        document.getElementById('try-on')?.scrollIntoView({ behavior: 'smooth' });
+        showToast('Loaded saved uniform into studio.');
+      });
+    });
+
+    savedGridEl.querySelectorAll<HTMLButtonElement>('[data-copy-url]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const u = btn.getAttribute('data-copy-url') || '';
+        try {
+          await navigator.clipboard.writeText(u);
+          showToast('Copied uniform design link.');
+        } catch {
+          showToast('Copy link ready in WhatsApp message.');
+        }
+      });
+    });
+
+    savedGridEl.querySelectorAll<HTMLButtonElement>('[data-remove-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-remove-id');
+        setSavedList(getSavedList().filter((x) => x.id !== id));
+        showToast('Removed from Saved Uniforms.');
+      });
+    });
+  }
+
+  topBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.top = btn.getAttribute('data-top-btn') || 'shirt';
+      state.topLabel = btn.getAttribute('data-label') || 'Formal Shirt';
+      if (state.top === 'polo') state.collarStyle = 'polo';
+      else if (state.top === 'scrub') state.collarStyle = 'vneck';
+      else if (state.top === 'chef-coat') {
+        state.collarStyle = 'mandarin';
+        state.closureStyle = 'double';
+      } else if (state.top === 'school-kerala') {
+        state.collarStyle = 'round';
+        state.bottom = 'salwar';
+      } else if (state.top === 'pinafore') {
+        state.collarStyle = 'spread';
+        state.accessory = 'tie';
+      } else if (state.top === 'waistcoat-set') {
+        state.collarStyle = 'spread';
+        state.sleeve = 'full';
+      } else if (state.top === 'shirt') {
+        state.collarStyle = 'spread';
+        state.closureStyle = 'buttons';
+      }
+      syncUI();
+    });
+  });
+
+  sleeveBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.sleeve = btn.getAttribute('data-sleeve-btn') || 'half';
+      syncUI();
+    });
+  });
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.view = (btn.getAttribute('data-view-btn') as 'front' | 'back') || 'front';
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = JSON.parse(btn.getAttribute('data-preset') || '{}');
+      Object.assign(state, {
+        top: p.top || state.top,
+        bottom: p.bottom || state.bottom,
+        collarStyle: p.collarStyle || state.collarStyle,
+        accessory: p.accessory || 'none',
+        panelStyle: p.panelStyle || 'solid-panel',
+        sleeve: p.sleeve || state.sleeve,
+        sleeveMode: p.sleeveMode || 'match',
+        pocketStyle: p.pocketStyle || 'left',
+        closureStyle: p.closureStyle || 'buttons',
+        fabric: p.fabric || 'poplin',
+        body: p.body || state.body,
+        sleeveCol: p.sleeveCol || state.sleeveCol,
+        collar: p.collar || state.collar,
+        trim: p.trim || state.trim,
+        bottomCol: p.bottomCol || state.bottomCol,
+        piping: Boolean(p.piping),
+        reflective: Boolean(p.reflective),
+      });
+      const tBtn = document.querySelector<HTMLButtonElement>(`[data-top-btn="${state.top}"]`);
+      if (tBtn) state.topLabel = tBtn.getAttribute('data-label') || state.topLabel;
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-swatch-part]').forEach((sw) => {
+    sw.addEventListener('click', () => {
+      const part = sw.getAttribute('data-swatch-part') as 'body' | 'sleeveCol' | 'collar' | 'trim' | 'bottomCol';
+      const hex = sw.getAttribute('data-hex') || '#0058AC';
+      const name = sw.getAttribute('data-name') || hex;
+      state[part] = { hex, name };
+      if (part === 'sleeveCol') state.sleeveMode = 'contrast';
+      syncUI();
+    });
+  });
+
+  (['body', 'sleeveCol', 'collar', 'trim', 'bottomCol'] as const).forEach((part) => {
+    pickers[part]?.addEventListener('input', (e) => {
+      const val = (e.target as HTMLInputElement).value.toUpperCase();
+      state[part] = { hex: val, name: val };
+      if (part === 'sleeveCol') state.sleeveMode = 'contrast';
+      syncUI();
+    });
+  });
+
+  bottomSelect?.addEventListener('change', (e) => {
+    state.bottom = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  collarSelect?.addEventListener('change', (e) => {
+    state.collarStyle = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  accessorySelect?.addEventListener('change', (e) => {
+    state.accessory = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  panelSelect?.addEventListener('change', (e) => {
+    state.panelStyle = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  fabricSelect?.addEventListener('change', (e) => {
+    state.fabric = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  pocketSelect?.addEventListener('change', (e) => {
+    state.pocketStyle = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  closureSelect?.addEventListener('change', (e) => {
+    state.closureStyle = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  buttonSelect?.addEventListener('change', (e) => {
+    state.buttonStyle = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  fitSelect?.addEventListener('change', (e) => {
+    state.fitStyle = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  pipingCheck?.addEventListener('change', (e) => {
+    state.piping = (e.target as HTMLInputElement).checked;
+    syncUI();
+  });
+  reflectiveCheck?.addEventListener('change', (e) => {
+    state.reflective = (e.target as HTMLInputElement).checked;
+    syncUI();
+  });
+  sleevePocketCheck?.addEventListener('change', (e) => {
+    state.sleevePocket = (e.target as HTMLInputElement).checked;
+    syncUI();
+  });
+  sleeveContrastCheck?.addEventListener('change', (e) => {
+    state.sleeveMode = (e.target as HTMLInputElement).checked ? 'contrast' : 'match';
+    syncUI();
+  });
+  logoSelect?.addEventListener('change', (e) => {
+    state.logoPos = (e.target as HTMLSelectElement).value;
+    if (state.logoPos === 'back') state.view = 'back';
+    syncUI();
+  });
+  methodSelect?.addEventListener('change', (e) => {
+    state.brandMethod = (e.target as HTMLSelectElement).value;
+    syncUI();
+  });
+  backTextInput?.addEventListener('input', (e) => {
+    state.backText = (e.target as HTMLInputElement).value;
+    state.view = 'back';
+    syncUI();
+  });
+  chestTagInput?.addEventListener('input', (e) => {
+    state.chestTag = (e.target as HTMLInputElement).value;
+    state.view = 'front';
+    syncUI();
+  });
+  designNameInput?.addEventListener('input', (e) => {
+    state.designName = (e.target as HTMLInputElement).value;
+    syncUI();
+  });
+  qtyInput?.addEventListener('input', (e) => {
+    state.qty = (e.target as HTMLInputElement).value;
+    syncUI();
+  });
+
+  logoUpload?.addEventListener('change', () => {
+    const file = logoUpload.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('Please choose a logo image under 2 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      logoCustom?.setAttribute('href', dataUrl);
+      logoCustom?.classList.remove('hidden');
+      logoDefault?.classList.add('hidden');
+      logoReset?.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  logoReset?.addEventListener('click', () => {
+    if (logoUpload) logoUpload.value = '';
+    logoCustom?.setAttribute('href', '');
+    logoCustom?.classList.add('hidden');
+    logoDefault?.classList.remove('hidden');
+    logoReset?.classList.add('hidden');
+  });
+
+  downloadBtn?.addEventListener('click', () => downloadDesignPng(state));
+
+  copyLinkBtn?.addEventListener('click', async () => {
+    const shareUrl = buildShareUrl(state);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast('Shareable design link copied to clipboard.');
+    } catch {
+      showToast('Design link included in your WhatsApp enquiry.');
+    }
+  });
+
+  saveBtn?.addEventListener('click', () => {
+    const list = getSavedList();
+    list.unshift({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      savedAt: new Date().toISOString(),
+      design: JSON.parse(JSON.stringify(state)),
+    });
+    setSavedList(list);
+    showToast('Uniform saved locally for later checkout.');
+  });
+
+  savedClearBtn?.addEventListener('click', () => {
+    setSavedList([]);
+    showToast('Cleared saved uniforms.');
+  });
+
+  resetDraftBtn?.addEventListener('click', () => {
+    state = defaultState();
+    sharedBanner?.classList.add('hidden');
+    if (window.location.search.includes('d=')) {
+      window.history.replaceState({}, '', `${window.location.pathname}#try-on`);
+    }
+    syncUI(true);
+  });
+
+  (function initHydrate() {
+    const params = new URLSearchParams(window.location.search);
+    const sharedToken = params.get('d');
+    if (sharedToken) {
+      const decoded = decodeDesignParam(sharedToken);
+      if (decoded) {
+        state = { ...defaultState(), ...decoded };
+        sharedBanner?.classList.remove('hidden');
+        syncUI(false);
+        renderSavedList();
+        return;
+      }
+    }
+
+    try {
+      const rawDraft = localStorage.getItem(DRAFT_KEY);
+      if (rawDraft) {
+        const parsed = JSON.parse(rawDraft);
+        if (parsed && typeof parsed === 'object') {
+          state = { ...defaultState(), ...parsed };
+        }
+      }
+    } catch {}
+
+    syncUI(false);
+    renderSavedList();
+  })();
+</script>

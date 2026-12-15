@@ -1,0 +1,396 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CategoryIcon from '../../components/icons/CategoryIcon.astro';
+import FormaWatermark from '../../components/FormaWatermark.astro';
+import GarmentFlatSvg from '../../components/GarmentFlatSvg.astro';
+import { SITE, buildWhatsAppUrl } from '../../data/site';
+import { getImageAsset } from '../../data/images';
+import { PROCESS_STEPS } from '../../data/process';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  return categories.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, allCategories: categories },
+  }));
+}
+
+const { entry, allCategories } = Astro.props;
+const cat = entry.data;
+const heroImg = getImageAsset(cat.heroImageKey);
+const related = allCategories.filter((c) => cat.relatedSlugs.includes(c.data.slug));
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Uniforms', href: '/uniforms/' },
+  { label: cat.name, href: `/uniforms/${cat.slug}/` },
+];
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || SITE.domain.url;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: cat.name,
+  serviceType: cat.mainKeyword,
+  description: cat.seoDescription,
+  provider: {
+    '@type': 'LocalBusiness',
+    name: SITE.brand,
+    telephone: SITE.phone,
+    email: SITE.email,
+  },
+  areaServed: SITE.areaServed.map((place) => ({ '@type': 'Place', name: place })),
+  url: `${siteBase}/uniforms/${cat.slug}/`,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: cat.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
+const categoryWaUrl = buildWhatsAppUrl(
+  `Hello Forma Unifying, I would like to enquire about ${cat.name}.`
+);
+---
+
+<BaseLayout
+  title={cat.seoTitle}
+  description={cat.seoDescription}
+  canonicalPath={`/uniforms/${cat.slug}/`}
+  breadcrumbs={breadcrumbs}
+  extraSchemas={[serviceSchema, faqSchema]}
+  mobileWhatsappMessage={`Hello Forma Unifying, I would like to enquire about ${cat.name}.`}
+>
+  <!-- Category Hero -->
+  <section class="relative overflow-hidden bg-forma-blue text-white slant-bottom pt-8 pb-20 md:pb-24">
+    <FormaWatermark class="absolute -left-14 top-4 w-80 h-80 text-white opacity-[0.06]" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <Breadcrumbs items={breadcrumbs} darkBg={true} />
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase">
+            <CategoryIcon name={cat.iconKey} size={16} />
+            <span>{cat.copyAngle}</span>
+          </div>
+
+          <h1 class="heading-brochure text-3xl sm:text-4xl lg:text-[2.95rem] text-white">
+            {cat.h1}
+          </h1>
+
+          <div class="space-y-3 text-white/90 text-sm sm:text-base leading-relaxed">
+            {cat.introduction.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={categoryWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="whatsapp"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white font-bold text-sm transition-colors shadow-lg"
+            >
+              Enquire {cat.shortLabel} on WhatsApp &rarr;
+            </a>
+            <a
+              href={SITE.phoneHref}
+              data-track="call"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-white text-forma-deep hover:bg-forma-surface font-bold text-sm transition-colors"
+            >
+              Call {SITE.phone}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 max-w-md mx-auto w-full">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20 aspect-[4/5] bg-forma-deep">
+            <Picture
+              src={heroImg}
+              formats={['avif', 'webp']}
+              widths={[400, 640, 960]}
+              sizes="(max-width: 1023px) 92vw, 38vw"
+              alt={cat.heroImageAlt}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/90 text-[11px] font-semibold text-forma-ink">
+              Design concept
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garment Grid -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">
+            Proposed Garment Range
+          </p>
+          <h2 class="heading-brochure text-2xl sm:text-4xl text-forma-ink">
+            {cat.name} We Stitch to Order
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-forma-muted max-w-md">
+          All items below are proposed specifications tailored to order—fabric weights, colours, and finishes are confirmed with our team before cutting.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {cat.garments.map((item) => {
+          const isSvgPattern = item.imageKey.startsWith('svg:');
+          const svgVariant = isSvgPattern ? item.imageKey.slice(4) : '';
+          const garmentImg = !isSvgPattern ? getImageAsset(item.imageKey) : null;
+          const itemWaHref = buildWhatsAppUrl(
+            `Hello Forma Unifying, I would like to enquire about "${item.name}" under ${cat.name}.`
+          );
+          return (
+            <article class="tailor-card rounded-2xl border border-forma-border bg-forma-surface overflow-hidden flex flex-col">
+              <div class="relative aspect-[4/5] bg-white overflow-hidden">
+                {isSvgPattern ? (
+                  <GarmentFlatSvg variant={svgVariant} altText={item.altText} />
+                ) : (
+                  garmentImg && (
+                    <Picture
+                      src={garmentImg}
+                      formats={['avif', 'webp']}
+                      widths={[360, 640]}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+                      alt={item.altText}
+                      loading="lazy"
+                      class="w-full h-full object-cover"
+                    />
+                  )
+                )}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/90 text-[11px] font-semibold text-forma-ink border border-forma-border">
+                  Design concept
+                </span>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <h3 class="font-display font-bold text-lg text-forma-ink">{item.name}</h3>
+                  <p class="text-sm text-forma-muted leading-relaxed">{item.shortDescription}</p>
+
+                  <div class="space-y-2 pt-1 text-xs">
+                    <div>
+                      <span class="font-bold uppercase tracking-wider text-forma-blue block mb-1">
+                        Fabric Options
+                      </span>
+                      <div class="flex flex-wrap gap-1.5">
+                        {item.fabricOptions.map((fab) => (
+                          <span class="px-2 py-0.5 rounded bg-white border border-forma-border text-forma-ink">
+                            {fab}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <span class="font-bold uppercase tracking-wider text-forma-blue block mb-1">
+                        Colour Options
+                      </span>
+                      <div class="flex flex-wrap gap-1.5">
+                        {item.colourOptions.map((col) => (
+                          <span class="px-2 py-0.5 rounded bg-white border border-forma-border text-forma-muted">
+                            {col}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-forma-border">
+                  <a
+                    href={itemWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track="whatsapp"
+                    class="block w-full text-center px-4 py-2.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-xs font-bold transition-colors"
+                  >
+                    Enquire on WhatsApp &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Kerala Climate Fabric & Comfort Guidance -->
+  <section class="py-14 md:py-20 bg-forma-surface border-y border-forma-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red">
+          Fabric & Comfort Guidance
+        </p>
+        <h2 class="heading-brochure text-2xl sm:text-3xl text-forma-ink">
+          {cat.climateGuidance.heading}
+        </h2>
+        <div class="space-y-3 text-sm sm:text-base text-forma-muted leading-relaxed">
+          {cat.climateGuidance.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-4">
+        {cat.climateGuidance.recommendedWeaves.map((weave) => (
+          <div class="p-5 rounded-xl bg-white border border-forma-border">
+            <h3 class="font-display font-bold text-base text-forma-blue">{weave.name}</h3>
+            <p class="text-sm text-forma-muted mt-1 leading-relaxed">{weave.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Customisation Options -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">
+          Customisation Options
+        </p>
+        <h2 class="heading-brochure text-2xl sm:text-4xl text-forma-blue">
+          {cat.customisation.heading}
+        </h2>
+        <p class="text-sm sm:text-base text-forma-muted mt-3">{cat.customisation.summary}</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {cat.customisation.options.map((opt) => (
+          <div class="p-6 rounded-2xl bg-forma-surface border border-forma-border">
+            <div class="w-7 h-1 bg-forma-red rounded-full mb-3"></div>
+            <h3 class="font-display font-bold text-base text-forma-ink">{opt.title}</h3>
+            <p class="text-sm text-forma-muted mt-2 leading-relaxed">{opt.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ordering Steps -->
+  <section class="relative overflow-hidden bg-forma-deep text-white py-16 md:py-20">
+    <FormaWatermark class="absolute -right-10 -bottom-10 w-80 h-80 text-white opacity-[0.05]" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/75">
+            How to Order {cat.name}
+          </p>
+          <h2 class="heading-brochure text-2xl sm:text-3xl text-white">
+            From Sample Approval to Batch Delivery
+          </h2>
+          <ul class="space-y-3 text-sm text-white/85 pt-2">
+            {cat.orderingNotes.map((note) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-forma-red shrink-0"></span>
+                <span>{note}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="pt-3">
+            <a
+              href={categoryWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="whatsapp"
+              class="inline-flex items-center px-6 py-3 rounded-md bg-forma-red hover:bg-forma-red-hover text-white font-bold text-sm transition-colors"
+            >
+              Enquire About {cat.shortLabel} on WhatsApp &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          {PROCESS_STEPS.map((s) => (
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15">
+              <p class="text-xs font-bold uppercase tracking-wider text-white/70">
+                Step 0{s.step}
+              </p>
+              <h3 class="font-display font-bold text-base text-white mt-0.5">{s.title}</h3>
+              <p class="text-xs text-white/80 mt-1.5 leading-relaxed">{s.shortDesc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Five Unique FAQs -->
+  <section class="py-14 md:py-20 bg-forma-surface border-b border-forma-border">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">
+        Category Questions
+      </p>
+      <h2 class="heading-brochure text-2xl sm:text-3xl text-forma-ink mb-8">
+        {cat.name} FAQs
+      </h2>
+
+      <div class="space-y-3">
+        {cat.faqs.map((faq) => (
+          <details class="group bg-white border border-forma-border rounded-xl p-5 open:border-forma-blue">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-forma-ink list-none">
+              <span>{faq.question}</span>
+              <span class="text-forma-blue font-bold text-lg shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-forma-muted leading-relaxed">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Categories & Quote CTA -->
+  <section class="py-14 md:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <h2 class="heading-brochure text-2xl text-forma-ink">Related Uniform Categories</h2>
+        <a href="/lookbook/#try-on" class="thread-link text-sm font-bold text-forma-blue">
+          Try colours in the Lookbook Studio &rarr;
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6">
+        {related.map((rel) => (
+          <a
+            href={`/uniforms/${rel.data.slug}/`}
+            class="tailor-card p-6 rounded-2xl bg-forma-surface border border-forma-border hover:border-forma-blue flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div class="flex items-center gap-2.5 text-forma-blue mb-2">
+                <CategoryIcon name={rel.data.iconKey} size={20} />
+                <h3 class="font-display font-bold text-lg text-forma-ink">{rel.data.name}</h3>
+              </div>
+              <p class="text-sm text-forma-muted">{rel.data.homeSummary}</p>
+            </div>
+            <span class="text-xs font-bold text-forma-blue">View category &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

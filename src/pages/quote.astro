@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../data/site';
+
+const defaultWaUrl = buildWhatsAppUrl(
+  'Hello Forma Unifying, I would like to enquire about uniforms.'
+);
+---
+
+<BaseLayout
+  title="Enquire on WhatsApp - Forma Unifying"
+  description="Redirecting to Forma Unifying WhatsApp enquiry chat (+91 75590 55077)."
+  canonicalPath="/quote/"
+  noindex={true}
+>
+  <section class="py-20 md:py-28 bg-forma-surface">
+    <div class="max-w-xl mx-auto px-4 sm:px-6 text-center space-y-5">
+      <h1 class="heading-brochure text-3xl text-forma-blue">
+        Redirecting to WhatsApp
+      </h1>
+      <p class="text-sm sm:text-base text-forma-muted">
+        Direct enquiries now connect straight to Forma Unifying on WhatsApp ({SITE.phone}). If you are not redirected automatically, tap the button below.
+      </p>
+      <div class="pt-2">
+        <a
+          id="quote-wa-redirect"
+          href={defaultWaUrl}
+          data-track="whatsapp"
+          class="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold shadow-md"
+        >
+          Open WhatsApp Chat &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ waNumber: SITE.whatsapp.number }}>
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('category');
+  const garment = params.get('garment');
+  const notes = params.get('notes');
+
+  const parts = ['Hello Forma Unifying, I would like to enquire about uniforms.'];
+  if (cat) parts.push(`Category: ${cat}`);
+  if (garment) parts.push(`Garment: ${garment}`);
+  if (notes) parts.push(`Details: ${notes}`);
+
+  const target = `https://wa.me/${waNumber}?text=${encodeURIComponent(parts.join('\n'))}`;
+  const link = document.getElementById('quote-wa-redirect');
+  if (link) link.setAttribute('href', target);
+  window.location.replace(target);
+</script>

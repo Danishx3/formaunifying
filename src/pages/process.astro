@@ -1,0 +1,229 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FormaWatermark from '../components/FormaWatermark.astro';
+import { PROCESS_STEPS } from '../data/process';
+import { getImageAsset } from '../data/images';
+import { buildWhatsAppUrl } from '../data/site';
+
+const swatchesImg = getImageAsset('fabric-swatches');
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Customisation & Process', href: '/process/' },
+];
+
+const fabricGuide = [
+  {
+    name: 'Cotton-Poly Poplin (60/40)',
+    bestFor: 'School shirts, hospital scrubs, corporate formal shirting',
+    feel: 'Cool, breathable skin contact with crisp collar recovery and reduced wrinkling.',
+  },
+  {
+    name: 'Combed Cotton Pique (220 GSM)',
+    bestFor: 'Hypermarket staff polos, corporate casualwear, team dress codes, house PT shirts',
+    feel: 'Open honeycomb texture that circulates air well during long shifts and outdoor events.',
+  },
+  {
+    name: 'Poly-Viscose / Terry-Rayon Suiting',
+    bestFor: 'School skirts, pinafores, formal trousers, corporate blazers & waistcoats',
+    feel: 'Clean formal drape, sharp pleat retention, and quick overnight drying during Kerala monsoons.',
+  },
+  {
+    name: 'Cotton Drill & Heavy Twill (240–280 GSM)',
+    bestFor: 'Industrial work shirts, cargo trousers, coveralls, boiler suits, heavy store aprons',
+    feel: 'High abrasion resistance with breathable cotton richness and firm pocket support.',
+  },
+  {
+    name: 'Mercerised Gabardine & Chef Twill',
+    bestFor: 'Doctor consultation coats, double-breasted chef coats, hospitality aprons',
+    feel: 'Smooth, dense weave that sheds light splashes cleanly and holds sharp lapels.',
+  },
+];
+
+const customMethods = [
+  {
+    title: 'Computerised Embroidery',
+    detail: 'High-density satin and fill stitching for school crests, corporate logos, hospital emblems, and individual staff names.',
+  },
+  {
+    title: 'Screen & Heat-Transfer Printing',
+    detail: 'Crisp single-colour and multi-colour back prints or chest graphics for hypermarket teams, sports jerseys, and college events.',
+  },
+  {
+    title: 'Custom Collar Tipping & Piping',
+    detail: 'Contrast collar bands, inner placket trims, sleeve stripes, and pocket piping aligned to your exact brand shade.',
+  },
+  {
+    title: 'Custom Ties, Scarves & Badges',
+    detail: 'Striped or crested woven ties, reception scarves, and aligned name-badge positions across departments.',
+  },
+];
+
+const waUrl = buildWhatsAppUrl('Hello Forma Unifying, I have questions about fabrics, customisation, and sizing.');
+---
+
+<BaseLayout
+  title="Customisation & Tailoring Process - Forma Unifying"
+  description="Discover Forma Unifying's six-step uniform manufacturing process, Kerala fabric guide, embroidery and printing options, and staff measurement guide."
+  canonicalPath="/process/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="relative overflow-hidden bg-forma-blue text-white slant-bottom pt-10 pb-20 md:pb-24">
+    <FormaWatermark class="absolute -right-10 top-6 w-80 h-80 text-white opacity-[0.06]" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} darkBg={true} />
+      <h1 class="heading-brochure text-3xl sm:text-5xl text-white">
+        Customisation & Manufacturing Process
+      </h1>
+      <p class="text-white/90 max-w-2xl text-base sm:text-lg leading-relaxed">
+        Every uniform batch follows six transparent stages—from initial enquiry and Kerala-appropriate fabric selection to stitched sample approval and sorted delivery.
+      </p>
+    </div>
+  </section>
+
+  <!-- Detailed Six Steps -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">Step by Step</p>
+        <h2 class="heading-brochure text-2xl sm:text-4xl text-forma-ink">
+          Six Stages From Brief to Delivery
+        </h2>
+      </div>
+
+      <ol class="space-y-5">
+        {PROCESS_STEPS.map((s) => (
+          <li class="p-6 sm:p-8 rounded-2xl bg-forma-surface border border-forma-border grid md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-4 flex items-center gap-4">
+              <span class="w-11 h-11 rounded-full bg-forma-blue text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                {s.step}
+              </span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-forma-red">Step 0{s.step}</p>
+                <h3 class="font-display font-bold text-xl text-forma-ink">{s.title}</h3>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <p class="text-sm sm:text-base text-forma-muted leading-relaxed">{s.detailedDesc}</p>
+            </div>
+            <div class="md:col-span-3 md:text-right">
+              <span class="inline-block px-3 py-1.5 rounded-lg bg-white border border-forma-border text-xs font-semibold text-forma-blue">
+                {s.deliverable}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Fabric Guide -->
+  <section class="py-14 md:py-20 bg-forma-surface border-y border-forma-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red">Fabric Guide</p>
+        <h2 class="heading-brochure text-2xl sm:text-4xl text-forma-blue">
+          Selecting Textiles for Kerala's Climate
+        </h2>
+        <p class="text-sm sm:text-base text-forma-muted leading-relaxed">
+          We match yarn blend, weave density, and GSM to how each garment is worn and washed—keeping teams comfortable in humid classrooms, busy store aisles, wards, and kitchens.
+        </p>
+        <div class="rounded-2xl overflow-hidden border border-forma-border aspect-[4/3] bg-white">
+          <Picture
+            src={swatchesImg}
+            formats={['avif', 'webp']}
+            widths={[420, 800]}
+            sizes="(max-width: 1023px) 92vw, 38vw"
+            alt="Uniform fabric swatches with tailor shears and chalk"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        {fabricGuide.map((item) => (
+          <div class="p-5 rounded-xl bg-white border border-forma-border">
+            <h3 class="font-display font-bold text-base text-forma-ink">{item.name}</h3>
+            <p class="text-xs font-semibold text-forma-blue mt-1">Recommended for: {item.bestFor}</p>
+            <p class="text-sm text-forma-muted mt-1.5 leading-relaxed">{item.feel}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Customisation Methods -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-forma-red mb-2">Branding & Finish</p>
+        <h2 class="heading-brochure text-2xl sm:text-4xl text-forma-ink">
+          Customisation Methods
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {customMethods.map((m) => (
+          <div class="p-6 rounded-2xl bg-forma-surface border border-forma-border">
+            <div class="w-8 h-1 bg-forma-red rounded-full mb-3"></div>
+            <h3 class="font-display font-bold text-base text-forma-ink">{m.title}</h3>
+            <p class="text-sm text-forma-muted mt-2 leading-relaxed">{m.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Measurement Guide -->
+  <section class="py-14 md:py-20 bg-forma-deep text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/75">Measurement Guide</p>
+        <h2 class="heading-brochure text-2xl sm:text-4xl text-white">
+          Accurate Sizing Without Guesswork
+        </h2>
+        <p class="text-sm sm:text-base text-white/85 leading-relaxed">
+          Whether collecting sizes across 500 students or 40 corporate executives, clean measurements eliminate costly alterations. Follow these four points when measuring staff or sharing size sheets:
+        </p>
+        <ul class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+          <li class="p-4 rounded-xl bg-white/10 border border-white/15">
+            <strong class="block text-white mb-1">1. Chest / Bust</strong>
+            <span class="text-white/80">Measure horizontally around the fullest part of the chest, keeping the tape level and relaxed.</span>
+          </li>
+          <li class="p-4 rounded-xl bg-white/10 border border-white/15">
+            <strong class="block text-white mb-1">2. Shoulder Width</strong>
+            <span class="text-white/80">Measure across the upper back from one shoulder bone tip to the other for crisp blazer and shirt alignment.</span>
+          </li>
+          <li class="p-4 rounded-xl bg-white/10 border border-white/15">
+            <strong class="block text-white mb-1">3. Waist & Hip</strong>
+            <span class="text-white/80">Measure where trousers or skirts comfortably sit rather than guessing jean label numbers.</span>
+          </li>
+          <li class="p-4 rounded-xl bg-white/10 border border-white/15">
+            <strong class="block text-white mb-1">4. Garment Length & Sleeve</strong>
+            <span class="text-white/80">Record preferred shirt length, trouser outseam, and half- or full-sleeve length over a relaxed arm.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-5 bg-white text-forma-ink rounded-2xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-display font-bold text-xl text-forma-blue">Need Sample Size-Try Sets?</h3>
+        <p class="text-sm text-forma-muted leading-relaxed">
+          For corporate offices, retail stores, and clinics, we can supply standard size-try garments or coordinate an on-site measurement session so every team member picks their exact fit.
+        </p>
+        <div class="pt-2">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            class="block w-full text-center px-5 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold"
+          >
+            Enquire About Sizing on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

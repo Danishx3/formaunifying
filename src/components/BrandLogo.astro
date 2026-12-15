@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import logoLockup from '../assets/images/forma-logo-lockup.png';
+
+interface Props {
+  variant?: 'dark' | 'light';
+  class?: string;
+}
+
+const { variant = 'dark', class: className = '' } = Astro.props;
+const wrapperClass =
+  variant === 'light'
+    ? 'inline-flex items-center rounded-md bg-[#0058AC] px-1.5 py-1'
+    : 'inline-flex items-center rounded-lg bg-[#0058AC] px-2.5 py-1.5 shadow-sm';
+---
+
+<span class={`${wrapperClass} ${className}`}>
+  <Image
+    src={logoLockup}
+    alt="Forma Unifying"
+    width={142}
+    height={54}
+    loading="eager"
+    class="h-8 sm:h-9 w-auto object-contain block"
+  />
+</span>

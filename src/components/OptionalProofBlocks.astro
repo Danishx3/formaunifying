@@ -1,0 +1,74 @@
+---
+import { PROOF_DATA } from '../data/proof';
+
+// Ready-made proof components: rendered hidden unless verified real data is enabled in src/data/proof.ts.
+const showTestimonials = PROOF_DATA.testimonials.enabled && PROOF_DATA.testimonials.items.length > 0;
+const showLogos = PROOF_DATA.clientLogos.enabled && PROOF_DATA.clientLogos.items.length > 0;
+const showStats = PROOF_DATA.statistics.enabled && PROOF_DATA.statistics.items.length > 0;
+---
+
+{showStats && (
+  <section class="py-14 bg-white border-y border-forma-border" data-proof="statistics">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+      {PROOF_DATA.statistics.items.map((stat) => (
+        <div class="text-center">
+          <p class="heading-brochure text-3xl md:text-4xl text-forma-blue">{stat.value}</p>
+          <p class="text-sm text-forma-muted mt-1">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+{!showStats && (
+  <template data-proof-slot="statistics-hidden">
+    <!-- Supply real verified statistics in src/data/proof.ts and set enabled: true to display. -->
+  </template>
+)}
+
+{showLogos && (
+  <section class="py-12 bg-forma-surface" data-proof="client-logos">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-forma-muted text-center mb-6">
+        Trusted by Institutions & Businesses
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-6 items-center">
+        {PROOF_DATA.clientLogos.items.map((client) => (
+          <div class="flex items-center justify-center p-3 bg-white rounded border border-forma-border">
+            <img src={client.logoSrc} alt={client.name} class="max-h-10 w-auto object-contain" loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{!showLogos && (
+  <template data-proof-slot="client-logos-hidden">
+    <!-- Supply real client logos in src/data/proof.ts and set enabled: true to display. -->
+  </template>
+)}
+
+{showTestimonials && (
+  <section class="py-16 bg-white" data-proof="testimonials">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="heading-brochure text-2xl md:text-3xl text-forma-ink mb-8">Client Feedback</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        {PROOF_DATA.testimonials.items.map((item) => (
+          <blockquote class="p-6 bg-forma-surface border border-forma-border rounded-lg">
+            <p class="text-forma-ink text-sm leading-relaxed">"{item.quote}"</p>
+            <footer class="mt-4 text-xs text-forma-muted font-medium">
+              {item.author} — {item.role}, {item.organisation}
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{!showTestimonials && (
+  <template data-proof-slot="testimonials-hidden">
+    <!-- Supply real client testimonials in src/data/proof.ts and set enabled: true to display. -->
+  </template>
+)}

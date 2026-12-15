@@ -1,0 +1,253 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FormaWatermark from '../components/FormaWatermark.astro';
+import ColourTryOnDemo from '../components/ColourTryOnDemo.astro';
+import { LOOKBOOK_ITEMS } from '../data/lookbook';
+import { getImageAsset } from '../data/images';
+import { buildWhatsAppUrl } from '../data/site';
+
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Lookbook', href: '/lookbook/' },
+];
+---
+
+<BaseLayout
+  title="Uniform Lookbook & Colour Try-On Studio - Forma"
+  description="Browse uniform design concepts across school, corporate, hypermarket, hospital, industrial & hospitality categories and test custom colours in our SVG try-on demo."
+  canonicalPath="/lookbook/"
+  breadcrumbs={breadcrumbs}
+  mobileWhatsappMessage="Hello Forma Unifying, I saw a uniform design concept in your Lookbook and would like to enquire."
+>
+  <section class="relative overflow-hidden bg-forma-blue text-white slant-bottom pt-10 pb-20 md:pb-24">
+    <FormaWatermark class="absolute -right-8 top-4 w-72 h-72 text-white opacity-[0.06]" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} darkBg={true} />
+      <h1 class="heading-brochure text-3xl sm:text-5xl text-white">
+        Uniform Lookbook & Colour Try-On
+      </h1>
+      <p class="text-white/90 max-w-2xl text-base sm:text-lg leading-relaxed">
+        Explore visual uniform design concepts across all seven sectors, inspect details in the lightbox, or customise garment colours interactively below. All visuals shown are labelled <strong class="text-white">Design concept</strong> and represent proposed styles rather than past client work.
+      </p>
+      <div class="pt-1">
+        <a
+          href="#try-on"
+          class="inline-flex items-center px-5 py-3 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold transition-colors"
+        >
+          Jump to Colour Try-On Demo &darr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Gallery -->
+  <section class="py-14 md:py-18 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filter lookbook by category">
+        <button
+          type="button"
+          data-filter="all"
+          class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-forma-blue text-white border border-forma-blue cursor-pointer"
+        >
+          All Categories ({LOOKBOOK_ITEMS.length})
+        </button>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-filter={cat.data.slug}
+            class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-forma-surface text-forma-ink border border-forma-border hover:border-forma-blue cursor-pointer"
+          >
+            {cat.data.shortLabel}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="lookbook-grid">
+        {LOOKBOOK_ITEMS.map((item) => {
+          const img = getImageAsset(item.imageKey);
+          const waHref = buildWhatsAppUrl(
+            `Hello Forma Unifying, I would like to enquire about the "${item.title}" design concept (${item.categoryLabel}).`
+          );
+          return (
+            <article
+              data-lookbook-card
+              data-cat={item.categorySlug}
+              class="tailor-card rounded-2xl border border-forma-border bg-forma-surface overflow-hidden flex flex-col"
+            >
+              <button
+                type="button"
+                data-lightbox-trigger
+                data-title={item.title}
+                data-category={item.categoryLabel}
+                data-caption={item.caption}
+                data-fabric={item.fabricNote}
+                data-wa={waHref}
+                data-img-src={img.src}
+                data-img-alt={item.altText}
+                class="relative block aspect-[4/5] bg-white overflow-hidden text-left cursor-zoom-in group"
+              >
+                <Picture
+                  src={img}
+                  formats={['avif', 'webp']}
+                  widths={[380, 720]}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+                  alt={item.altText}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/95 text-[11px] font-bold text-forma-ink border border-forma-border">
+                  Design concept
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-forma-ink/80 text-white text-[11px] font-semibold">
+                  Quick view
+                </span>
+              </button>
+
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-forma-red">
+                    {item.categoryLabel}
+                  </p>
+                  <h2 class="font-display font-bold text-lg text-forma-ink mt-0.5">{item.title}</h2>
+                  <p class="text-sm text-forma-muted mt-1.5 leading-relaxed">{item.caption}</p>
+                  <p class="text-xs text-forma-blue font-medium mt-2">{item.fabricNote}</p>
+                </div>
+
+                <div class="pt-3 border-t border-forma-border">
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track="whatsapp"
+                    class="block w-full text-center px-4 py-2.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-xs font-bold transition-colors"
+                  >
+                    Enquire on WhatsApp &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Colour Try-On Demo -->
+  <section class="pb-16 md:pb-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ColourTryOnDemo />
+    </div>
+  </section>
+
+  <!-- Accessible Lightbox Dialog -->
+  <dialog
+    id="lookbook-lightbox"
+    aria-labelledby="lb-modal-title"
+    class="m-auto w-[94vw] max-w-3xl rounded-2xl border border-forma-border p-0 bg-white shadow-2xl backdrop:bg-forma-ink/70"
+  >
+    <div class="grid md:grid-cols-12">
+      <div class="md:col-span-6 relative bg-forma-surface aspect-[4/5]">
+        <img id="lb-modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/95 text-[11px] font-bold text-forma-ink border border-forma-border">
+          Design concept
+        </span>
+      </div>
+      <div class="md:col-span-6 p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p id="lb-modal-cat" class="text-xs font-bold uppercase tracking-wider text-forma-red"></p>
+              <h3 id="lb-modal-title" class="font-display font-bold text-xl text-forma-ink mt-1"></h3>
+            </div>
+            <button
+              type="button"
+              id="lb-modal-close"
+              aria-label="Close lightbox"
+              class="p-2 rounded-lg border border-forma-border hover:bg-forma-surface text-forma-ink cursor-pointer"
+            >
+              &#10005;
+            </button>
+          </div>
+          <p id="lb-modal-caption" class="text-sm text-forma-muted mt-3 leading-relaxed"></p>
+          <p class="text-xs font-semibold text-forma-blue mt-3">
+            Suggested Textile: <span id="lb-modal-fabric" class="font-normal text-forma-ink"></span>
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-forma-border">
+          <a
+            id="lb-modal-wa"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            class="block w-full text-center px-5 py-3 rounded-md bg-forma-red hover:bg-forma-red-hover text-white text-sm font-bold"
+          >
+            Enquire on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  // Category Filter
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('[data-lookbook-card]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-filter') || 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-forma-blue', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-forma-blue', active);
+        b.classList.toggle('bg-forma-surface', !active);
+        b.classList.toggle('text-forma-ink', !active);
+        b.classList.toggle('border-forma-border', !active);
+      });
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-cat');
+        card.classList.toggle('hidden', cat !== 'all' && cardCat !== cat);
+      });
+    });
+  });
+
+  // Lightbox
+  const dialog = document.getElementById('lookbook-lightbox') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('lb-modal-close');
+  const mImg = document.getElementById('lb-modal-img') as HTMLImageElement | null;
+  const mCat = document.getElementById('lb-modal-cat');
+  const mTitle = document.getElementById('lb-modal-title');
+  const mCap = document.getElementById('lb-modal-caption');
+  const mFab = document.getElementById('lb-modal-fabric');
+  const mWa = document.getElementById('lb-modal-wa') as HTMLAnchorElement | null;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]').forEach((trig) => {
+    trig.addEventListener('click', () => {
+      if (!dialog) return;
+      if (mImg) {
+        mImg.src = trig.getAttribute('data-img-src') || '';
+        mImg.alt = trig.getAttribute('data-img-alt') || '';
+      }
+      if (mCat) mCat.textContent = trig.getAttribute('data-category') || '';
+      if (mTitle) mTitle.textContent = trig.getAttribute('data-title') || '';
+      if (mCap) mCap.textContent = trig.getAttribute('data-caption') || '';
+      if (mFab) mFab.textContent = trig.getAttribute('data-fabric') || '';
+      if (mWa) mWa.href = trig.getAttribute('data-wa') || '#';
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
