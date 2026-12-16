@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 
+import heroFormaSuit from '../assets/images/hero-forma-suit.jpg';
 import heroSuitCollarTie from '../assets/images/hero-suit-collar-tie.jpg';
 import sewingMachineCloseup from '../assets/images/sewing-machine-closeup.jpg';
 import fabricSwatches from '../assets/images/fabric-swatches.jpg';
@@ -18,6 +19,7 @@ import uniformHospitality from '../assets/images/uniform-hospitality.jpg';
 import uniformDressCodes from '../assets/images/uniform-dress-codes.jpg';
 
 export const IMAGE_MAP: Record<string, ImageMetadata> = {
+  'hero-forma-suit': heroFormaSuit,
   'hero-suit-collar-tie': heroSuitCollarTie,
   'sewing-machine-closeup': sewingMachineCloseup,
   'fabric-swatches': fabricSwatches,
