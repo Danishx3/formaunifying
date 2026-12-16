@@ -45,12 +45,10 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
 >
   <!-- 1. HERO: Full-bleed dark editorial suit, collar & golden tie showcase matching brand brochure cover -->
   <section
-    data-hero-parallax
     class="relative overflow-hidden bg-[#120d0a] text-white"
   >
     <div
-      data-parallax-fg
-      class="relative w-full aspect-[16/10] min-h-[290px] sm:aspect-[16/9] sm:min-h-[420px] lg:aspect-auto lg:h-[min(82vh,760px)] lg:min-h-[540px] overflow-hidden"
+      class="relative w-full aspect-[16/10] min-h-[290px] sm:aspect-[16/9] sm:min-h-[420px] lg:aspect-auto lg:h-[min(84vh,820px)] lg:min-h-[560px] overflow-hidden"
     >
       <Picture
         src={heroImg}
@@ -60,7 +58,7 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
         alt="Tailored dark suit jacket, crisp white collar shirt with Forma Unifying neck label and golden-amber patterned silk tie"
         loading="eager"
         fetchpriority="high"
-        class="w-full h-full object-cover object-center"
+        class="w-full h-full object-cover object-top"
       />
       <div
         class="absolute inset-0 bg-gradient-to-t from-[#120d0a] via-[#120d0a]/30 to-black/25 pointer-events-none"
