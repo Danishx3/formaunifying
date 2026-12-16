@@ -48,7 +48,7 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
     class="relative overflow-hidden bg-[#120d0a] text-white"
   >
     <div
-      class="relative w-full aspect-[16/10] min-h-[290px] sm:aspect-[16/9] sm:min-h-[420px] lg:aspect-auto lg:h-[min(84vh,820px)] lg:min-h-[560px] overflow-hidden"
+      class="relative w-full aspect-[16/10] min-h-[220px] sm:aspect-[16/9] sm:min-h-[420px] lg:aspect-auto lg:h-[min(84vh,820px)] lg:min-h-[560px] overflow-hidden"
     >
       <Picture
         src={heroImg}
@@ -61,34 +61,38 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
         class="w-full h-full object-cover object-top"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-[#120d0a] via-[#120d0a]/30 to-black/25 pointer-events-none"
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(to top, #120d0a 0%, rgba(18, 13, 10, 0.28) 38%, rgba(0, 0, 0, 0.22) 100%);"
         aria-hidden="true"
       ></div>
     </div>
 
     <!-- Top-right transparent Forma Unifying logo mark -->
-    <div class="absolute top-4 right-4 sm:top-8 sm:right-8 lg:top-10 lg:right-14 z-10 pointer-events-none select-none">
+    <div class="absolute top-3 right-3 sm:top-8 sm:right-8 lg:top-10 lg:right-14 z-10 pointer-events-none select-none">
       <Image
         src={formaLogoTransparent}
         alt="Forma Unifying"
         width={220}
         height={83}
         loading="eager"
-        class="w-28 sm:w-40 md:w-48 lg:w-56 h-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+        class="w-24 sm:w-40 md:w-48 lg:w-56 h-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
       />
     </div>
 
     <!-- Bottom-right editorial serif italic tagline -->
-    <div class="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 lg:bottom-11 lg:right-14 z-10 pointer-events-none select-none">
-      <p class="tagline-serif text-white text-base sm:text-2xl md:text-3xl lg:text-[2.15rem] leading-[1.15] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+    <div class="absolute bottom-3 right-3 sm:bottom-8 sm:right-8 lg:bottom-11 lg:right-14 z-10 pointer-events-none select-none">
+      <p class="tagline-serif text-white text-[15px] sm:text-2xl md:text-3xl lg:text-[2.15rem] leading-[1.15] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
         <span class="block">Stitching Excellence,</span>
-        <span class="block pl-5 sm:pl-9">Crafted with Precision.</span>
+        <span class="block pl-4 sm:pl-9">Crafted with Precision.</span>
       </p>
     </div>
   </section>
 
   <!-- 1B. BRAND INTRO -->
-  <section class="relative -mt-px overflow-hidden bg-gradient-to-b from-[#120d0a] via-[#1d1510] to-[#120d0a] text-white slant-bottom pt-8 pb-20 md:pt-11 md:pb-28">
+  <section
+    class="relative -mt-px overflow-hidden bg-[#120d0a] text-white slant-bottom pt-8 pb-20 md:pt-11 md:pb-28"
+    style="background-color: #120d0a; background-image: linear-gradient(to bottom, #120d0a 0%, #1d1510 50%, #120d0a 100%);"
+  >
     <FormaWatermark class="absolute -left-16 -top-8 w-80 h-80 text-white opacity-[0.04]" />
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
