@@ -63,7 +63,7 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
         class="w-full h-full object-cover object-center"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none"
+        class="absolute inset-0 bg-gradient-to-t from-[#120d0a] via-[#120d0a]/30 to-black/25 pointer-events-none"
         aria-hidden="true"
       ></div>
     </div>
@@ -89,14 +89,14 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
     </div>
   </section>
 
-  <!-- 1B. BRAND INTRO & PRIMARY ACTIONS BAR -->
-  <section class="relative overflow-hidden bg-forma-blue text-white slant-bottom pt-9 pb-20 md:pt-12 md:pb-28">
-    <FormaWatermark class="absolute -left-16 -top-8 w-80 h-80 text-white opacity-[0.06]" />
+  <!-- 1B. BRAND INTRO -->
+  <section class="relative -mt-px overflow-hidden bg-gradient-to-b from-[#120d0a] via-[#1d1510] to-[#120d0a] text-white slant-bottom pt-8 pb-20 md:pt-11 md:pb-28">
+    <FormaWatermark class="absolute -left-16 -top-8 w-80 h-80 text-white opacity-[0.04]" />
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="space-y-4 max-w-3xl">
-          <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase text-white/95">
+          <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.07] border border-white/15 text-xs font-semibold tracking-wider uppercase text-white/95">
             <span class="w-2 h-2 rounded-full bg-forma-red"></span>
             Manjeri · Malappuram · Kozhikode · Kerala
           </p>
@@ -105,34 +105,17 @@ const whatWeDoChars = 'WHAT WE DO'.split('');
             Uniform Manufacturer in Manjeri, Kerala
           </h1>
 
-          <p class="text-base sm:text-lg text-white/90 leading-relaxed">
+          <p class="text-base sm:text-lg text-white/85 leading-relaxed">
             Precision-tailored school, corporate, hypermarket, hospital, industrial, hospitality uniforms and custom dress codes built for comfort across Kerala.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3.5 shrink-0">
-          <a
-            href={heroWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track="whatsapp"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-forma-red hover:bg-forma-red-hover text-white font-bold text-sm sm:text-base tracking-wide shadow-lg transition-colors"
-          >
-            <span>Enquire on WhatsApp</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a
-            href={SITE.phoneHref}
-            data-track="call"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-white text-forma-deep hover:bg-forma-surface font-bold text-sm sm:text-base transition-colors shadow-md"
-          >
-            Call {SITE.phone}
-          </a>
+        <div class="shrink-0">
           <a
             href="/lookbook/"
-            class="inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white underline underline-offset-4 px-2 py-2"
+            class="thread-link inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white py-1"
           >
-            Browse Lookbook
+            Browse Lookbook &rarr;
           </a>
         </div>
       </div>

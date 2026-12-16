@@ -11,16 +11,6 @@ export interface LookbookItem {
 
 export const LOOKBOOK_ITEMS: LookbookItem[] = [
   {
-    id: 'lb-corporate-blazer',
-    title: 'Executive Blazer & Collar Ensemble',
-    categorySlug: 'corporate',
-    categoryLabel: 'Corporate',
-    imageKey: 'hero-suit-collar-tie',
-    altText: 'Design concept tailored navy corporate blazer, white shirt and blue-red silk tie',
-    caption: 'Structured navy blazer matched with crisp white formal shirting and brand-accent tie.',
-    fabricNote: 'Tropical poly-viscose suiting & pinpoint cotton blend',
-  },
-  {
     id: 'lb-school-set',
     title: 'Kerala School Uniform Set (Churidar, Overcoat & Shirt)',
     categorySlug: 'school',
